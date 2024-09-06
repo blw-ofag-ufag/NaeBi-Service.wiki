@@ -1,6 +1,8 @@
 # 1. Calculate a Planning Balance
 A planning balance can be calculated with both calculation methods "Extended Balance" (ExBi) and SuiBi. 
 
+
+## Request Structure 
 ### Main JSON Object Structure (Collapsed)
 
 The main structure of a planning balance request depicts the calculation process and is divided into the following main objects:
