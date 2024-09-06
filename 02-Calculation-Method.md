@@ -1,9 +1,21 @@
 ## Calculation Process
-The calculation method is made up of nutrient accumulation and a plant nutrient requirement calculation. The nutrient input is calculated from the animal excrements via the farmyard manure cascade and emission-modification factors as well as the supply and dispense of farmyard manure and the nitrogen utilisation rate of the recycled, mineral and farmyard manure produced on the pasture or applied to the field. The result of the plant nutrient requirement calculation, which is calculated using the fodder balance and information on cultivation categories, is balanced with the amount produced.
+The calculation method is made up of nutrient cycle and additional module calculations.
 
 
-The calculation processes in the NäBi service are organised sequentially as follows:Start with the nutrient requirement calculation farmyard manure cascade & NAG, which can be preceded by additional modules such as IMPEX (import-export balance) and LK (linear correction).The plant nutrient requirement is then calculated via PNB (Plant Nutrient Requirement).Partial results of the PNB calculation are then used for the second part of the nutrient requirement calculation via EMF and NAG, before the final nutrient requirement can be balanced with the nutrient requirement.
 
+The calculation processes in the NäBi service are organised sequentially as follows: Start with the nutrient requirement calculation farmyard manure cascade & nitrogen utilisation rate calculation, which can be preceded by additional modules such as IMPEX (import-export balance) and LK (linear correction). Subsequently plant nutrient requirement is calculated. Before the final nutrient requirement can be balanced with the nutrient requirement, correction of the calculated nutrient accumulation via emission-modifying factors is follows.
+
+### Nutrient Cycle
+The nutrient cycle is made up of nutrient accumulation and a plant nutrient requirement calculation. 
+
+#### Nutrient Accumulation
+The nutrient input is calculated from the animal excrements via the farmyard manure cascade and emission-modification factors as well as the supply and dispense of farmyard manure and the nitrogen utilisation rate of the recycled, mineral and farmyard manure produced on the pasture or applied to the field. 
+
+#### Nutrient Requirement
+Plant nutrient requirement calculation, is calculated using inputs for fodder balance and information on cultivation categories. 
+
+#### Nutrient Balance
+Plant-available nitrogen is subsequently balanced with nutrient requirement of cultivation to result in the nutrient balance.
 
 ## How to Calculate a Nutrient Balance
 A nutrient balance can be calculated by using the following Rest-API-endpoints:
