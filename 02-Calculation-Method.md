@@ -1,3 +1,17 @@
+## Calculation Process
+The calculation method is made up of nutrient accumulation and a plant nutrient requirement calculation. The nutrient input is calculated from the animal excrements via the farmyard manure cascade and emission-modification factors as well as the supply and dispense of farmyard manure and the nitrogen utilisation rate of the recycled, mineral and farmyard manure produced on the pasture or applied to the field. The result of the plant nutrient requirement calculation, which is calculated using the fodder balance and information on cultivation categories, is balanced with the amount produced.
+
+
+The calculation processes in the NäBi service are organised sequentially as follows:Start with the nutrient requirement calculation farmyard manure cascade & NAG, which can be preceded by additional modules such as IMPEX (import-export balance) and LK (linear correction).The plant nutrient requirement is then calculated via PNB (Plant Nutrient Requirement).Partial results of the PNB calculation are then used for the second part of the nutrient requirement calculation via EMF and NAG, before the final nutrient requirement can be balanced with the nutrient requirement.
+
+
+## How to Calculate a Nutrient Balance
+A nutrient balance can be calculated by using the following Rest-API-endpoints:
+* Calculate a Planning Balance
+* Calculate a Controlling Balance
+For calculation a valid JSON-request body needs to be posted to the specific endpoint.
+The result of the calculation is transmitted inside the JSON-response body after a successful post request.
+
 ## The Difference between ExBi & SuiBi
 
 While SuiBi corresponds to the calculation methodology, which is relevant to enforcement, ExBi corresponds to the full nutrient accumulation calculation, which is not relevant to enforcement. Thus ExBi methodology can only be used to calculate a planning balance. SuiBi methodology is simplyfied by fixing certain constants and using default input values. The proof of SuiBi makes it possible to check whether parts of the requirements of the Proof of Ecological Performance (PEP) are fulfilled and thus whether the associated direct payments to the farms are released or not. 
