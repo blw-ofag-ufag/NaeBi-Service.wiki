@@ -1,7 +1,7 @@
 ## Calculation Process
 The calculation method is made up of nutrient cycle and additional module calculations.
 
-
+![](https://github.com/blw-ofag-ufag/NaeBi-Service/blob/main/resources/wiki_images/naebi_calculation_endpoint_process.png)  
 
 The calculation processes in the NäBi service are organised sequentially as follows: Start with the nutrient requirement calculation farmyard manure cascade & nitrogen utilisation rate calculation, which can be preceded by additional modules such as IMPEX (import-export balance) and LK (linear correction). Subsequently plant nutrient requirement is calculated. Before the final nutrient requirement can be balanced with the nutrient requirement, correction of the calculated nutrient accumulation via emission-modifying factors is follows.
 
