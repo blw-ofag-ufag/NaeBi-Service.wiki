@@ -1,4 +1,4 @@
-## Request Structure 
+# Request Structure 
 ### Main JSON Object Structure (Collapsed)
 
 The main structure of a planning balance request depicts the calculation process and is divided into the following main objects:
