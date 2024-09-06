@@ -1,3 +1,10 @@
+## How to Calculate a Nutrient Balance
+A nutrient balance can be calculated by using the following Rest-API-endpoints:
+* Calculate a Planning Balance
+* Calculate a Controlling Balance
+For calculation a valid JSON-request body needs to be posted to the specific endpoint.
+The result of the calculation is transmitted inside the JSON-response body after a successful post request.
+
 ## Calculation Process
 The calculation method is made up of nutrient cycle and additional module calculations.
 
@@ -16,13 +23,6 @@ Plant nutrient requirement calculation, is calculated using inputs for fodder ba
 
 #### Nutrient Balance
 Plant-available nitrogen is subsequently balanced with nutrient requirement of cultivation to result in the nutrient balance.
-
-## How to Calculate a Nutrient Balance
-A nutrient balance can be calculated by using the following Rest-API-endpoints:
-* Calculate a Planning Balance
-* Calculate a Controlling Balance
-For calculation a valid JSON-request body needs to be posted to the specific endpoint.
-The result of the calculation is transmitted inside the JSON-response body after a successful post request.
 
 ## The Difference between ExBi & SuiBi
 While SuiBi corresponds to the calculation methodology, which is relevant to enforcement, ExBi corresponds to the full nutrient accumulation calculation, which is not relevant to enforcement. Thus ExBi methodology can only be used to calculate a planning balance. SuiBi methodology is simplyfied by fixing certain constants and using default input values. The proof of SuiBi makes it possible to check whether parts of the requirements of the Proof of Ecological Performance (PEP) are fulfilled and thus whether the associated direct payments to the farms are released or not. 
