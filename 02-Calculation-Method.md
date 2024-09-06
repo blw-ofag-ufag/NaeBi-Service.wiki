@@ -24,12 +24,6 @@ Plant nutrient requirement calculation, is calculated using inputs for fodder ba
 #### Nutrient Balance
 Plant-available nitrogen is subsequently balanced with nutrient requirement of cultivation to result in the nutrient balance.
 
-## The Difference between ExBi & SuiBi
-While SuiBi corresponds to the calculation methodology, which is relevant to enforcement, ExBi corresponds to the full nutrient accumulation calculation, which is not relevant to enforcement. Thus ExBi methodology can only be used to calculate a planning balance. SuiBi methodology is simplyfied by fixing certain constants and using default input values. The proof of SuiBi makes it possible to check whether parts of the requirements of the Proof of Ecological Performance (PEP) are fulfilled and thus whether the associated direct payments to the farms are released or not. 
-
-**Important:**
-
-This document does not define the mandatory SuiBi inputs which are specified by the Ordinance on direct payments. This document solely describes the functions of the NBS, its API-endpoints and the required request body arrays, objects and fields which are necessary for the correct funtionality. 
 
 ## Calculation Request Logic
 
@@ -43,3 +37,10 @@ e.g. ExBi
 
 ### Master Data for Input
 Request input types string(code) and number(id) correspond to a defined selection of master data. Every input possibility for master data can be requested from the NBS by GET-Request. For explanations how to retrieve master data see [Retrieve master data for calculation input](#Retrieve-master-data-for-calculation-input).
+
+## The Difference between ExBi & SuiBi
+While SuiBi corresponds to the calculation methodology, which is relevant to enforcement, ExBi corresponds to the full nutrient accumulation calculation, which is not relevant to enforcement. Thus ExBi methodology can only be used to calculate a planning balance. SuiBi methodology is simplyfied by fixing certain constants and using default input values. The proof of SuiBi makes it possible to check whether parts of the requirements of the Proof of Ecological Performance (PEP) are fulfilled and thus whether the associated direct payments to the farms are released or not. 
+
+**Important:**
+
+This document does not define the mandatory SuiBi inputs which are specified by the Ordinance on direct payments. This document solely describes the functions of the NBS, its API-endpoints and the required request body arrays, objects and fields which are necessary for the correct funtionality. 
