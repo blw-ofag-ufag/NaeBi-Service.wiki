@@ -1,7 +1,7 @@
 ## How to Calculate a Nutrient Balance
 A nutrient balance can be calculated by using the following Rest-API-endpoints:
 * Calculate a Planning Balance
-* Calculate a Controlling Balance
+* Calculate a Controlling Balance  
 For calculation a valid JSON-request body needs to be posted to the specific endpoint.
 The result of the calculation is transmitted inside the JSON-response body after a successful post request.
 
