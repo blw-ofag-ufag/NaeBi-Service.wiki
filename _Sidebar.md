@@ -1,4 +1,4 @@
-* [Calculate a Planning Balance](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/03-EP-Calculate-a-Planning-Balance)
+* [Calculate a Planning Balance](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/03-EP:-Calculate-a-Planning-Balance)
 * [Calculate a Control Balance](#2-Calculate-a-Control-Balance)
 * SuisseBilanz Input Logic:   
 a. [Animal Lifestock](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/Nutrient-Balance-Calculator/#nutrientCycleanimalStock)  
