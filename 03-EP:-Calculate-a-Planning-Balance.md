@@ -1038,8 +1038,4 @@ See [`impex.feedstuff.trading.supply`](#additionalModulesimpexfeedstufftradingsu
 | [`livestockReportedViaAnimalTracingFinal`](#nutrientCycleanimalStocklivestockReportedViaAnimalTracingFinal)   | object     | Information on animal stock   according to animal tracing and cantonal correction. Mandatory if   `livestockReportViaAnimalTracingOriginal` and `selfReportedLivestock` are   empty | conditional | conditional | `livestockReportViaAnimalTracingOriginal`      `selfReportedLivestock`                   |
 | [`selfReportedLivestock`](#nutrientCycleanimalStockselfReportedLivestock)                                     | object     | Self declared information on   animal stock. Mandatory if `livestockReportViaAnimalTracingOriginal` and   `livestockReportViaAnimalTracingOriginal` are empty                       | conditional | conditional | `livestockReportViaAnimalTracingOriginal`      `livestockReportViaAnimalTracingOriginal` |
 
-# Difference between Planning Balance and Control Balance
-
-There are two different endpoints for calculating a planning balance and a control balance. The calculation methodology is made up of nutrient production and a nutrient requirement calculation. The nutrient production is calculated from the animal excrement via the farmyard manure cascade according to the Agramon model, the supply and removal of manure and the nitrogen utilisation rate of the recycled, mineral and farmyard manure produced on the pasture or applied to the field. The nutrient requirement, which is calculated using the basic forage balance and information on the basic forage, arable and specialised areas, is compared with the amount produced.
-
 
