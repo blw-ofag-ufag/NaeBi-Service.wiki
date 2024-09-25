@@ -5,6 +5,10 @@ The NäBi-Service (NBS) aims to provide a backend calculation service for Farm M
 
 The different functionalities of the calculation service can be called up by the FMIS via specific Rest API endpoints. 
 
+**Important:**
+
+This wiki does not define the mandatory SuisseBilanz (SuiBi) inputs which are specified by the Ordinance on direct payments. This wiki solely describes the functions of the NBS, its API-endpoints and the required request body arrays, objects and fields which are necessary for the correct functionality.
+
 # The functionalities of the NBS:
 1. [Calculate a Planning Balance](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/03-EP:-Calculate-a-Planning-Balance)
 2. [Calculate a Control balance](#2-Calculate-a-Control-Balance)
@@ -14,10 +18,6 @@ The different functionalities of the calculation service can be called up by the
 6. Save results of control balance in digiFLUX-core
 7. Change status of saved control balance in digiFLUX-core
 8. View calculation results of saved control balance in digiFLUX-core
-
-**Important:**
-
-This wiki does not define the mandatory SuisseBilanz (SuiBi) inputs which are specified by the Ordinance on direct payments. This wiki solely describes the functions of the NBS, its API-endpoints and the required request body arrays, objects and fields which are necessary for the correct functionality. 
 
 # Conventions and Terminology
 
