@@ -104,11 +104,6 @@ The array `animalStock` inside `nutrientCycle ` is needed to percieve informaito
                         "yardHoursPerDay": 0
                     }
                 },
-                "impexLinearCorrectionDerivedExcretion": [{
-                        "quantity": 0,
-                        "substance": "string"
-                    }
-                ],
                 "hasImpexDerivedExcretion": true,
                 "hasLinearCorrectionDerivedExcretion": true,
                 "feeding": {
