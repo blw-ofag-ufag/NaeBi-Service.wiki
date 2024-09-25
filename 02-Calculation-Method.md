@@ -1,6 +1,6 @@
 ## How to Calculate a Nutrient Balance
 A nutrient balance can be calculated by using the following Rest-API-endpoints:
-* Calculate a Planning Balance
+* [Calculate a Planning Balance](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/03-EP:-Calculate-a-Planning-Balance)
 * Calculate a Controlling Balance  
 
 For calculation a valid JSON-request body needs to be posted to the specific endpoint.
