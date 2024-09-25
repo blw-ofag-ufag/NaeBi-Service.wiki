@@ -4,8 +4,9 @@ _Please note, this page is under construction_
 The NäBi-Service (NBS) aims to provide a backend calculation service for Farm Management Information Systems (FMIS). The service is intended to introduce a centrally maintained and Switzerland-wide standardized calculation methodology for the SuisseBilanz (SuiBi) and to align the current calculation with the latest scientific findings.
 
 The different functionalities of the calculation service can be called up by the FMIS via specific Rest API endpoints. 
-The functionalities of the NBS are the following:
-1. [Calculate a Planning Balance](#1-Calculate-a-Planning-Balance)
+
+# The functionalities of the NBS:
+1. [Calculate a Planning Balance](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/03-EP:-Calculate-a-Planning-Balance)
 2. [Calculate a Control balance](#2-Calculate-a-Control-Balance)
 3. [Retrieve master data for calculation input](#Retrieve-master-data-for-calculation-input)
 4. Retrieve digiFLUX-core data for calculation input
