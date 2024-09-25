@@ -1,3 +1,7 @@
+**Important:**
+
+This wiki does not define the mandatory SuisseBilanz (SuiBi) inputs which are specified by the Ordinance on direct payments. This wiki solely describes the functions of the NBS, its API-endpoints and the required request body arrays, objects and fields which are necessary for the correct functionality. 
+
 ## How to Calculate a Nutrient Balance
 A nutrient balance can be calculated by using the following Rest-API-endpoints:
 * Calculate a Planning Balance
@@ -14,17 +18,40 @@ The calculation method is made up of nutrient cycle and additional module calcul
 The calculation processes in the NäBi service are organised sequentially as follows: Start with the nutrient requirement calculation farmyard manure cascade & nitrogen utilisation rate calculation, which can be preceded by additional modules such as IMPEX (import-export balance) and LK (linear correction). Subsequently plant nutrient requirement is calculated. Before the final nutrient requirement can be balanced with the nutrient requirement, correction of the calculated nutrient accumulation via emission-modifying factors is follows.
 
 ### Nutrient Cycle
-The nutrient cycle is made up of nutrient accumulation and a plant nutrient requirement calculation. 
+The [Nutrient cycle](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/03-EP:-Calculate-a-Planning-Balance/#nutrientCycle) is made up of nutrient accumulation and a plant nutrient requirement calculation. 
 
 #### Nutrient Accumulation
 The nutrient input is calculated from the animal excrements via the farmyard manure cascade and emission-modification factors as well as the supply and dispense of farmyard manure and the nitrogen utilisation rate of the recycled, mineral and farmyard manure produced on the pasture or applied to the field. 
 
+Nutrient accumulation is calculated via the following inputs:
+* [Animal Lifestock](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/03-EP:-Calculate-a-Planning-Balance/#nutrientCycleanimalStock)
+* [Animal Lifetime Performance](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/03-EP:-Calculate-a-Planning-Balance/#nutrientCyclelifetimePerformance)
+* [Manure and Slurry Storage](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/03-EP:-Calculate-a-Planning-Balance/#nutrientCyclestorage)  
+* [Farm Manure Trading](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/03-EP:-Calculate-a-Planning-Balance/#nutrientCyclefarmManureTrading)
+* [Fertiliser Field Spreading](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/03-EP:-Calculate-a-Planning-Balance/#nutrientCyclefieldSpreading) 
+
 #### Nutrient Requirement
 Plant nutrient requirement calculation, is calculated using inputs for fodder balance and information on cultivation categories. 
 
+Nutrient requirement is calculated via the following inputs:
+* [Fodder Balance](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/03-EP:-Calculate-a-Planning-Balance/#nutrientCyclefodder)    
+* [Field Cultivation](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/03-EP:-Calculate-a-Planning-Balance/#nutrientCyclefieldCultivation)     
+
 #### Nutrient Balance
 Plant-available nitrogen is subsequently balanced with nutrient requirement of cultivation to result in the nutrient balance.
+Nutrient accumulation and requirement are automatically balanced and do not need further input for balancing.
 
+### Additional Modules
+The [Additional Modules](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/03-EP:-Calculate-a-Planning-Balance/#additionalModules) calculate nutrient accumulation from animal lifestock based on either [IMPEX](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/03-EP:-Calculate-a-Planning-Balance/#additionalModulesimpex)  or LK. Additional modules can be used for the following two use cases
+* Send yearly proof of IMPEX or LK to cantonal enforcement -> Calculation of additional modules without calculating nutrient cycle 
+* Use result of IMPEX or LK for calculation of nutrient balance -> Calculation of additional modules in addition to calculating nutrient cycle 
+
+## The Difference between Extended Nutrient Balance (ExBi) & SuisseBilanz (SuiBi) calculation
+While SuiBi corresponds to the calculation methodology, which is relevant to enforcement, ExBi corresponds to the full nutrient accumulation calculation, which is not relevant to enforcement. Thus ExBi methodology can only be used to calculate a planning balance. SuiBi methodology is simplyfied by fixing certain constants and using default input values. The proof of SuiBi makes it possible to check whether parts of the requirements of the Proof of Ecological Performance are fulfilled and thus whether the associated direct payments to the farms are released or not. 
+
+## Difference between Planning Balance and Control Balance
+
+There are two different endpoints for calculating a planning balance and a control balance. The calculation methodology is made up of nutrient production and a nutrient requirement calculation. The nutrient production is calculated from the animal excrement via the farmyard manure cascade according to the Agramon model, the supply and removal of manure and the nitrogen utilisation rate of the recycled, mineral and farmyard manure produced on the pasture or applied to the field. The nutrient requirement, which is calculated using the basic forage balance and information on the basic forage, arable and specialised areas, is compared with the amount produced.
 
 ## Calculation Request Logic
 
@@ -39,13 +66,3 @@ e.g. ExBi
 ### Master Data for Input
 Request input types string(code) and number(id) correspond to a defined selection of master data. Every input possibility for master data can be requested from the NBS by GET-Request. For explanations how to retrieve master data see [Retrieve master data for calculation input](#Retrieve-master-data-for-calculation-input).
 
-## The Difference between ExBi & SuiBi
-While SuiBi corresponds to the calculation methodology, which is relevant to enforcement, ExBi corresponds to the full nutrient accumulation calculation, which is not relevant to enforcement. Thus ExBi methodology can only be used to calculate a planning balance. SuiBi methodology is simplyfied by fixing certain constants and using default input values. The proof of SuiBi makes it possible to check whether parts of the requirements of the Proof of Ecological Performance (PEP) are fulfilled and thus whether the associated direct payments to the farms are released or not. 
-
-**Important:**
-
-This document does not define the mandatory SuiBi inputs which are specified by the Ordinance on direct payments. This document solely describes the functions of the NBS, its API-endpoints and the required request body arrays, objects and fields which are necessary for the correct funtionality. 
-
-## Difference between Planning Balance and Control Balance
-
-There are two different endpoints for calculating a planning balance and a control balance. The calculation methodology is made up of nutrient production and a nutrient requirement calculation. The nutrient production is calculated from the animal excrement via the farmyard manure cascade according to the Agramon model, the supply and removal of manure and the nitrogen utilisation rate of the recycled, mineral and farmyard manure produced on the pasture or applied to the field. The nutrient requirement, which is calculated using the basic forage balance and information on the basic forage, arable and specialised areas, is compared with the amount produced.
