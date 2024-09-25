@@ -1,7 +1,3 @@
-**Important:**
-
-This wiki does not define the mandatory SuisseBilanz (SuiBi) inputs which are specified by the Ordinance on direct payments. This wiki solely describes the functions of the NBS, its API-endpoints and the required request body arrays, objects and fields which are necessary for the correct functionality. 
-
 ## How to Calculate a Nutrient Balance
 A nutrient balance can be calculated by using the following Rest-API-endpoints:
 * Calculate a Planning Balance
