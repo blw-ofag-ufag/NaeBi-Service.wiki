@@ -24,7 +24,7 @@ The main structure of a planning balance request depicts the calculation process
 The request is divided in `nutrientCycle` and `additionalModules`. While the objects of `nutrientCycle `calculate the main part of NC, `additionalModules` can be used for an upstream "IMPEX and LK calculation. IMPEX and LK results can subsequently used for `nutrientCycle` calculations, as described in the Chapter [`nutrientCycle.animalStock`](#nutrientCycleanimalStock).
 
 ### `nutrientCycle`
-The nutrient cycle shows the cycle of nutrients inside and outside a farm. With regard to the subsequent nutrient balance (ExBi & SuiBi), the number of nutrients produced and reused within the farm is analysed, taking numerous factors into account. Nutrients are generally balanced per farm. 
+The nutrient cycle (NC) shows the cycle of nutrients inside and outside a farm. With regard to the subsequent nutrient balance (ExBi & SuiBi), the number of nutrients produced and reused within the farm is analysed, taking numerous factors into account. Nutrients are generally balanced per farm. 
 
 **Object Structure Description**
 
@@ -728,7 +728,7 @@ See [`fieldCultivation.fodderCropland`](#nutrientCyclefieldCultivationfodderCrop
 
 ### `additionalModules`
 
-With the object `additionalModules` it is possible declare input for a non standardized animal nutrient excretion calculation. This corrected nutrient excretion can subsequently be used for the calculation of nutrient balance inside `nutrientCycle`, without having to extract the results manually. `additionalModules` is divided into the objects `impex` and `linearCorrection`, which both can be used independently from each other as well as independent form the object `nutrientCycle`. For both additional modules separate result pdf reports can be generated
+With the object `additionalModules` it is possible declare input for a non standardized animal nutrient excretion calculation. This corrected nutrient excretion can subsequently be used for the calculation of nutrient balance inside `nutrientCycle`, without having to extract the results manually. `additionalModules` is divided into the objects `impex` and `linearCorrection`, which both can be used independently from each other as well as independent form the object `nutrientCycle`. For both additional modules (AM) separate result pdf reports can be generated
 
 #### `additionalModules.impex`
 With the IMPEX-module it is possible to calculate a non standardized nutrient excretion per animal based on animal and feed stuff inventory at beginning and at the end of a calculation period. However it has to be taken into account, that only NTOT and P2O5 excretion are calculated within the IMPEX module.  
