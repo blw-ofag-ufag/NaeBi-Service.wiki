@@ -21,7 +21,7 @@ The main structure of a planning balance request depicts the calculation process
     }
 }
 ```
-The request is divided in `nutrientCycle` and `additionalModules`. While the objects of `nutrientCycle `calculate the main part of the Nutrient Cycle (NC), `additionalModules` can be used for an upstream "Import/Export Balance" (IMPEX) and Linear Correction (LC) calculation. IMPEX and LC results can subsequently used for `nutrientCycle` calculations, as described in the Chapter [`nutrientCycle.animalStock`](#nutrientCycleanimalStock).
+The request is divided in `nutrientCycle` and `additionalModules`. While the objects of `nutrientCycle `calculate the main part of NC, `additionalModules` can be used for an upstream "IMPEX and LK calculation. IMPEX and LK results can subsequently used for `nutrientCycle` calculations, as described in the Chapter [`nutrientCycle.animalStock`](#nutrientCycleanimalStock).
 
 ### `nutrientCycle`
 The nutrient cycle shows the cycle of nutrients inside and outside a farm. With regard to the subsequent nutrient balance (ExBi & SuiBi), the number of nutrients produced and reused within the farm is analysed, taking numerous factors into account. Nutrients are generally balanced per farm. 
