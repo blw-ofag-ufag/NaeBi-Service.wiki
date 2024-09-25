@@ -14,6 +14,10 @@ The functionalities of the NBS are the following:
 7. Change status of saved control balance in digiFLUX-core
 8. View calculation results of saved control balance in digiFLUX-core
 
+**Important:**
+
+This wiki does not define the mandatory SuisseBilanz (SuiBi) inputs which are specified by the Ordinance on direct payments. This wiki solely describes the functions of the NBS, its API-endpoints and the required request body arrays, objects and fields which are necessary for the correct functionality. 
+
 # Conventions and Terminology
 
 ## Naming Convention of API-Body
