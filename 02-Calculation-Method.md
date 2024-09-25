@@ -11,13 +11,13 @@ For calculation a valid JSON-request body needs to be posted to the specific end
 The result of the calculation is transmitted inside the JSON-response body after a successful post request.
 
 ## Calculation Process
-The calculation method is made up of nutrient cycle and additional module calculations.
+The calculation method is made up of nutrient cycle (NC) and additional module (AM) calculations.
 
 ![](https://github.com/blw-ofag-ufag/NaeBi-Service/blob/main/resources/wiki_images/naebi_calculation_endpoint_process.png)  
 
-The calculation processes in the NäBi service are organised sequentially as follows: Start with the nutrient requirement calculation farmyard manure cascade & nitrogen utilisation rate calculation, which can be preceded by additional modules such as IMPEX (import-export balance) and LK (linear correction). Subsequently plant nutrient requirement is calculated. Before the final nutrient requirement can be balanced with the nutrient requirement, correction of the calculated nutrient accumulation via emission-modifying factors is follows.
+The calculation processes in the NäBi service are organised sequentially as follows: Start with the nutrient requirement calculation farmyard manure cascade & nitrogen utilisation rate calculation, which can be preceded by AM's such as IMPEX (import-export balance) and LK (linear correction). Subsequently plant nutrient requirement is calculated. Before the final nutrient requirement can be balanced with the nutrient requirement, correction of the calculated nutrient accumulation via emission-modifying factors is follows.
 
-### Nutrient Cycle
+### Nutrient Cycle (NC)
 The [Nutrient cycle](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/03-EP:-Calculate-a-Planning-Balance/#nutrientCycle) is made up of nutrient accumulation and a plant nutrient requirement calculation. 
 
 #### Nutrient Accumulation
@@ -41,10 +41,10 @@ Nutrient requirement is calculated via the following inputs:
 Plant-available nitrogen is subsequently balanced with nutrient requirement of cultivation to result in the nutrient balance.
 Nutrient accumulation and requirement are automatically balanced and do not need further input for balancing.
 
-### Additional Modules
-The [Additional Modules](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/03-EP:-Calculate-a-Planning-Balance/#additionalModules) calculate nutrient accumulation from animal lifestock based on either [IMPEX](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/03-EP:-Calculate-a-Planning-Balance/#additionalModulesimpex)  or LK. Additional modules can be used for the following two use cases
-* Send yearly proof of IMPEX or LK to cantonal enforcement -> Calculation of additional modules without calculating nutrient cycle 
-* Use result of IMPEX or LK for calculation of nutrient balance -> Calculation of additional modules in addition to calculating nutrient cycle 
+### Additional Modules (AM)
+The [Additional Modules](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/03-EP:-Calculate-a-Planning-Balance/#additionalModules) calculate nutrient accumulation from animal lifestock based on either [IMPEX](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/03-EP:-Calculate-a-Planning-Balance/#additionalModulesimpex)  or LK. AM can be used for the following two use cases
+* Send yearly proof of IMPEX or LK to cantonal enforcement -> Calculation of AM without calculating NC 
+* Use result of IMPEX or LK for calculation of nutrient balance -> Calculation of AM in addition to calculating NC 
 
 ## The Difference between Extended Nutrient Balance (ExBi) & SuisseBilanz (SuiBi) calculation
 While SuiBi corresponds to the calculation methodology, which is relevant to enforcement, ExBi corresponds to the full nutrient accumulation calculation, which is not relevant to enforcement. Thus ExBi methodology can only be used to calculate a planning balance. SuiBi methodology is simplyfied by fixing certain constants and using default input values. The proof of SuiBi makes it possible to check whether parts of the requirements of the Proof of Ecological Performance are fulfilled and thus whether the associated direct payments to the farms are released or not. 
