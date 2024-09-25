@@ -13,9 +13,9 @@ _Please note, this page is under construction_
 ... allow interested stakeholders to use the NBS by building services
 
 ## This wiki is an addition for...
-... [Technical openApi documentation](https://rf-vp.agate.ch/digiflux/naebi/naebiservice-backend/q/openapi?format=json) of the NBS  
+... [technical openApi documentation](https://rf-vp.agate.ch/digiflux/naebi/naebiservice-backend/q/openapi?format=json) of the NBS  
 ... SuisseBilanz (SuiBi) Guidance Ordinance on direct payments  
-... Documentation of the calculation method
+... documentation of the calculation method
 
 ## This wiki is not intended for...
 ... defining the mandatory SuiBi inputs which are specified by the Ordinance on direct payments. This wiki solely describes the functions of the NBS, its API-endpoints and the required request body arrays, objects and fields which are necessary for the correct functionality.  
