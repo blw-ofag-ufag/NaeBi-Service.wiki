@@ -10,10 +10,10 @@ _Please note, this page is under construction_
 ### This wiki's goal is to...
 ... give an insight of how the NBS works  
 ... describe technical properties of the NBS  
-... allow interested stakeholders to use the NBS by building services
+... allow interested stakeholders to integrate NBS in their respective services
 
 ### This wiki is an addition for...
-... [technical openApi documentation](https://rf-vp.agate.ch/digiflux/naebi/naebiservice-backend/q/openapi?format=json) of the NBS  
+... [technical OpenApi documentation](https://rf-vp.agate.ch/digiflux/naebi/naebiservice-backend/q/openapi?format=json) of the NBS  
 ... SuisseBilanz (SuiBi) Guidance Ordinance on direct payments  
 ... documentation of the calculation method
 
