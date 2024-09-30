@@ -1033,4 +1033,228 @@ See [`impex.feedstuff.trading.supply`](#additionalModulesimpexfeedstufftradingsu
 | [`livestockReportedViaAnimalTracingFinal`](#nutrientCycleanimalStocklivestockReportedViaAnimalTracingFinal)   | object     | Information on animal stock   according to animal tracing and cantonal correction. Mandatory if   `livestockReportViaAnimalTracingOriginal` and `selfReportedLivestock` are   empty | conditional | conditional | `livestockReportViaAnimalTracingOriginal`      `selfReportedLivestock`                   |
 | [`selfReportedLivestock`](#nutrientCycleanimalStockselfReportedLivestock)                                     | object     | Self declared information on   animal stock. Mandatory if `livestockReportViaAnimalTracingOriginal` and   `livestockReportViaAnimalTracingOriginal` are empty                       | conditional | conditional | `livestockReportViaAnimalTracingOriginal`      `livestockReportViaAnimalTracingOriginal` |
 
+# Response Structure
+
+### Main JSON Object Structure (Collapsed)
+
+The main structure of a planning balance response depicts the calculation in analogy to the request and is divided into the following main objects:
+
+```yaml
+{
+    "nutrientCycle": {
+        "nutrientBalance": {
+        "fodderBalance": {
+        "fieldCultivation": {
+        "facilitySpecificProducts": {
+    },
+    "additionalModules": {
+        "impex": [{
+        "linearCorrection": {
+    }
+}
+```
+Like the request the response is divided in `nutrientCycle` and `additionalModules`. While the objects of `nutrientCycle `show the results of the main part of the NC, `additionalModules` shows the results of the upstream IMPEX and LK calculation. 
+
+### `nutrientCycle.nutrientBalance`
+Nutrient results showing accumulation and emission of nutrients along the chronological steps of the [farmyard manure cascade](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/02-Calculation-Method). All nutrient relevant results for SuiBi and Exbi are depicted in this object. Every object inside `nutrientBalance` a calculation module within the NC calculation. 
+
+**JSON Object Structure (Collapsed)**
+
+```yaml
+        "nutrientBalance": {
+            "animalStock": {
+            "storage": {
+            "farmManureTrading": {
+            "fieldSpreading": {
+            "fieldCultivation": {
+            "totalEmissionFarm": {
+            "totalBalance": [{
+        }
+```
+
+#### `nutrientCycle.nutrientBalance.animalStock`
+The object `animalStock` inside `nutrientBalance` depicts nutrient results calculated from of animal detention and feeding inputs. For this purpose results are divided into the following objects:
+
+##### `nutrientCycle.nutrientBalance.animalStock.accumulationEntireExcretion`
+Depicts the entirely accumulated nutrients having left the sphincter of the animal, before being distributes via calculation over pasture, yard and stall. Results are shown per `animalCategoryPRIF`. 
+
+##### `nutrientCycle.nutrientBalance.animalStock.emissionAndAccumulationPasture`
+Depicts the accumulated nutrients during the stay on the pasture, also known as grazing. Results are shown per `animalCategoryPRIF`. NVERF results from pasture are directly used for nutrient balance calculation as the nutrients are directly available to plants of pasture. Results are divided into accumulation and emission objects. 
+
+##### `nutrientCycle.nutrientBalance.animalStock.emissionAndAccumulationYard`
+Depicts the accumulated nutrients during the stay inside the yard. Results are shown per `animalCategoryPRIF`. Results are divided into accumulation and emission objects. 
+
+##### `nutrientCycle.nutrientBalance.animalStock.emissionAndAccumulationStall`
+Depicts the accumulated nutrients during the stay inside the stall. Results are shown per `animalCategoryPRIF`. Results are divided into accumulation and emission objects. 
+
+For each object listed above a summed result object is shown with the prefix `total[...]`. These objects show summed up nutrient result for the whole farm and are again divided into accumulation and emission objects. 
+
+**JSON Object Structure**
+
+```yaml
+            "animalStock": {
+                "accumulationEntireExcretion": [{
+                        "order": "string",
+                        "animalCategoryPRIF": 0,
+                        "accumulation": [{
+                                "quantity": 0,
+                                "quantityCorrected": 0,
+                                "unit": "string",
+                                "substance": "string"
+                            }
+                        ]
+                    }
+                ],
+                "emissionAndAccumulationPasture": [{
+                        "order": "string",
+                        "animalCategoryPRIF": 0,
+                        "accumulation": [{
+                                "quantity": 0,
+                                "quantityCorrected": 0,
+                                "unit": "string",
+                                "substance": "string"
+                            }
+                        ],
+                        "emission": [{
+                                "quantity": 0,
+                                "quantityCorrected": 0,
+                                "unit": "string",
+                                "substance": "string"
+                            }
+                        ]
+                    }
+                ],
+                "emissionAndAccumulationYard": [{
+                        "order": "string",
+                        "animalCategoryPRIF": 0,
+                        "manureExcretion": [{
+                                "quantity": 0,
+                                "unit": 0,
+                                "typeOfManureRecyclingProduct": "string"
+                            }
+                        ],
+                        "accumulation": [{
+                                "quantity": 0,
+                                "quantityCorrected": 0,
+                                "unit": "string",
+                                "substance": "string",
+                                "productFamilyType": "string",
+                                "typeOfManureRecyclingProduct": "string"
+                            }
+                        ],
+                        "emission": [{
+                                "quantity": 0,
+                                "quantityCorrected": 0,
+                                "unit": "string",
+                                "substance": "string",
+                                "productFamilyType": "string",
+                                "typeOfManureRecyclingProduct": "string"
+                            }
+                        ]
+                    }
+                ],
+                "emissionAndAccumulationStall": [{
+                        "order": "string",
+                        "animalCategoryPRIF": 0,
+                        "manureExcretion": [{
+                                "quantity": 0,
+                                "unit": 0,
+                                "typeOfManureRecyclingProduct": "string"
+                            }
+                        ],
+                        "accumulation": [{
+                                "quantity": 0,
+                                "quantityCorrected": 0,
+                                "unit": "string",
+                                "substance": "string",
+                                "productFamilyType": "string",
+                                "typeOfManureRecyclingProduct": "string"
+                            }
+                        ],
+                        "emission": [{
+                                "quantity": 0,
+                                "quantityCorrected": 0,
+                                "unit": "string",
+                                "substance": "string",
+                                "productFamilyType": "string",
+                                "typeOfManureRecyclingProduct": "string"
+                            }
+                        ]
+                    }
+                ],
+                "totalAccumulationEntireExcretion": {
+                    "accumulation": [{
+                            "quantity": 0,
+                            "quantityCorrected": 0,
+                            "unit": "string",
+                            "substance": "string"
+                        }
+                    ]
+                },
+                "totalEmissionAndAccumulationPasture": {
+                    "accumulation": [{
+                            "quantity": 0,
+                            "quantityCorrected": 0,
+                            "unit": "string",
+                            "substance": "string"
+                        }
+                    ],
+                    "emission": [{
+                            "quantity": 0,
+                            "quantityCorrected": 0,
+                            "unit": "string",
+                            "substance": "string"
+                        }
+                    ]
+                },
+                "totalEmissionAndAccumulationYard": {
+                    "accumulation": [{
+                            "quantity": 0,
+                            "quantityCorrected": 0,
+                            "unit": "string",
+                            "substance": "string"
+                        }
+                    ],
+                    "emission": [{
+                            "quantity": 0,
+                            "quantityCorrected": 0,
+                            "unit": "string",
+                            "substance": "string"
+                        }
+                    ]
+                },
+                "totalEmissionAndAccumulationStall": {
+                    "accumulation": [{
+                            "quantity": 0,
+                            "quantityCorrected": 0,
+                            "unit": "string",
+                            "substance": "string"
+                        }
+                    ],
+                    "emission": [{
+                            "quantity": 0,
+                            "quantityCorrected": 0,
+                            "unit": "string",
+                            "substance": "string"
+                        }
+                    ]
+                },
+                "totalEmissionAndAccumulationAnimalStock": {
+                    "accumulation": [{
+                            "quantity": 0,
+                            "quantityCorrected": 0,
+                            "unit": "string",
+                            "substance": "string"
+                        }
+                    ],
+                    "emission": [{
+                            "quantity": 0,
+                            "quantityCorrected": 0,
+                            "unit": "string",
+                            "substance": "string"
+                        }
+                    ]
+                }
+            },
+```
 
