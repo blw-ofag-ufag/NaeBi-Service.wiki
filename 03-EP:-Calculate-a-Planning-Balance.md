@@ -1203,16 +1203,39 @@ Nutrient results showing accumulation and emission of nutrients along the chrono
             "fieldSpreading": {
             "fieldCultivation": {
             "totalEmissionFarm": {
+                "emission": [{
+                        "quantity": 0,
+                        "quantityCorrected": 0,
+                        "unit": "string",
+                        "substance": "string"
+                    }
+                ]
+            },
             "totalBalance": [{
+                    "quantity": 0,
+                    "quantityCorrected": 0,
+                    "unit": "string",
+                    "substance": "string"
+                }
+            ]
         }
 ```
-
 **`quantity` vs. `quantityCorrected`**
 
 Nutrient results are shown, as defined by eCH-standard with a `quantity` value for each nutrient `substance`.
 `quantity` shows value per nutrient without any correction calculation
 For the purpose of NBS a `quantityCorrected` was added, corresponding to the results being corrected by the input of EMF.
 For nutrient results used for enforcement of SuiBi and thus as well for SuiBi-PDF generation only `quantityCorrected` values are used.
+
+`nutrientCycle.nutrientBalance` results are divided into the following objects:
+
+* [`nutrientCycle.nutrientBalance.animalStock`](#nutrientCyclenutrientBalanceanimalStock)  
+* [`nutrientCycle.nutrientBalance.storage`](#nutrientCyclenutrientBalancestorage)  
+* [`nutrientCycle.nutrientBalance.farmManureTrading`](#nutrientCyclenutrientBalancefarmManureTrading)  
+* [`nutrientCycle.nutrientBalance.fieldSpreading`](#nutrientCyclenutrientBalancefieldSpreading)  
+* [`nutrientCycle.nutrientBalance.fieldCultivation`](#nutrientCyclenutrientBalancefieldCultivation)
+* [`nutrientCycle.nutrientBalance.totalEmissionFarm`](#nutrientCyclenutrientBalancetotalEmissionFarm)  
+* [`nutrientCycle.nutrientBalance.totalBalance`](#nutrientCyclenutrientBalancetotalBalance)
 
 #### `nutrientCycle.nutrientBalance.animalStock`
 The object `animalStock` inside `nutrientBalance` depicts nutrient results calculated from of animal detention and feeding inputs.  
@@ -1581,6 +1604,9 @@ Depicts the nutrients applied to the field. Results are shown, depending on `pro
 ##### Summation of Results 
 For each object listed above a summed result object is shown with the prefix `total[...]`. These objects show summed up nutrient result for the whole farm. Results are divided into accumulation and emission objects. 
 
+#### `nutrientCycle.nutrientBalance.fieldCultivation`
+The object `fieldCultivation` inside `nutrientBalance` depicts nutrient requirement calculation results for the declared cultivation. 
+
 **JSON Object Structure**
 
 ```yaml
@@ -1630,3 +1656,16 @@ Depicts the nutrients being transferred within the farm as a result of non ferti
 
 ##### `nutrientCycle.nutrientBalance.fieldCultivation.nutrientTransferUnfertilizedCultivation`
 Summation of results. Depicts total nutrient requirement for all the main crops belonging to the farm. Results are used for the final nutrient balance calculation (`nutrientCycle.nutrientBalance.totalBalance`).
+
+
+#### `nutrientCycle.nutrientBalance.totalEmissionFarm`
+Depicts the entirely emitted nitrogen compounds for the farm. The result is a summation of the nutrient emission results of the following objects:
+* `nutrientCycle.nutrientBalance.animalStock.totalEmissionAndAccumulationAnimalStock.emission`
+* `nutrientCycle.nutrientBalance.storage.totalEmissionAndAccumulationManureStorage.emission`
+* `nutrientCycle.nutrientBalance.fieldSpreading.totalEmissionAndAccumulationFieldSpreading.emission`
+
+#### `nutrientCycle.nutrientBalance.totalBalance`
+Depicts the final nutrient balance calculation result relevant for the official enforcement of SuiBi. The result is a balance of the following nutrient accumulation and nutrient requirement objects:
+* `nutrientCycle.nutrientBalance.animalStock.totalEmissionAndAccumulationPasture.accumulation`
+* `nutrientCycle.nutrientBalance.fieldSpreading.totalEmissionAndAccumulationFieldSpreading.accumulation`
+* `nutrientCycle.nutrientBalance.fieldCultivation.totalRequirementCultivationMainCrop.requirement`
