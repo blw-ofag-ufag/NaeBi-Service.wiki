@@ -1080,7 +1080,8 @@ For the purpose of NBS a `quantityCorrected` was added, corresponding to the res
 For nutrient results used for enforcement of SuiBi and thus as well for SuiBi-PDF generation only `quantityCorrected` values are used.
 
 #### `nutrientCycle.nutrientBalance.animalStock`
-The object `animalStock` inside `nutrientBalance` depicts nutrient results calculated from of animal detention and feeding inputs. 
+The object `animalStock` inside `nutrientBalance` depicts nutrient results calculated from of animal detention and feeding inputs.  
+
 **JSON Object Structure**
 
 ```yaml
