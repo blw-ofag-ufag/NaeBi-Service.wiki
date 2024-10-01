@@ -1612,20 +1612,26 @@ The object `fieldCultivation` inside `nutrientBalance` depicts nutrient requirem
 ```yaml
             "fieldCultivation": {
                 "requirementPerCultivationCategory": [{
-                        "quantity": 0,
-                        "unit": "string",
-                        "substance": "string",
                         "cultivationType": "string",
-                        "cultivationCategory": "string"
+                        "cultivationCategory": "string",
+                        "requirement": [{
+                                "quantity": 0,
+                                "unit": "string",
+                                "substance": "string"
+                            }
+                        ]
                     }
                 ],
                 "requirementPerAgronomicCropCategory": [{
-                        "quantity": 0,
-                        "unit": "string",
-                        "substance": "string",
                         "cultivationType": "string",
                         "agronomicCropCategory": "string",
-                        "fieldName": "string"
+                        "fieldName": "string",
+                        "requirement": [{
+                                "quantity": 0,
+                                "unit": "string",
+                                "substance": "string"
+                            }
+                        ]
                     }
                 ],
                 "nutrientTransferUnfertilizedCultivation": [{
@@ -1635,9 +1641,12 @@ The object `fieldCultivation` inside `nutrientBalance` depicts nutrient requirem
                     }
                 ],
                 "totalRequirementCultivationMainCrop": [{
-                        "quantity": 0,
-                        "unit": "string",
-                        "substance": "string"
+                        "requirement": [{
+                                "quantity": 0,
+                                "unit": "string",
+                                "substance": "string"
+                            }
+                        ]
                     }
                 ]
             }
