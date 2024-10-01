@@ -153,7 +153,7 @@ Objects and arrays are linked with their respective structure description
 | [`feeding`](#nutrientCycleanimalStockfeeding)                                                                 | object        | Feeding information of   `animalCategoryPRIF`.                                                                                                                                                                                                                                            | optional    | optional    | none                                                                                     |
 
 **Impact on Calculation Results**  
-Inputs inside request object `nutrientCycle.animalStock` may influence results of the following response objects:
+Inputs inside request object may influence results of the following response objects:
 * [`nutrientCycle.nutrientBalance.animalStock`](#nutrientCyclenutrientBalanceanimalStock)
 * [`nutrientCycle.nutrientBalance.storage`](#nutrientCyclenutrientBalancestorage)
 * [`nutrientCycle.nutrientBalance.farmManureTrading`](#nutrientCyclenutrientBalancefarmManureTrading)
@@ -172,7 +172,7 @@ Inputs inside request object `nutrientCycle.animalStock` may influence results o
 | `durationSum` | number(id)    | Number of `animalCategoryPRIF`   in days according to animal tracing. | mandatory | mandatory | none       |
 
 **Impact on Calculation Results**  
-Inputs inside request object `nutrientCycle.animalStock` may influence results of the following response objects:
+Inputs inside request object may influence results of the following response objects:
 * [`nutrientCycle.nutrientBalance.animalStock`](#nutrientCyclenutrientBalanceanimalStock)
 * [`nutrientCycle.nutrientBalance.storage`](#nutrientCyclenutrientBalancestorage)
 * [`nutrientCycle.nutrientBalance.farmManureTrading`](#nutrientCyclenutrientBalancefarmManureTrading)
@@ -190,7 +190,7 @@ Inputs inside request object `nutrientCycle.animalStock` may influence results o
 | `durationSum` | number(id)    | Number of   `animalCategoryPRIF`  in days according to animal tracing and after cantonal   correction.  | mandatory | mandatory | none       |
 
 **Impact on Calculation Results**  
-Inputs inside request object `nutrientCycle.animalStock` may influence results of the following response objects:
+Inputs inside request object may influence results of the following response objects:
 * [`nutrientCycle.nutrientBalance.animalStock`](#nutrientCyclenutrientBalanceanimalStock)
 * [`nutrientCycle.nutrientBalance.storage`](#nutrientCyclenutrientBalancestorage)
 * [`nutrientCycle.nutrientBalance.farmManureTrading`](#nutrientCyclenutrientBalancefarmManureTrading)
@@ -208,7 +208,7 @@ Inputs inside request object `nutrientCycle.animalStock` may influence results o
 | `durationSum`     | number(id)    | Total stay per   `animalCategoryPRIF` and year on the farm in days for all animal categories   self declared. | mandatory | mandatory | none       |
 
 **Impact on Calculation Results**  
-Inputs inside request object `nutrientCycle.animalStock` may influence results of the following response objects:
+Inputs inside request object may influence results of the following response objects:
 * [`nutrientCycle.nutrientBalance.animalStock`](#nutrientCyclenutrientBalanceanimalStock)
 * [`nutrientCycle.nutrientBalance.storage`](#nutrientCyclenutrientBalancestorage)
 * [`nutrientCycle.nutrientBalance.farmManureTrading`](#nutrientCyclenutrientBalancefarmManureTrading)
@@ -244,7 +244,7 @@ Objects and arrays are linked with their respective structure description
 
 
 **Impact on Calculation Results**  
-Inputs inside request object `nutrientCycle.animalStock.formOfDetention.pasture` may influence results of the following response objects:
+Inputs inside request object may influence results of the following response objects:
 * [`nutrientCycle.nutrientBalance.animalStock.emissionAndAccumulationPasture`](#nutrientCyclenutrientBalanceanimalStockemissionAndAccumulationPasture)
 * [`nutrientCycle.nutrientBalance.animalStock.emissionAndAccumulationYard`](#nutrientCyclenutrientBalanceanimalStockemissionAndAccumulationYard)
 * [`nutrientCycle.nutrientBalance.animalStock.emissionAndAccumulationStall`](#nutrientCyclenutrientBalanceanimalStockemissionAndAccumulationStall)
@@ -290,7 +290,7 @@ Inputs inside request object `nutrientCycle.animalStock.formOfDetention.pasture`
 | `yardHoursPerDay`                    | number(float) | Access time in hours per day to   the exercise yard. Only permitted for certain `stableSystem` and when   `hasYard` is set "true".                                                                                                | conditional | forbidden   | `stableSystem` `hasYard`                              |
 
 **Impact on Calculation Results**  
-Inputs inside request object `nutrientCycle.animalStock.formOfDetention.stall` may influence results of the following response objects:
+Inputs inside request object may influence results of the following response objects:
 * [`nutrientCycle.nutrientBalance.animalStock.emissionAndAccumulationPasture`](#nutrientCyclenutrientBalanceanimalStockemissionAndAccumulationPasture)
 * [`nutrientCycle.nutrientBalance.animalStock.emissionAndAccumulationYard`](#nutrientCyclenutrientBalanceanimalStockemissionAndAccumulationYard) 
 * [`nutrientCycle.nutrientBalance.animalStock.emissionAndAccumulationStall`](#nutrientCyclenutrientBalanceanimalStockemissionAndAccumulationStall)
@@ -323,7 +323,7 @@ Inputs inside request object `nutrientCycle.animalStock.formOfDetention.stall` m
 | [`summerFeeding`](#nutrientCycleanimalStockfeedingsummerFeeding) | object        | Information regarding feeding   hatibs during summer per `animalCategoryPRIF`. Only allowed for specific   `animalCategoryPRIF` | optional | forbidden | `animalCategoryPRIF` |
 
 **Impact on Calculation Results**  
-Inputs inside request object `nutrientCycle.animalStock.feeding` may influence results of the following response objects:
+Inputs inside request object may influence results of the following response objects:
 * [`nutrientCycle.fodderBalance.requiredEffectiveYieldFromFodderCropland.consumptionAnimalStock`](#nutrientCyclefodderBalancerequiredEffectiveYieldFromFodderCroplandconsumptionAnimalStock)
 * [`nutrientCycle.fodderBalance.requiredEffectiveYieldFromFodderCropland.totalConsumptionAnimalStock`](#nutrientCyclefodderBalancerequiredEffectiveYieldFromFodderCroplandtotalConsumptionAnimalStock)
 * [`nutrientCycle.fodderBalance.requiredEffectiveYieldFromFodderCropland.totalBalance`](#nutrientCyclefodderBalancerequiredEffectiveYieldFromFodderCroplandtotalBalance)
@@ -402,6 +402,14 @@ The object `storage` inside `nutrientCycle ` is used to percieve information reg
 | [`manurePit`](#nutrientCyclestoragemanurePit)   | array          | Object manure storage input for   manure derived from `animalStock`. If multiple manure pits are present   multiple `manurePit` objects can be declared.   | optional  | forbidden | none       |
 | [`slurryTank`](#nutrientCyclestorageslurryTank) | array          | Object slurry storage input for   slurry derived from `animalStock`. If multiple slurry tanks are present   multiple `slurryTank` objects can be declared. | optional  | forbidden | none       |
 
+**Impact on Calculation Results**  
+Inputs inside request object may influence results of the following response objects:
+* [`nutrientCycle.nutrientBalance.storage`](#nutrientCyclenutrientBalancestorage)
+* [`nutrientCycle.nutrientBalance.farmManureTrading`](#nutrientCyclenutrientBalancefarmManureTrading)
+* [`nutrientCycle.nutrientBalance.fieldSpreading`](#nutrientCyclenutrientBalancefieldSpreading)
+* [`nutrientCycle.nutrientBalance.totalEmissionFarm`](#nutrientCyclenutrientBalancetotalEmissionFarm)
+* [`nutrientCycle.nutrientBalance.totalBalance`](#nutrientCyclenutrientBalancetotalBalance)
+
 ##### `nutrientCycle.storage.manurePit`
 
 **Object Structure Description**
@@ -475,6 +483,14 @@ The object `farmManureTrading` inside `nutrientCycle ` is used to percieve infor
 |-------------------------------------------------------|-------|----------------------------------------------------------------|----------|----------|------------|
 | [`supply`](#nutrientCyclefarmManureTradingsupply)     | array | Object farm manure supply input   for supplied farm manure.    | optional | optional | none       |
 | [`dispense`](#nutrientCyclefarmManureTradingdispense) | array | Object farm manure dispense   input for dispensed farm manure. | optional | optional | none       |
+
+**Impact on Calculation Results**  
+Inputs inside request object may influence results of the following response objects:
+* [`nutrientCycle.nutrientBalance.storage`](#nutrientCyclenutrientBalancestorage)
+* [`nutrientCycle.nutrientBalance.farmManureTrading`](#nutrientCyclenutrientBalancefarmManureTrading)
+* [`nutrientCycle.nutrientBalance.fieldSpreading`](#nutrientCyclenutrientBalancefieldSpreading)
+* [`nutrientCycle.nutrientBalance.totalEmissionFarm`](#nutrientCyclenutrientBalancetotalEmissionFarm)
+* [`nutrientCycle.nutrientBalance.totalBalance`](#nutrientCyclenutrientBalancetotalBalance)
 
 ##### `nutrientCycle.farmManureTrading.supply`
 
@@ -559,6 +575,12 @@ The object`fieldSpreading` inside `nutrientCycle ` is used to percieve informait
 | [`manure`](#nutrientCyclefieldSpreadingmanure)         | object      | Object for manure application   characteristics input for manure derived from `storage.manurePit` and non   stored manure directly applied from `animalStock` or   `farmManureTrading.supply` | optional    | forbidden | none         |
 | [`fertiliser`](#nutrientCyclefieldSpreadingfertiliser) | array       | Object for mineral fertiliser   application input.                                                                                                                                           | optional    | optional  | none         |
 | [`recycling`](#nutrientCyclefieldSpreadingrecycling)   | array       | Object for recycling fertiliser   application input.                                                                                                                                         | optional    | optional  | none         |
+
+**Impact on Calculation Results**  
+Inputs inside request object may influence results of the following response objects:
+* [`nutrientCycle.nutrientBalance.fieldSpreading`](#nutrientCyclenutrientBalancefieldSpreading)
+* [`nutrientCycle.nutrientBalance.totalEmissionFarm`](#nutrientCyclenutrientBalancetotalEmissionFarm)
+* [`nutrientCycle.nutrientBalance.totalBalance`](#nutrientCyclenutrientBalancetotalBalance)
 
 ##### `nutrientCycle.fieldSpreading.slurry`
 
@@ -648,6 +670,15 @@ The object `lifetimePerformance` inside `nutrientCycle` is used to percieve info
 | [`beefCattle`](#nutrientCyclelifetimePerformancebeefCattle)   | object | Object beef cattle lifetime   performance input for `animalCategoryPRIF`. Belonging to `animalGroup` beef   catte.    | optional | optional | none       |
 | [`dairyCattle`](#nutrientCyclelifetimePerformancedairyCattle) | object | Object dairy cattle lifetime   performance input for `animalCategoryPRIF`. Belonging to `animalGroup` dairy   cattle. | optional | optional | none       |
 
+**Impact on Calculation Results**  
+Inputs inside request object may influence results of the following response objects:
+* [`nutrientCycle.nutrientBalance.animalStock`](#nutrientCyclenutrientBalanceanimalStock)
+* [`nutrientCycle.nutrientBalance.storage`](#nutrientCyclenutrientBalancestorage)
+* [`nutrientCycle.nutrientBalance.farmManureTrading`](#nutrientCyclenutrientBalancefarmManureTrading)
+* [`nutrientCycle.nutrientBalance.fieldSpreading`](#nutrientCyclenutrientBalancefieldSpreading)
+* [`nutrientCycle.nutrientBalance.totalEmissionFarm`](#nutrientCyclenutrientBalancetotalEmissionFarm)
+* [`nutrientCycle.nutrientBalance.totalBalance`](#nutrientCyclenutrientBalancetotalBalance)
+
 ##### `nutrientCycle.lifetimePerformance.beefCattle`
 
 **Object Structure Description**
@@ -705,6 +736,16 @@ The object `fodder` inside `nutrientCycle` is used to percieve information regar
 | [`cropFromNonFodderCropland`](#nutrientCyclefoddercropFromNonFodderCropland) | object        | Object fodder from non fodder cultivation cropland input for fodder balance calculation. For each fodder product one object needs to be declared. | optional | optional | none       |
 | `proportionStorageLoss`                                                | number(float) | Percentage storage loss for   fodder balance calculation.                                  | optional | optional | none       |
 | `totalBalanceErrorMargin`                                              | number(float) | Percentage storage loss for   fodder balance calculation.                                  | optional | optional | none       |
+
+**Impact on Calculation Results**  
+Inputs inside request object may influence results of the following response objects:
+* [`nutrientCycle.fodderBalance.requiredEffectiveYieldFromFodderCropland.dispensePerProduct`](#nutrientCyclefodderBalancerequiredEffectiveYieldFromFodderCroplanddispensePerProduct)
+* [`nutrientCycle.fodderBalance.requiredEffectiveYieldFromFodderCropland.supplyPerProduct`](#nutrientCyclefodderBalancerequiredEffectiveYieldFromFodderCroplanddsupplyPerProduct)
+* [`nutrientCycle.fodderBalance.requiredEffectiveYieldFromFodderCropland.cropFromNonFodderCroplandPerProduct`](#nutrientCyclefodderBalancerequiredEffectiveYieldFromFodderCroplandcropFromNonFodderCroplandPerProduct)
+* [`nutrientCycle.fodderBalance.requiredEffectiveYieldFromFodderCropland.dispensePerProduct`](#nutrientCyclefodderBalancerequiredEffectiveYieldFromFodderCroplanddispensePerProduct)
+* [`nutrientCycle.fodderBalance.requiredEffectiveYieldFromFodderCropland.totalBalance`](#nutrientCyclefodderBalancerequiredEffectiveYieldFromFodderCroplandtotalBalance)
+* [`nutrientCycle.fodderBalance.totalNutrientPoorFodder`](#nutrientCyclefodderBalancetotalNutrientPoorFodder)
+* [`nutrientCycle.fodderBalance.totalBalance`](#nutrientCyclefodderBalancetotalBalance)
 
 ##### `nutrientCycle.fodder.trading`
 
@@ -773,6 +814,12 @@ The object `fieldCultivation` inside `nutrientCycle` is used to percieve informa
 | [`fodderCropland`](#nutrientCyclefieldCultivationfodderCropland) | array         | Object fodder cropland input for   cultivations of the category fodder cropland. For each   `agronomicCropCategory` one object needs to be decleared.      | optional | optional | none       |
 | [`arableLand`](#nutrientCyclefieldCultivationarableLand)         | array         | Object fodder cropland input for   cultivations of the category arable land. For each `agronomicCropCategory`   one object needs to be decleared.          | optional | optional | none       |
 | [`special`](#nutrientCyclefieldCultivationspecial)               | array         | Object fodder cropland input for   cultivations of the category special cultivations. For each   `agronomicCropCategory` one object needs to be decleared. | optional | optional | none       |
+
+**Impact on Calculation Results**  
+Inputs inside request object may influence results of the following response objects:
+* [`nutrientCycle.nutrientBalance.fieldCultivation`](#nutrientCyclenutrientBalancefieldCultivation)
+* [`nutrientCycle.nutrientBalance.totalBalance`](#nutrientCyclenutrientBalancetotalBalance)
+* [`nutrientCycle.fieldCultivation`](#nutrientCyclefieldCultivation)
 
 ##### `nutrientCycle.fieldCultivation.fodderCropland`
 
@@ -954,6 +1001,13 @@ Resulting nutrient excretion from IMPEX can be transferred for multiple `animalC
 | [`trading`](#additionalModulesimpexanimalStocktrading)                       | array         | Object trading for declaration   of supply and dispense of declared `animalCategoryIMPEX`.                                                                                                                                        | optional    | optional    | none                  |
 | [`broilerRotation`](#additionalModulesimpexanimalStockbroilerRotation)       | array         | Object broiler rotation for of   stables and rotaions for calculation of lower bound nutrient excretion. Only   allowed for `animalCategoryIMPEX` broiler. For each stable one object   `broilerRotation` needs to be declared    | conditional | conditional | `animalCategoryIMPEX` |
 
+**Impact on Calculation Results**  
+Inputs inside request object may influence results of the following response objects:
+* [`additionalModules.impex.exportBalance`](#additionalModulesimpexexportBalance)
+* [`additionalModules.impex.broilerRotation`](#additionalModulesimpexbroilerRotation)
+* [`additionalModules.impex.totalBalancePerPeriod`](#additionalModulesimpextotalBalancePerPeriod)
+* [`additionalModules.impex.totalBalance`](#additionalModulesimpextotalBalance)
+* [`additionalModules.impex.totalBalanceSharePerAnimal`](#additionalModulesimpextotalBalanceSharePerAnimal)
 
 ##### `additionalModules.impex.animalStock.beginningInventory`
 
@@ -1056,6 +1110,13 @@ See [`impex.animalStock.beginningInventory`](#additionalModulesimpexanimalStockb
 | `endingInventory`                                                       | number(float) | Quantity in kilograms for  of declared `feedstuffProductType` during   end of impex period. Quantity in kilograms dry substance for roughage feed   stuff, in kilogram total feed stuff for concentrtated feed stuff or in kilogram   solid substance for other feed stuff categories.   | mandatory   | mandatory   | none                   |
 | [`trading`](#additionalModulesimpexfeedstufftrading)                     | object        | Object trading for declaration   of supply and dispense of declared `feedstuffProductType`.                                                                                                                                                                                              | optional    | optional    | none                   |
 
+**Impact on Calculation Results**  
+Inputs inside request object may influence results of the following response objects:
+* [`additionalModules.impex.importBalance`](#additionalModulesimpeximportBalance)
+* [`additionalModules.impex.totalBalanceSharePerAnimal`](#additionalModulesimpextotalBalanceSharePerAnimal)
+* [`additionalModules.impex.totalBalancePerPeriod`](#additionalModulesimpextotalBalancePerPeriod)
+* [`additionalModules.impex.totalBalance`](#additionalModulesimpextotalBalance)
+
 ##### `additionalModules.impex.feedstuff.nutritionalValues`
 
 **Object Structure Description**
@@ -1099,6 +1160,13 @@ See [`impex.feedstuff.trading.supply`](#additionalModulesimpexfeedstufftradingsu
 | [`livestockReportViaAnimalTracingOriginal`](#nutrientCycleanimalStocklivestockReportViaAnimalTracingOriginal) | object     | Information on animal stock data   according to animal tracing. Mandatory if   `livestockReportViaAnimalTracingFinal` and `selfReportedLivestock` are empty                         | conditional | conditional | `livestockReportedViaAnimalTracingFinal`      `selfReportedLivestock`                    |
 | [`livestockReportedViaAnimalTracingFinal`](#nutrientCycleanimalStocklivestockReportedViaAnimalTracingFinal)   | object     | Information on animal stock   according to animal tracing and cantonal correction. Mandatory if   `livestockReportViaAnimalTracingOriginal` and `selfReportedLivestock` are   empty | conditional | conditional | `livestockReportViaAnimalTracingOriginal`      `selfReportedLivestock`                   |
 | [`selfReportedLivestock`](#nutrientCycleanimalStockselfReportedLivestock)                                     | object     | Self declared information on   animal stock. Mandatory if `livestockReportViaAnimalTracingOriginal` and   `livestockReportViaAnimalTracingOriginal` are empty                       | conditional | conditional | `livestockReportViaAnimalTracingOriginal`      `livestockReportViaAnimalTracingOriginal` |
+
+**Impact on Calculation Results**  
+Inputs inside request object may influence results of the following response objects:
+* [`additionalModules.impex.balanceLowerBound`](#additionalModulesimpexbalanceLowerBound)
+* [`additionalModules.impex.totalBalanceSharePerAnimal`](#additionalModulesimpextotalBalanceSharePerAnimal)
+* [`additionalModules.impex.totalBalancePerPeriod`](#additionalModulesimpextotalBalancePerPeriod)
+* [`additionalModules.impex.totalBalance`](#additionalModulesimpextotalBalance)
 
 # Response Structure
 
