@@ -1678,3 +1678,145 @@ Depicts the final nutrient balance calculation result relevant for the official 
 * `nutrientCycle.nutrientBalance.animalStock.totalEmissionAndAccumulationPasture.accumulation`
 * `nutrientCycle.nutrientBalance.fieldSpreading.totalEmissionAndAccumulationFieldSpreading.accumulation`
 * `nutrientCycle.nutrientBalance.fieldCultivation.totalRequirementCultivationMainCrop.requirement`
+
+### `nutrientCycle.fodderBalance`
+`fodderBalance` shows results of fodder balance calculation, based on fodder trading, animal consumption, crop from non fodder cropland and effective yield of field cultivation. Results of fodder balance calculation are subsequently used to calculate `effectiveYield` for non-intense, medium intense and intense meadow cultivation, as for those type of cultivation yield estimation is nearly impossible for user.
+
+**JSON Object Structure (Collapsed)**
+
+```yaml
+        "fodderBalance": {
+            "requiredEffectiveYieldFromFodderCropland": {
+                "consumptionAnimalStock": [{
+                "dispensePerProduct": [{
+                "supplyPerProduct": [{
+                "cropFromNonFodderCroplandPerProduct": [{
+                "totalConsumptionAnimalStock": {
+                "totalDispense": {
+                "totalSupply": {
+                "totalCropFromNonFodderCropland": {
+                "totalBalance": {
+            },
+            "totalEffectiveYieldFromFodderCropland": {
+                "quantity": 0,
+                "unit": "string",
+                "proportionNutrientPoorFodder": 0
+            },
+            "totalNutrientPoorFodder": {
+                "quantity": 0,
+                "unit": "string"
+            },
+            "totalBalance": {
+                "quantity": 0,
+                "unit": "string"
+            }
+        },
+```
+
+`nutrientCycle.fodderBalance` results are divided into the following objects:
+
+* [`nutrientCycle.fodderBalance.requiredEffectiveYieldFromFodderCropland.consumptionAnimalStock`](#nutrientCyclefodderBalancerequiredEffectiveYieldFromFodderCroplandconsumptionAnimalStock)  
+* [`nutrientCycle.fodderBalance.requiredEffectiveYieldFromFodderCropland.dispensePerProduct`](#nutrientCyclefodderBalancerequiredEffectiveYieldFromFodderCroplanddispensePerProduct)  
+* [`nutrientCycle.fodderBalance.requiredEffectiveYieldFromFodderCropland.supplyPerProduct`](#nutrientCyclefodderBalancerequiredEffectiveYieldFromFodderCroplandsupplyPerProduct)  
+* [`nutrientCycle.fodderBalance.requiredEffectiveYieldFromFodderCropland.cropFromNonFodderCroplandPerProduct`](#nutrientCyclefodderBalancerequiredEffectiveYieldFromFodderCroplandcropFromNonFodderCroplandPerProduct)  
+* [`nutrientCycle.fodderBalance.requiredEffectiveYieldFromFodderCropland.totalBalance`](#nutrientCyclefodderBalancerequiredEffectiveYieldFromFodderCroplandtotalBalance)  
+* [`nutrientCycle.fodderBalance.totalEffectiveYieldFromFodderCropland`](#nutrientCyclefodderBalancetotalEffectiveYieldFromFodderCropland)  
+* [`nutrientCycle.fodderBalance.totalNutrientPoorFodder`](#nutrientCycleconsumptionAnimalStocktotalNutrientPoorFodder)  
+* [`nutrientCycle.fodderBalance.totalBalance`](#nutrientCycleconsumptionAnimalStocktotalBalance)  
+
+#### `nutrientCycle.fodderBalance.requiredEffectiveYieldFromFodderCropland`
+The object `requiredEffectiveYieldFromFodderCropland` inside `fodderBalance` depicts total effective yield which cultivation needs to produce in order to cover required fodder consumption from animal livestock.
+
+**JSON Object Structure**
+
+```yaml
+            "requiredEffectiveYieldFromFodderCropland": {
+                "consumptionAnimalStock": [{
+                        "animalCategoryPRIF": "string",
+                        "quantity": 0,
+                        "averageQuantity": 0,
+                        "unit": "string"
+                    }
+                ],
+                "dispensePerProduct": [{
+                        "quantity": 0,
+                        "unit": "string",
+                        "feedstuffProductType": "string",
+                        "isNutrientPoorFodder": true
+                    }
+                ],
+                "supplyPerProduct": [{
+                        "quantity": 0,
+                        "unit": "string",
+                        "feedstuffProductType": "string",
+                        "isNutrientPoorFodder": true
+                    }
+                ],
+                "cropFromNonFodderCroplandPerProduct": [{
+                        "quantity": 0,
+                        "unit": "string",
+                        "feedstuffProductType": "string",
+                        "isNutrientPoorFodder": true
+                    }
+                ],
+                "totalConsumptionAnimalStock": {
+                    "quantity": 0,
+                    "unit": "string"
+                },
+                "totalDispense": {
+                    "quantity": 0,
+                    "unit": "string",
+                    "proportionNutrientPoorFodder": 0
+                },
+                "totalSupply": {
+                    "quantity": 0,
+                    "unit": "string",
+                    "proportionNutrientPoorFodder": 0
+                },
+                "totalCropFromNonFodderCropland": {
+                    "quantity": 0,
+                    "unit": "string",
+                    "proportionNutrientPoorFodder": 0
+                },
+                "totalBalance": {
+                    "quantity": 0,
+                    "unit": "string",
+                    "proportionStorageLoss": 0,
+                    "totalBalanceErrorMargin": 0
+                }
+            }
+```
+
+For this purpose results are divided into the following objects:
+
+##### `nutrientCycle.fodderBalance.requiredEffectiveYieldFromFodderCropland.consumptionAnimalStock`
+Depicts the fodder consumption of the animal livestock. Results are shown per `animalCategoryPRIF`.
+
+##### `nutrientCycle.fodderBalance.requiredEffectiveYieldFromFodderCropland.dispensePerProduct` 
+Depicts the amount of fodder dispensed from the farm. Results are shown per `feedstuffProductType`.
+
+##### `nutrientCycle.fodderBalance.requiredEffectiveYieldFromFodderCropland.supplyPerProduct` 
+Depicts the amount of fodder supplied to the farm. Results are shown per `feedstuffProductType`.
+
+##### `nutrientCycle.fodderBalance.requiredEffectiveYieldFromFodderCropland.cropFromNonFodderCroplandPerProduct` 
+Depicts the amount of fodder produced by cultivation not belonging to fodder cropland. Results are shown per `feedstuffProductType`.
+
+##### Summation of Results 
+For each object listed above a summed result object is shown with the prefix `total[...]`. These objects show summed up nutrient result for the whole farm.
+
+##### `nutrientCycle.fodderBalance.requiredEffectiveYieldFromFodderCropland.totalBalance` 
+Depicts the amount of fodder (= effective yield) which cultivation needs to produce. The result is a balance of the summation results of the objects inside `requiredEffectiveYieldFromFodderCropland`.
+
+#### `nutrientCycle.fodderBalance.totalEffectiveYieldFromFodderCropland` 
+Depicts the entire amount of produced effective yield by fodder cultivation. The result is a summation of the ´effectiveYield´ results of the objects:
+* `nutrientCycle.fieldCultivation.areaAndYieldPerCultivationCategory.areaAreaAndYieldPerCultivationType`
+
+#### `nutrientCycle.fodderBalance.totalNutrientPoorFodder` 
+Depicts the entire amount of fed nutrient poor fodder. The result is a balance calculation of the results of the following objects:
+* `nutrientCycle.fodderBalance.requiredEffectiveYieldFromFodderCropland.totalBalance` 
+* `nutrientCycle.fodderBalance.totalEffectiveYieldFromFodderCropland` 
+
+#### `nutrientCycle.fodderBalance.totalBalance` 
+Shows the final results of fodder balance calculation. The result is a balance calculation of the results of the following objects:
+* `nutrientCycle.fodderBalance.requiredEffectiveYieldFromFodderCropland.totalBalance` 
+* `nutrientCycle.fodderBalance.totalEffectiveYieldFromFodderCropland` 
