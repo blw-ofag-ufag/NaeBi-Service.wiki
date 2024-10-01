@@ -152,6 +152,16 @@ Objects and arrays are linked with their respective structure description
 | `hasLinearCorrectionDerivedExcretion`                                                                         | boolean       | Has to be set "true"   when nutrient accumulation for animal is derived from `linearCorrection` in   additionalModules. Can only be set as true if same `animalCategoryPRIF` is   used for `linearCorrection` calculation.                                                                | optional    | optional    | `additionalModules.linearCorrection.balanceLowerBoun`                                    |
 | [`feeding`](#nutrientCycleanimalStockfeeding)                                                                 | object        | Feeding information of   `animalCategoryPRIF`.                                                                                                                                                                                                                                            | optional    | optional    | none                                                                                     |
 
+**Impact on Calculation Results**  
+Inputs inside request object `nutrientCycle.animalStock` may influence results of the following response objects:
+* [`nutrientCycle.nutrientBalance.animalStock`](#nutrientCyclenutrientBalanceanimalStock)
+* [`nutrientCycle.nutrientBalance.storage`](#nutrientCyclenutrientBalancestorage)
+* [`nutrientCycle.nutrientBalance.farmManureTrading`](#nutrientCyclenutrientBalancefarmManureTrading)
+* [`nutrientCycle.nutrientBalance.fieldSpreading`](#nutrientCyclenutrientBalancefieldSpreading)
+* [`nutrientCycle.nutrientBalance.totalEmissionFarm`](#nutrientCyclenutrientBalancetotalEmissionFarm)
+* [`nutrientCycle.nutrientBalance.totalBalance`](#nutrientCyclenutrientBalancetotalBalance)
+
+
 ##### `nutrientCycle.animalStock.livestockReportViaAnimalTracingOriginal`
 
 **Object Structure Description**
@@ -160,6 +170,15 @@ Objects and arrays are linked with their respective structure description
 |---------------|---------------|--------------------------------------------------------------------------------------------------------------|-----------|-----------|------------|
 | `quantity`    | number(float) | Number of `animalCategoryPRIF` according to animal tracing.         | mandatory | mandatory | none       |
 | `durationSum` | number(id)    | Number of `animalCategoryPRIF`   in days according to animal tracing. | mandatory | mandatory | none       |
+
+**Impact on Calculation Results**  
+Inputs inside request object `nutrientCycle.animalStock` may influence results of the following response objects:
+* [`nutrientCycle.nutrientBalance.animalStock`](#nutrientCyclenutrientBalanceanimalStock)
+* [`nutrientCycle.nutrientBalance.storage`](#nutrientCyclenutrientBalancestorage)
+* [`nutrientCycle.nutrientBalance.farmManureTrading`](#nutrientCyclenutrientBalancefarmManureTrading)
+* [`nutrientCycle.nutrientBalance.fieldSpreading`](#nutrientCyclenutrientBalancefieldSpreading)
+* [`nutrientCycle.nutrientBalance.totalEmissionFarm`](#nutrientCyclenutrientBalancetotalEmissionFarm) 
+* [`nutrientCycle.nutrientBalance.totalBalance`](#nutrientCyclenutrientBalancetotalBalance)
 
 ##### `nutrientCycle.animalStock.livestockReportedViaAnimalTracingFinal`
 
@@ -170,6 +189,15 @@ Objects and arrays are linked with their respective structure description
 | `quantity`    | number(float) | Number of `animalCategoryPRIF`   according to animal tracing and after   cantonal correction.             | mandatory | mandatory | none       |
 | `durationSum` | number(id)    | Number of   `animalCategoryPRIF`  in days according to animal tracing and after cantonal   correction.  | mandatory | mandatory | none       |
 
+**Impact on Calculation Results**  
+Inputs inside request object `nutrientCycle.animalStock` may influence results of the following response objects:
+* [`nutrientCycle.nutrientBalance.animalStock`](#nutrientCyclenutrientBalanceanimalStock)
+* [`nutrientCycle.nutrientBalance.storage`](#nutrientCyclenutrientBalancestorage)
+* [`nutrientCycle.nutrientBalance.farmManureTrading`](#nutrientCyclenutrientBalancefarmManureTrading)
+* [`nutrientCycle.nutrientBalance.fieldSpreading`](#nutrientCyclenutrientBalancefieldSpreading)
+* [`nutrientCycle.nutrientBalance.totalEmissionFarm`](#nutrientCyclenutrientBalancetotalEmissionFarm) 
+* [`nutrientCycle.nutrientBalance.totalBalance`](#nutrientCyclenutrientBalancetotalBalance)
+
 ##### `nutrientCycle.animalStock.selfReportedLivestock`
 
 **Object Structure Description**
@@ -178,6 +206,15 @@ Objects and arrays are linked with their respective structure description
 |-------------------|---------------|---------------------------------------------------------------------------------------------------------------|-----------|-----------|------------|
 | `averageQuantity` | number(float) | Total number of animals per   `animalCategoryPRIF` of all animal categories self declared.                    | mandatory | mandatory | none       |
 | `durationSum`     | number(id)    | Total stay per   `animalCategoryPRIF` and year on the farm in days for all animal categories   self declared. | mandatory | mandatory | none       |
+
+**Impact on Calculation Results**  
+Inputs inside request object `nutrientCycle.animalStock` may influence results of the following response objects:
+* [`nutrientCycle.nutrientBalance.animalStock`](#nutrientCyclenutrientBalanceanimalStock)
+* [`nutrientCycle.nutrientBalance.storage`](#nutrientCyclenutrientBalancestorage)
+* [`nutrientCycle.nutrientBalance.farmManureTrading`](#nutrientCyclenutrientBalancefarmManureTrading)
+* [`nutrientCycle.nutrientBalance.fieldSpreading`](#nutrientCyclenutrientBalancefieldSpreading)
+* [`nutrientCycle.nutrientBalance.totalEmissionFarm`](#nutrientCyclenutrientBalancetotalEmissionFarm) 
+* [`nutrientCycle.nutrientBalance.totalBalance`](#nutrientCyclenutrientBalancetotalBalance)
 
 ##### `nutrientCycle.animalStock.formOfDetention`
 
@@ -204,6 +241,18 @@ Objects and arrays are linked with their respective structure description
 |---------------|---------------|----------------------------------------------------------------------------------------------------------------------------------------------------|-------------|-------------|-----------------------------------|
 | `days`        | number(float) | Number of days per year spent on   pasture per `animalCategoryPRIF`. Cannot be empty, when hasGrazing is set   "true". Exceptions described below. | conditional | conditional | `hasGrazing` `animalCategoryPRIF` |
 | `hoursPerDay` | number(float) | Hours per day spent on pasture   per `animalCategoryPRIF`. Cannot be empty, when hasGrazing is set   "true". Exceptions described below.           | conditional | conditional | `hasGrazing` `animalCategoryPRIF` |
+
+
+**Impact on Calculation Results**  
+Inputs inside request object `nutrientCycle.animalStock.formOfDetention.pasture` may influence results of the following response objects:
+* [`nutrientCycle.nutrientBalance.animalStock.emissionAndAccumulationPasture`](#nutrientCyclenutrientBalanceanimalStockemissionAndAccumulationPasture)
+* [`nutrientCycle.nutrientBalance.animalStock.emissionAndAccumulationYard`](#nutrientCyclenutrientBalanceanimalStockemissionAndAccumulationYard)
+* [`nutrientCycle.nutrientBalance.animalStock.emissionAndAccumulationStall`](#nutrientCyclenutrientBalanceanimalStockemissionAndAccumulationStall)
+* [`nutrientCycle.nutrientBalance.storage`](#nutrientCyclenutrientBalancestorage)
+* [`nutrientCycle.nutrientBalance.farmManureTrading`](#nutrientCyclenutrientBalancefarmManureTrading)
+* [`nutrientCycle.nutrientBalance.fieldSpreading`](#nutrientCyclenutrientBalancefieldSpreading)
+* [`nutrientCycle.nutrientBalance.totalEmissionFarm`](#nutrientCyclenutrientBalancetotalEmissionFarm) 
+* [`nutrientCycle.nutrientBalance.totalBalance`](#nutrientCyclenutrientBalancetotalBalance)
 
 **Exceptions for ExBi:**
 `days` & `hoursPerDay`
@@ -240,6 +289,17 @@ Objects and arrays are linked with their respective structure description
 | `yardDays`                           | number(float) | Access time in days per year to   the exercise yard. Mandatory when `hasYard` is set "true" otherwise   not permitted.                                                                                                            | conditional | conditional | `stableSystem` `hasYard`                              |
 | `yardHoursPerDay`                    | number(float) | Access time in hours per day to   the exercise yard. Only permitted for certain `stableSystem` and when   `hasYard` is set "true".                                                                                                | conditional | forbidden   | `stableSystem` `hasYard`                              |
 
+**Impact on Calculation Results**  
+Inputs inside request object `nutrientCycle.animalStock.formOfDetention.stall` may influence results of the following response objects:
+* [`nutrientCycle.nutrientBalance.animalStock.emissionAndAccumulationPasture`](#nutrientCyclenutrientBalanceanimalStockemissionAndAccumulationPasture)
+* [`nutrientCycle.nutrientBalance.animalStock.emissionAndAccumulationYard`](#nutrientCyclenutrientBalanceanimalStockemissionAndAccumulationYard) 
+* [`nutrientCycle.nutrientBalance.animalStock.emissionAndAccumulationStall`](#nutrientCyclenutrientBalanceanimalStockemissionAndAccumulationStall)
+* [`nutrientCycle.nutrientBalance.storage`](#nutrientCyclenutrientBalancestorage)
+* [`nutrientCycle.nutrientBalance.farmManureTrading`](#nutrientCyclenutrientBalancefarmManureTrading)
+* [`nutrientCycle.nutrientBalance.fieldSpreading`](#nutrientCyclenutrientBalancefieldSpreading)
+* [`nutrientCycle.nutrientBalance.totalEmissionFarm`](#nutrientCyclenutrientBalancetotalEmissionFarm) 
+* [`nutrientCycle.nutrientBalance.totalBalance`](#nutrientCyclenutrientBalancetotalBalance)
+
 **Exceptions for SuiBi:**
 
 `hasStableDeepLitter`
@@ -261,6 +321,13 @@ Objects and arrays are linked with their respective structure description
 | `concentratedFeedstuffConsumption`                               | number(float) | Totally consumed concentraded   Feedstuff in kilograms  per `animalCategoryPRIF`. Only allowed for specific   `animalCategoryPRIF`      | optional | optional  | `animalCategoryPRIF` |
 | [`winterFeeding`](#nutrientCycleanimalStockfeedingwinterFeeding) | object        | Information regarding feeding   hatibs during winter per `animalCategoryPRIF`. Only allowed for specific   `animalCategoryPRIF` | optional | forbidden | `animalCategoryPRIF` |
 | [`summerFeeding`](#nutrientCycleanimalStockfeedingsummerFeeding) | object        | Information regarding feeding   hatibs during summer per `animalCategoryPRIF`. Only allowed for specific   `animalCategoryPRIF` | optional | forbidden | `animalCategoryPRIF` |
+
+**Impact on Calculation Results**  
+Inputs inside request object `nutrientCycle.animalStock.feeding` may influence results of the following response objects:
+* [`nutrientCycle.fodderBalance.requiredEffectiveYieldFromFodderCropland.consumptionAnimalStock`](#nutrientCyclefodderBalancerequiredEffectiveYieldFromFodderCroplandconsumptionAnimalStock)
+* [`nutrientCycle.fodderBalance.requiredEffectiveYieldFromFodderCropland.totalConsumptionAnimalStock`](#nutrientCyclefodderBalancerequiredEffectiveYieldFromFodderCroplandtotalConsumptionAnimalStock)
+* [`nutrientCycle.fodderBalance.requiredEffectiveYieldFromFodderCropland.totalBalance`](#nutrientCyclefodderBalancerequiredEffectiveYieldFromFodderCroplandtotalBalance)
+* [`nutrientCycle.fodderBalance.totalBalance`](#nutrientCyclefodderBalancetotalBalance)
 
 ##### `nutrientCycle.animalStock.feeding.winterFeeding`
 
@@ -1074,7 +1141,7 @@ Nutrient results showing accumulation and emission of nutrients along the chrono
 
 **`quantity` vs. `quantityCorrected`**
 
-Nutrient results are shown, as defined by eCH-standard with a `quantity` values for each nutrient `substance`.
+Nutrient results are shown, as defined by eCH-standard with a `quantity` value for each nutrient `substance`.
 `quantity` shows value per nutrient without any correction calculation
 For the purpose of NBS a `quantityCorrected` was added, corresponding to the results being corrected by the input of EMF.
 For nutrient results used for enforcement of SuiBi and thus as well for SuiBi-PDF generation only `quantityCorrected` values are used.
