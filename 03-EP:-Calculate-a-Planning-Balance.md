@@ -1392,7 +1392,7 @@ For this purpose results are divided into the following objects:
 Depicts the entirely accumulated nutrients having left the sphincter of the animal, before being distributes via calculation over pasture, yard and stall. Results are shown per `animalCategoryPRIF`. 
 
 ##### `nutrientCycle.nutrientBalance.animalStock.emissionAndAccumulationPasture`
-Depicts the accumulated nutrients during the stay on the pasture, also known as grazing. Results are shown per `animalCategoryPRIF`. NVERF results from pasture are directly used for nutrient balance calculation as the nutrients are directly available to plants of pasture. Results are divided into accumulation and emission objects. 
+Depicts the accumulated nutrients during the stay on the pasture, also known as grazing. Results are shown per `animalCategoryPRIF`. Results from pasture are directly used for nutrient balance calculation (`nutrientCycle.nutrientBalance.totalBalance`). as the nutrients are directly available to plants of pasture. Results are divided into accumulation and emission objects. 
 
 ##### `nutrientCycle.nutrientBalance.animalStock.emissionAndAccumulationYard`
 Depicts the accumulated nutrients during the stay inside the yard. Results are shown per `animalCategoryPRIF`. Results are divided into accumulation and emission objects. 
@@ -1400,5 +1400,233 @@ Depicts the accumulated nutrients during the stay inside the yard. Results are s
 ##### `nutrientCycle.nutrientBalance.animalStock.emissionAndAccumulationStall`
 Depicts the accumulated nutrients during the stay inside the stall. Results are shown per `animalCategoryPRIF`. Results are divided into accumulation and emission objects. 
 
+##### Summation of Results 
 For each object listed above a summed result object is shown with the prefix `total[...]`. These objects show summed up nutrient result for the whole farm and are again divided into accumulation and emission objects. 
 
+#### `nutrientCycle.nutrientBalance.storage`
+The object `storage` inside `nutrientBalance` depicts nutrient calculation results form stored farm manure derived form animal livestock housing system (`nutrientCycle.nutrientBalance.animalStock.emissionAndAccumulationYard` and `nutrientCycle.nutrientBalance.animalStock.emissionAndAccumulationStall`) balanced with supplied and dispensed farm manure (`nutrientCycle.nutrientBalance.animalStock.farmManureTrading`). 
+
+**JSON Object Structure**
+
+```yaml
+            "storage": {
+                "emissionAndAccumulationManureStorage": {
+                    "accumulation": [{
+                            "quantity": 0,
+                            "quantityCorrected": 0,
+                            "unit": "string",
+                            "substance": "string",
+                            "productFamilyType": "string",
+                            "typeOfManureRecyclingProduct": "string"
+                        }
+                    ],
+                    "emission": [{
+                            "quantity": 0,
+                            "quantityCorrected": 0,
+                            "unit": "string",
+                            "substance": "string",
+                            "productFamilyType": "string",
+                            "typeOfManureRecyclingProduct": "string"
+                        }
+                    ]
+                },
+                "totalEmissionAndAccumulationManureStorage": {
+                    "accumulation": [{
+                            "quantity": 0,
+                            "quantityCorrected": 0,
+                            "unit": "string",
+                            "substance": "string"
+                        }
+                    ],
+                    "emission": [{
+                            "quantity": 0,
+                            "quantityCorrected": 0,
+                            "unit": "string",
+                            "substance": "string"
+                        }
+                    ]
+                }
+            }
+```
+
+For this purpose results are divided into the following objects:
+
+##### `nutrientCycle.nutrientBalance.animalStock.emissionAndAccumulationManureStorage`
+Depicts the nutrients of available farm manure inside storage such as slurry tanks or manure pits. Results are shown per `typeOfManureRecyclingProduct`. Results are divided into accumulation and emission objects. 
+
+##### Summation of Results 
+For each object listed above a summed result object is shown with the prefix `total[...]`. These objects show summed up nutrient result for the whole farm and are again divided into accumulation and emission objects. 
+
+#### `nutrientCycle.nutrientBalance.farmManureTrading`
+The object `farmManureTrading` inside `nutrientBalance` depicts nutrient calculation results form supplied and dispensed farm manure. Result is finally being used to calculate nutrient content in storage (`nutrientCycle.nutrientBalance.animalStock.emissionAndAccumulationManureStorage`) and applied to the cultivations (`nutrientCycle.nutrientBalance.animalStock.fieldSpreading`). 
+
+**JSON Object Structure**
+
+```yaml
+            "farmManureTrading": {
+                "dispensePerProduct": [{
+                        "quantity": 0,
+                        "unit": "string",
+                        "typeOfManureRecyclingProduct": "string",
+                        "ingredient": [{
+                                "quantity": 0,
+                                "unit": "string",
+                                "substance": "string"
+                            }
+                        ]
+                    }
+                ],
+                "supplyPerProduct": [{
+                        "quantity": 0,
+                        "unit": "string",
+                        "typeOfManureRecyclingProduct": "string",
+                        "ingredient": [{
+                                "quantity": 0,
+                                "unit": "string",
+                                "substance": "string"
+                            }
+                        ]
+                    }
+                ],
+                "balancePerProduct": [{
+                        "quantity": 0,
+                        "unit": "string",
+                        "typeOfManureRecyclingProduct": "string",
+                        "ingredient": [{
+                                "quantity": 0,
+                                "unit": "string",
+                                "substance": "string"
+                            }
+                        ]
+                    }
+                ],
+                "totalBalance": {
+                    "ingredient": [{
+                            "quantity": 0,
+                            "unit": "string",
+                            "substance": "string"
+                        }
+                    ]
+                }
+            }
+```
+
+For this purpose results are divided into the following objects:
+
+##### `nutrientCycle.nutrientBalance.farmManureTrading.dispensePerProduct`
+Depicts the nutrients including the quantity of farm manure product being dispensed form the farm. Results are shown per `typeOfManureRecyclingProduct`.
+
+##### `nutrientCycle.nutrientBalance.farmManureTrading.supplyPerProduct`
+Depicts the nutrients including the quantity of farm manure product being supplied to the farm. Results are shown per `typeOfManureRecyclingProduct`. 
+
+##### `nutrientCycle.nutrientBalance.farmManureTrading.balancePerProduct`
+Depicts the nutrients including the quantity of farm manure product when balancing supply with dispense. Results are shown per `typeOfManureRecyclingProduct`.  
+
+##### Summation of Results 
+For each object listed above a summed result object is shown with the prefix `total[...]`. These objects show summed up nutrient result for the whole farm. 
+
+#### `nutrientCycle.nutrientBalance.fieldSpreading`
+The object `fieldSpreading` inside `nutrientBalance` depicts nutrient calculation results from applied farm manure, recycling and mineral fertiliser to the field. Results from field spreading are directly used for nutrient balance calculation (`nutrientCycle.nutrientBalance.totalBalance`). as the nutrients are available to cultivations.
+
+**JSON Object Structure**
+
+```yaml
+            "fieldSpreading": {
+                "emissionAndAccumulationFieldSpreading": {
+                    "accumulation": [{
+                            "quantity": 0,
+                            "quantityCorrected": 0,
+                            "unit": "string",
+                            "substance": "string",
+                            "fertiliserProductCategory": "string",
+                            "productFamilyType": "string",
+                            "typeOfManureRecyclingProduct": "string"
+                        }
+                    ],
+                    "emission": [{
+                            "quantity": 0,
+                            "quantityCorrected": 0,
+                            "unit": "string",
+                            "substance": "string",
+                            "productFamilyType": "string",
+                            "typeOfManureRecyclingProduct": "string",
+                            "fertiliserProductCategory": "string"
+                        }
+                    ]
+                },
+                "totalEmissionAndAccumulationFieldSpreading": {
+                    "accumulation": [{
+                            "quantity": 0,
+                            "quantityCorrected": 0,
+                            "unit": "string",
+                            "substance": "string"
+                        }
+                    ],
+                    "emission": [{
+                            "quantity": 0,
+                            "quantityCorrected": 0,
+                            "unit": "string",
+                            "substance": "string"
+                        }
+                    ]
+                }
+            }
+```
+
+For this purpose results are divided into the following objects:
+
+##### `nutrientCycle.nutrientBalance.fieldSpreading.emissionAndAccumulationFieldSpreading`
+Depicts the nutrients applied to the field. Results are shown, depending on `productFamilyType`, either per `typeOfManureRecyclingProduct` or per `fertiliserProductCategory`. Results are divided into accumulation and emission objects. 
+
+##### Summation of Results 
+For each object listed above a summed result object is shown with the prefix `total[...]`. These objects show summed up nutrient result for the whole farm. Results are divided into accumulation and emission objects. 
+
+**JSON Object Structure**
+
+```yaml
+            "fieldCultivation": {
+                "requirementPerCultivationCategory": [{
+                        "quantity": 0,
+                        "unit": "string",
+                        "substance": "string",
+                        "cultivationType": "string",
+                        "cultivationCategory": "string"
+                    }
+                ],
+                "requirementPerAgronomicCropCategory": [{
+                        "quantity": 0,
+                        "unit": "string",
+                        "substance": "string",
+                        "cultivationType": "string",
+                        "agronomicCropCategory": "string",
+                        "fieldName": "string"
+                    }
+                ],
+                "nutrientTransferUnfertilizedCultivation": [{
+                        "quantity": 0,
+                        "unit": "string",
+                        "substance": "string"
+                    }
+                ],
+                "totalRequirementCultivationMainCrop": [{
+                        "quantity": 0,
+                        "unit": "string",
+                        "substance": "string"
+                    }
+                ]
+            }
+```
+
+For this purpose results are divided into the following objects:
+
+##### `nutrientCycle.nutrientBalance.fieldCultivation.requirementPerCultivationCategory`
+Depicts the nutrients required per cultivation. Results are shown per `cultivationCategory` and `cultivationType`.
+
+##### `nutrientCycle.nutrientBalance.fieldCultivation.requirementPerCultivationCategory`
+Depicts the nutrients required per cultivation. Results are shown per `agronomicCropCategory` and `cultivationType`.
+
+##### `nutrientCycle.nutrientBalance.fieldCultivation.nutrientTransferUnfertilizedCultivation`
+Depicts the nutrients being transferred within the farm as a result of non fertilisable cultivation being present.
+
+##### `nutrientCycle.nutrientBalance.fieldCultivation.nutrientTransferUnfertilizedCultivation`
+Summation of results. Depicts total nutrient requirement for all the main crops belonging to the farm. Results are used for the final nutrient balance calculation (`nutrientCycle.nutrientBalance.totalBalance`).
