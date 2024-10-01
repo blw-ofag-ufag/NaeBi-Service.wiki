@@ -1072,23 +1072,15 @@ Nutrient results showing accumulation and emission of nutrients along the chrono
         }
 ```
 
+**`quantity` vs. `quantityCorrected`**
+
+Nutrient results are shown, as defined by eCH-standard with a `quantity` values for each nutrient `substance`.
+`quantity` shows value per nutrient without any correction calculation
+For the purpose of NBS a `quantityCorrected` was added, corresponding to the results being corrected by the input of EMF.
+For nutrient results used for enforcement of SuiBi and thus as well for SuiBi-PDF generation only `quantityCorrected` values are used.
+
 #### `nutrientCycle.nutrientBalance.animalStock`
-The object `animalStock` inside `nutrientBalance` depicts nutrient results calculated from of animal detention and feeding inputs. For this purpose results are divided into the following objects:
-
-##### `nutrientCycle.nutrientBalance.animalStock.accumulationEntireExcretion`
-Depicts the entirely accumulated nutrients having left the sphincter of the animal, before being distributes via calculation over pasture, yard and stall. Results are shown per `animalCategoryPRIF`. 
-
-##### `nutrientCycle.nutrientBalance.animalStock.emissionAndAccumulationPasture`
-Depicts the accumulated nutrients during the stay on the pasture, also known as grazing. Results are shown per `animalCategoryPRIF`. NVERF results from pasture are directly used for nutrient balance calculation as the nutrients are directly available to plants of pasture. Results are divided into accumulation and emission objects. 
-
-##### `nutrientCycle.nutrientBalance.animalStock.emissionAndAccumulationYard`
-Depicts the accumulated nutrients during the stay inside the yard. Results are shown per `animalCategoryPRIF`. Results are divided into accumulation and emission objects. 
-
-##### `nutrientCycle.nutrientBalance.animalStock.emissionAndAccumulationStall`
-Depicts the accumulated nutrients during the stay inside the stall. Results are shown per `animalCategoryPRIF`. Results are divided into accumulation and emission objects. 
-
-For each object listed above a summed result object is shown with the prefix `total[...]`. These objects show summed up nutrient result for the whole farm and are again divided into accumulation and emission objects. 
-
+The object `animalStock` inside `nutrientBalance` depicts nutrient results calculated from of animal detention and feeding inputs. 
 **JSON Object Structure**
 
 ```yaml
@@ -1255,6 +1247,22 @@ For each object listed above a summed result object is shown with the prefix `to
                         }
                     ]
                 }
-            },
+            }
 ```
+
+For this purpose results are divided into the following objects:
+
+##### `nutrientCycle.nutrientBalance.animalStock.accumulationEntireExcretion`
+Depicts the entirely accumulated nutrients having left the sphincter of the animal, before being distributes via calculation over pasture, yard and stall. Results are shown per `animalCategoryPRIF`. 
+
+##### `nutrientCycle.nutrientBalance.animalStock.emissionAndAccumulationPasture`
+Depicts the accumulated nutrients during the stay on the pasture, also known as grazing. Results are shown per `animalCategoryPRIF`. NVERF results from pasture are directly used for nutrient balance calculation as the nutrients are directly available to plants of pasture. Results are divided into accumulation and emission objects. 
+
+##### `nutrientCycle.nutrientBalance.animalStock.emissionAndAccumulationYard`
+Depicts the accumulated nutrients during the stay inside the yard. Results are shown per `animalCategoryPRIF`. Results are divided into accumulation and emission objects. 
+
+##### `nutrientCycle.nutrientBalance.animalStock.emissionAndAccumulationStall`
+Depicts the accumulated nutrients during the stay inside the stall. Results are shown per `animalCategoryPRIF`. Results are divided into accumulation and emission objects. 
+
+For each object listed above a summed result object is shown with the prefix `total[...]`. These objects show summed up nutrient result for the whole farm and are again divided into accumulation and emission objects. 
 
