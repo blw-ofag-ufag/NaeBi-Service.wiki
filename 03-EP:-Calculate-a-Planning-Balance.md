@@ -1721,8 +1721,8 @@ Depicts the final nutrient balance calculation result relevant for the official 
 * [`nutrientCycle.fodderBalance.requiredEffectiveYieldFromFodderCropland.cropFromNonFodderCroplandPerProduct`](#nutrientCyclefodderBalancerequiredEffectiveYieldFromFodderCroplandcropFromNonFodderCroplandPerProduct)  
 * [`nutrientCycle.fodderBalance.requiredEffectiveYieldFromFodderCropland.totalBalance`](#nutrientCyclefodderBalancerequiredEffectiveYieldFromFodderCroplandtotalBalance)  
 * [`nutrientCycle.fodderBalance.totalEffectiveYieldFromFodderCropland`](#nutrientCyclefodderBalancetotalEffectiveYieldFromFodderCropland)  
-* [`nutrientCycle.fodderBalance.totalNutrientPoorFodder`](#nutrientCycleconsumptionAnimalStocktotalNutrientPoorFodder)  
-* [`nutrientCycle.fodderBalance.totalBalance`](#nutrientCycleconsumptionAnimalStocktotalBalance)  
+* [`nutrientCycle.fodderBalance.totalNutrientPoorFodder`](#nutrientCyclefodderBalancetotalNutrientPoorFodder)  
+* [`nutrientCycle.fodderBalance.totalBalance`](#nutrientCyclefodderBalancetotalBalance)  
 
 #### `nutrientCycle.fodderBalance.requiredEffectiveYieldFromFodderCropland`
 The object `requiredEffectiveYieldFromFodderCropland` inside `fodderBalance` depicts total effective yield which cultivation needs to produce in order to cover required fodder consumption from animal livestock.
