@@ -17,7 +17,7 @@ The calculation processes in the NäBi service are organised sequentially as fol
 The [Nutrient cycle](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/03-EP:-Calculate-a-Planning-Balance/#nutrientCycle) is made up of nutrient accumulation and a plant nutrient requirement calculation. 
 
 #### Nutrient Accumulation
-The nutrient input is calculated from the animal excrements via the farmyard manure cascade and emission-modification factors as well as the supply and dispense of farmyard manure and the nitrogen utilisation rate of the recycled, mineral and farmyard manure produced on the pasture or applied to the field. 
+The nutrient accumulation is calculated from the animal excrement via the farmyard manure cascade. Emission-modification factors as well as the supply and dispense of farmyard manure follow the calculation before nitrogen utilisation rate if calculated for the farmyard manure accumulated on pasture or applied to the field. For recycling and mineral fertiliser only emission and utilisation rate during field application is calculated.
 
 Nutrient accumulation is calculated via the following inputs:
 * [Animal Lifestock](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/03-EP:-Calculate-a-Planning-Balance/#nutrientCycleanimalStock)
