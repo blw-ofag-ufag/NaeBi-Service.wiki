@@ -819,7 +819,8 @@ The object `fieldCultivation` inside `nutrientCycle` is used to percieve informa
 Inputs inside request object may influence results of the following response objects:
 * [`nutrientCycle.nutrientBalance.fieldCultivation`](#nutrientCyclenutrientBalancefieldCultivation)
 * [`nutrientCycle.nutrientBalance.totalBalance`](#nutrientCyclenutrientBalancetotalBalance)
-* [`nutrientCycle.fieldCultivation`](#nutrientCyclefieldCultivation)
+* [`nutrientCycle.fieldCultivation.areaAndYieldPerCultivationCategory`](#nutrientCyclefieldCultivationareaAndYieldPerCultivationCategory)
+* [`nutrientCycle.fieldCultivation.totalAreaAreaAndYieldMainCrop`](#nutrientCyclefieldCultivationtotalAreaAreaAndYieldMainCrop)
 
 ##### `nutrientCycle.fieldCultivation.fodderCropland`
 
@@ -1820,3 +1821,83 @@ Depicts the entire amount of fed nutrient poor fodder. The result is a balance c
 Shows the final results of fodder balance calculation. The result is a balance calculation of the results of the following objects:
 * `nutrientCycle.fodderBalance.requiredEffectiveYieldFromFodderCropland.totalBalance` 
 * `nutrientCycle.fodderBalance.totalEffectiveYieldFromFodderCropland` 
+
+### `nutrientCycle.fieldCultivation`
+`fieldCultivation` shows results of cultivation such as yield and area.
+
+**JSON Object Structure (Collapsed)**
+
+```yaml
+        "fieldCultivation": {
+            "areaAndYieldPerCultivationCategory": [{
+                    "cultivationCategory": "string",
+                    "areaAndYieldPerAgronomicCropCategory": [{
+                            "agronomicCropCategory": "string",
+                            "areaSize": 0,
+                            "yieldPerSquareMeasure": 0,
+                            "effectiveYield": 0,
+                            "cultivationType": "string",
+                            "isNutrientPoorFodder": true,
+                            "fieldName": "string"
+                        }
+                    ],
+                    "areaAreaAndYieldPerCultivationType": [{
+                            "areaSize": 0,
+                            "effectiveYield": 0,
+                            "cultivationType": "string"
+                        }
+                    ]
+                }
+            ],
+            "totalAreaAreaAndYieldMainCrop": {
+                "areaSize": 0,
+                "effectiveYield": 0
+            }
+        }
+```
+
+`nutrientCycle.fieldCultivation` results are divided into the following objects:
+
+* [`nutrientCycle.fieldCultivation.areaAndYieldPerCultivationCategory`](#nutrientCyclefieldCultivationareaAndYieldPerCultivationCategory)  
+* [`nutrientCycle.fieldCultivation.totalAreaAreaAndYieldMainCrop`](#nutrientCyclefieldCultivationtotalAreaAreaAndYieldMainCrop)  
+
+#### `nutrientCycle.fieldCultivation.areaAndYieldPerCultivationCategory`
+The object `areaAndYieldPerCultivationCategory` inside `fieldCultivation` depicts yield and area information of cultivation per `cultivationCategory`.
+
+**JSON Object Structure**
+
+```yaml
+            "areaAndYieldPerCultivationCategory": [{
+                    "cultivationCategory": "string",
+                    "areaAndYieldPerAgronomicCropCategory": [{
+                            "agronomicCropCategory": "string",
+                            "areaSize": 0,
+                            "yieldPerSquareMeasure": 0,
+                            "effectiveYield": 0,
+                            "cultivationType": "string",
+                            "isNutrientPoorFodder": true,
+                            "fieldName": "string"
+                        }
+                    ],
+                    "areaAreaAndYieldPerCultivationType": [{
+                            "areaSize": 0,
+                            "effectiveYield": 0,
+                            "cultivationType": "string"
+                        }
+                    ]
+                }
+            ],
+```
+
+For this purpose results are divided into the following objects:
+
+##### `nutrientCycle.fieldCultivation.areaAndYieldPerCultivationCategory.areaAndYieldPerAgronomicCropCategory`
+Depicts detailed yield and area information. Results are shown per `agronomicCropCategory` and `cultivationType`.
+
+##### `nutrientCycle.fieldCultivation.areaAndYieldPerCultivationCategory.areaAreaAndYieldPerCultivationType`
+Depicts summarized area information. Results are shown per `cultivationType`. The result is a summation of the results of the objects:
+* `nutrientCycle.fieldCultivation.areaAndYieldPerCultivationCategory.areaAndYieldPerAgronomicCropCategory`
+
+#### `nutrientCycle.fieldCultivation.totalAreaAreaAndYieldMainCrop` 
+Depicts summarized area information for cultivation labelled as main cultivation. The result is a summation of the results of the objects:
+* `nutrientCycle.fieldCultivation.areaAndYieldPerCultivationCategory.areaAreaAndYieldPerCultivationType`
