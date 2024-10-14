@@ -2034,7 +2034,7 @@ The object `exportBalance` inside `impex` depicts calculation result regarding n
                             }
                         ]
                     }
-                },
+                }
 ```
 
 For this purpose results are divided into the following objects:
@@ -2045,13 +2045,127 @@ Depicts summarized weight information during beginning inventory . Results are s
 ##### `additionalModules.impex.exportBalance.endingInventoryPerAnimal`
 Depicts summarized  weight information during ending inventory . Results are shown per `animalCategoryIMPEX` and `isHeavyWeightCategory`.
 
-##### `additionalModules.impex.exportBalance.beginningInventoryPerAnimal`
+##### `additionalModules.impex.exportBalance.supplyPerAnimal`
 Depicts summarized  weight information animal supply . Results are shown per `animalCategoryIMPEX` and `isHeavyWeightCategory`.
 
-##### `additionalModules.impex.exportBalance.endingInventoryPerAnimal`
+##### `additionalModules.impex.exportBalance.dispensePerAnimal`
 Depicts summarized  weight information animal dispense. Results are shown per `animalCategoryIMPEX` and `isHeavyWeightCategory`.
 
 ##### Summation of Results 
 For each object listed above a summed result object is shown. Objects are summarized by the following criteria:
 * Weight Category (naming convention with the ending `[...]PerWeightCategory`. Results are shown per `isHeavyWeightCategory`.
 * Sum over all `animalCategoryIMPEX` and all `isHeavyWeightCategory` with the prefix `total[...]`.
+
+##### `additionalModules.impex.exportBalance.totalBalancePerAnimal`
+Depicts summarized  export weight and nutrient calculation result balancing beginning inventory with supply, dispense and ending inventory. Results are shown per `animalCategoryIMPEX` and `isHeavyWeightCategory`.
+
+##### `additionalModules.impex.exportBalance.totalBalancePerWeightCategory`
+Depicts summarized  export weight and nutrient calculation result balancing beginning inventory with supply, dispense and ending inventory. Results are shown per `isHeavyWeightCategory`.
+
+##### `additionalModules.impex.exportBalance.totalBalance`
+Depicts overall summarized  export weight and nutrient calculation result balancing beginning inventory with supply, dispense and ending inventory. Nutrient result is finally balanced with [`additionalModules.impex.importBalance.totalBalance`](#additionalModulesimpeximportBalancetotalBalance)
+
+#### `additionalModules.impex.importBalance`
+The object `importBalance` inside `impex` depicts calculation result regarding nutrient import of the declared `feedstuffProductType` within the `impexCategory`. Final result of `importBalance` is subsequently balanced with the final nutrient result of `exportBalance`
+
+**JSON Object Structure (Expanded)**
+
+```yaml
+                "importBalance": {
+                    "beginningInventoryPerProduct": [{
+                            "feedstuffProductType": "string",
+                            "order": "string",
+                            "quantity": 0,
+                            "unit": "string"
+                        }
+                    ],
+                    "endingInventoryPerProduct": [{
+                            "feedstuffProductType": "string",
+                            "order": "string",
+                            "quantity": 0,
+                            "unit": "string"
+                        }
+                    ],
+                    "supplyPerProduct": [{
+                            "feedstuffProductType": "string",
+                            "order": "string",
+                            "quantity": 0,
+                            "unit": "string"
+                        }
+                    ],
+                    "dispensePerProduct": [{
+                            "feedstuffProductType": "string",
+                            "order": "string",
+                            "quantity": 0,
+                            "unit": "string"
+                        }
+                    ],
+                    "totalBeginningInventory": [{
+                            "quantity": 0,
+                            "unit": "string"
+                        }
+                    ],
+                    "totalEndingInventory": [{
+                            "quantity": 0,
+                            "unit": "string"
+                        }
+                    ],
+                    "totalSupply": [{
+                            "quantity": 0,
+                            "unit": "string"
+                        }
+                    ],
+                    "totalDispense": [{
+                            "quantity": 0,
+                            "unit": "string"
+                        }
+                    ],
+                    "totalBalancePerProduct": [{
+                            "feedstuffProductType": "string",
+                            "order": "string",
+                            "quantity": 0,
+                            "unit": "string",
+                            "nutrientImport": [{
+                                    "quantity": 0,
+                                    "unit": "string",
+                                    "substance": "string"
+                                }
+                            ]
+                        }
+                    ],
+                    "totalBalance": {
+                        "quantity": 0,
+                        "unit": "string",
+                        "nutrientImport": [{
+                                "quantity": 0,
+                                "unit": "string",
+                                "substance": "string"
+                            }
+                        ]
+                    }
+                }
+```
+
+For this purpose results are divided into the following objects:
+
+##### `additionalModules.impex.importBalance.beginningInventoryPerProduct`
+Depicts summarized quantity information during beginning inventory. Results are shown per `feedstuffProductType` and `order`.
+
+##### `additionalModules.impex.importBalance.endingInventoryPerProduct`
+Depicts summarized  quantity information during ending inventory. Results are shown per `feedstuffProductType` and `order`.
+
+##### `additionalModules.impex.importBalance.supplyPerProduct`
+Depicts summarized  quantity information feedstuff supply. Results are shown per `feedstuffProductType` and `order`.
+
+##### `additionalModules.impex.importBalance.dispensePerProduct`
+Depicts summarized  quantity information feedstuff dispense. Results are shown per `feedstuffProductType` and `order`.
+
+##### Summation of Results 
+For each object listed above a summed result object is shown. Objects are summarized by the following criteria:
+* Sum over all `feedstuffProductType` and all `order` with the prefix `total[...]`.
+
+##### `additionalModules.impex.importBalance.totalBalancePerProduct`
+Depicts summarized  import quantity and nutrient calculation result balancing beginning inventory with supply, dispense and ending inventory. Results are shown per `feedstuffProductType` and `order`.
+
+##### `additionalModules.impex.importBalance.totalBalance`
+Depicts overall summarized  import quantity and nutrient calculation result balancing beginning inventory with supply, dispense and ending inventory. Nutrient import result is finally balanced with [`additionalModules.impex.exportBalance.totalBalance`](#additionalModulesimpexexportBalancetotalBalance)
