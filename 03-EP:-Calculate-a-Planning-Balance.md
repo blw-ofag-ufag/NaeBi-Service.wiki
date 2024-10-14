@@ -1901,3 +1901,37 @@ Depicts summarized area information. Results are shown per `cultivationType`. Th
 #### `nutrientCycle.fieldCultivation.totalAreaAreaAndYieldMainCrop` 
 Depicts summarized area information for cultivation labelled as main cultivation. The result is a summation of the results of the objects:
 * `nutrientCycle.fieldCultivation.areaAndYieldPerCultivationCategory.areaAreaAndYieldPerCultivationType`
+
+### `additionalModules.impex`
+`impex` shows nutrient accumulation results of the additional module calculating import export balance of animals.
+
+**JSON Object Structure (Collapsed)**
+
+```yaml
+        "impex": [{
+                "impexCategory": "string",
+                "exportBalance": {
+                "importBalance": {
+                "broilerRotation": {
+                "balanceLowerBound": {
+                "validationData": {
+                "totalBalancePerPeriod": [{
+                "totalBalance": [{
+                "totalBalanceSharePerAnimal": [{
+            }
+        ],
+```
+
+`additionalModules.impex` results are divided into the following objects:
+
+* [`additionalModules.impex.exportBalance`](#additionalModulesimpexexportBalance)
+* [`additionalModules.impex.exportBalance`](#additionalModulesimpexexportBalance)
+* [`additionalModules.impex.exportBalance`](#additionalModulesimpexexportBalance)
+* [`additionalModules.impex.exportBalance`](#additionalModulesimpexexportBalance)
+* [`additionalModules.impex.exportBalance`](#additionalModulesimpexexportBalance)
+* [`additionalModules.impex.exportBalance`](#additionalModulesimpexexportBalance)
+* [`additionalModules.impex.exportBalance`](#additionalModulesimpexexportBalance)
+* [`additionalModules.impex.exportBalance`](#additionalModulesimpexexportBalance)
+
+#### `nutrientCycle.fieldCultivation.areaAndYieldPerCultivationCategory`
+The object `areaAndYieldPerCultivationCategory` inside `fieldCultivation` depicts yield and area information of cultivation per `cultivationCategory`.
