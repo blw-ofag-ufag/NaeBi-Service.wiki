@@ -53,7 +53,7 @@ The following objects in `nutrientCycle` have optional input fields correcting n
 #### `nutrientCycle.animalStock`
 The array `animalStock` inside `nutrientCycle ` is needed to percieve informaiton regarding general information of animal livestock, form of animal detention and feeding, and also provides the connecting point between `additionalModules `and `nutrientCycle`. For each `animalCategoryPRIF` one `animalStock` object has to be declared. Information regarding form of detention such as grazing and housing have to be declared for each `animalCategoryPRIF` separately.
 
-**JSON Object Structure**
+**JSON Object Structure (Expanded)**
 
 ```yaml
         "animalStock": [{
@@ -363,7 +363,7 @@ See [`dailyConcentratedFeedStuff`](#nutrientCycleanimalStockfeedingwinterFeeding
 #### `nutrientCycle.storage`
 The object `storage` inside `nutrientCycle ` is used to percieve information regarding storage of manure and slurry in their respective `manurePit` and `slurryTank` object. Manure and slurry from the following two different objects can be declared as stored: `animalStock` and `farmManureTrading.supply`.
 
-**JSON Object Structure**
+**JSON Object Structure (Expanded)**
 
 ```yaml
         "storage": {
@@ -444,7 +444,7 @@ Inputs inside request object may influence results of the following response obj
 #### `nutrientCycle.farmManureTrading`
 The object `farmManureTrading` inside `nutrientCycle ` is used to percieve information regarding trading of farm manure products such as manure, slurry and fermented slurry. Supplied nutrient from manure and slurry can be added to the `storage` by declaring `manureSupplyProportionStored` or `slurrySupplyProportionStored` inside `storage` object. Nutrients from manure and slurry which are dispensed are directly substracted from the respective storage of the declared `zoologicalAnimal` inside the array `manureDerivation`. Dispensed fermented slurry is substracted from the supplied fermented slurry (if avaliable). Farm manure products can be dispensed even when the declared product is not inside the storage or there was no supply of the product. This case will not result in negative nutrient balance.
 
-**JSON Object Structure**
+**JSON Object Structure (Expanded)**
 
 ```yaml
         "farmManureTrading": {
@@ -524,7 +524,7 @@ See [`supply.ingretient`](#nutrientCyclefarmManureTradingsupplyingredient) |
 #### `nutrientCycle.fieldSpreading`
 The object`fieldSpreading` inside `nutrientCycle ` is used to percieve informaiton regarding application of all fertiliser categories on the fields. Application of fertilisers such as recycling and mineral fertilisers can be declared inside the objects `recycling` and `fertiliser` respectively. Application characteristics of manure derived from `storage.manurePit` and non stored manure directly applied from `animalStock` or `farmManureTrading.supply` is percieved inside the object `fieldSpreading.manure`. Application characteristics of slurry derived from `storage.slurryPit` and non stored slurry directly applied from `farmManureTrading.supply` is percieved inside the object `fieldSpreading.slurry`.
 
-**JSON Object Structure**
+**JSON Object Structure (Expanded)**
 
 ```yaml
         "fieldSpreading": {
@@ -647,7 +647,7 @@ Inputs inside request object may influence results of the following response obj
 #### `nutrientCycle.lifetimePerformance`
 The object `lifetimePerformance` inside `nutrientCycle` is used to percieve information regarding average lifetime performance of animals declared inside `animalStock`. The input influences correction of nutrient excretion. `lifetimePerformance` information is split into the categories `beefCattle` and `dairyCattle`. The respective objects can only be declared if an `animalCategoryPRIF` belonging to the associated `animalGroup` is declared. If input is given all nutrient excretion of every `animalCategoryPRIF` belonging to the associated `animalGroup` will be corrected.
 
-**JSON Object Structure**
+**JSON Object Structure (Expanded)**
 
 ```yaml
         "lifetimePerformance": {
@@ -699,7 +699,7 @@ Inputs inside request object may influence results of the following response obj
 #### `nutrientCycle.fodder`
 The object `fodder` inside `nutrientCycle` is used to percieve information regarding avaliable fodder by declaring fodder `supply`, `dispense` and `cropFromNonFodderCropland`. The input is balanced with fodder consumption of declared `animalCategoryPRIF` from `animalStock` resulting in fodder balance. Balance can be corrected by declaring `proportionStorageLoss` and `totalBalanceErrorMargin`.
 
-**JSON Object Structure**
+**JSON Object Structure (Expanded)**
 
 ```yaml
         "fodder": {
@@ -775,7 +775,7 @@ See [`fodder.trading.supply`](#nutrientCyclefoddertradingsupply)
 #### `nutrientCycle.fieldCultivation`
 The object `fieldCultivation` inside `nutrientCycle` is used to percieve information plant cultivations, resulting in the calculation for yield and nutrient requirement by declaring cultivations of the categories `fodderCropland`, `arableLand` and `special`. Depending on the cultivation category, different input fields are allowed and/or required. The resulting nutrient requirement is finally balanced with the calculated nutrient accumulation for the final nutrient balance.
 
-**JSON Object Structure**
+**JSON Object Structure (Expanded)**
 
 ```yaml
         "fieldCultivation": {
@@ -856,7 +856,7 @@ With the IMPEX-module it is possible to calculate a non standardized nutrient ex
 * The result of the calculation is a single result for each nutrient per declared `impex` object. 
 
 
-**JSON Object Structure**
+**JSON Object Structure (Expanded)**
 
 ```yaml
         "impex": [{
@@ -1241,7 +1241,7 @@ For nutrient results used for enforcement of SuiBi and thus as well for SuiBi-PD
 #### `nutrientCycle.nutrientBalance.animalStock`
 The object `animalStock` inside `nutrientBalance` depicts nutrient results calculated from of animal detention and feeding inputs.  
 
-**JSON Object Structure**
+**JSON Object Structure (Expanded)**
 
 ```yaml
             "animalStock": {
@@ -1430,7 +1430,7 @@ For each object listed above a summed result object is shown with the prefix `to
 #### `nutrientCycle.nutrientBalance.storage`
 The object `storage` inside `nutrientBalance` depicts nutrient calculation results form stored farm manure derived form animal livestock housing system (`nutrientCycle.nutrientBalance.animalStock.emissionAndAccumulationYard` and `nutrientCycle.nutrientBalance.animalStock.emissionAndAccumulationStall`) balanced with supplied and dispensed farm manure (`nutrientCycle.nutrientBalance.animalStock.farmManureTrading`). 
 
-**JSON Object Structure**
+**JSON Object Structure (Expanded)**
 
 ```yaml
             "storage": {
@@ -1484,7 +1484,7 @@ For each object listed above a summed result object is shown with the prefix `to
 #### `nutrientCycle.nutrientBalance.farmManureTrading`
 The object `farmManureTrading` inside `nutrientBalance` depicts nutrient calculation results form supplied and dispensed farm manure. Result is finally being used to calculate nutrient content in storage (`nutrientCycle.nutrientBalance.animalStock.emissionAndAccumulationManureStorage`) and applied to the cultivations (`nutrientCycle.nutrientBalance.animalStock.fieldSpreading`). 
 
-**JSON Object Structure**
+**JSON Object Structure (Expanded)**
 
 ```yaml
             "farmManureTrading": {
@@ -1552,7 +1552,7 @@ For each object listed above a summed result object is shown with the prefix `to
 #### `nutrientCycle.nutrientBalance.fieldSpreading`
 The object `fieldSpreading` inside `nutrientBalance` depicts nutrient calculation results from applied farm manure, recycling and mineral fertiliser to the field. Results from field spreading are directly used for nutrient balance calculation (`nutrientCycle.nutrientBalance.totalBalance`). as the nutrients are available to cultivations.
 
-**JSON Object Structure**
+**JSON Object Structure (Expanded)**
 
 ```yaml
             "fieldSpreading": {
@@ -1608,7 +1608,7 @@ For each object listed above a summed result object is shown with the prefix `to
 #### `nutrientCycle.nutrientBalance.fieldCultivation`
 The object `fieldCultivation` inside `nutrientBalance` depicts nutrient requirement calculation results for the declared cultivation. 
 
-**JSON Object Structure**
+**JSON Object Structure (Expanded)**
 
 ```yaml
             "fieldCultivation": {
@@ -1728,7 +1728,7 @@ Depicts the final nutrient balance calculation result relevant for the official 
 #### `nutrientCycle.fodderBalance.requiredEffectiveYieldFromFodderCropland`
 The object `requiredEffectiveYieldFromFodderCropland` inside `fodderBalance` depicts total effective yield which cultivation needs to produce in order to cover required fodder consumption from animal livestock.
 
-**JSON Object Structure**
+**JSON Object Structure (Expanded)**
 
 ```yaml
             "requiredEffectiveYieldFromFodderCropland": {
@@ -1864,7 +1864,7 @@ Shows the final results of fodder balance calculation. The result is a balance c
 #### `nutrientCycle.fieldCultivation.areaAndYieldPerCultivationCategory`
 The object `areaAndYieldPerCultivationCategory` inside `fieldCultivation` depicts yield and area information of cultivation per `cultivationCategory`.
 
-**JSON Object Structure**
+**JSON Object Structure (Expanded)**
 
 ```yaml
             "areaAndYieldPerCultivationCategory": [{
@@ -1903,7 +1903,7 @@ Depicts summarized area information for cultivation labelled as main cultivation
 * `nutrientCycle.fieldCultivation.areaAndYieldPerCultivationCategory.areaAreaAndYieldPerCultivationType`
 
 ### `additionalModules.impex`
-`impex` shows nutrient accumulation results of the additional module calculating import export balance of animals.
+`impex` shows nutrient accumulation results of the additional module calculating import export balance per `impexCategory`.
 
 **JSON Object Structure (Collapsed)**
 
@@ -1925,13 +1925,133 @@ Depicts summarized area information for cultivation labelled as main cultivation
 `additionalModules.impex` results are divided into the following objects:
 
 * [`additionalModules.impex.exportBalance`](#additionalModulesimpexexportBalance)
-* [`additionalModules.impex.exportBalance`](#additionalModulesimpexexportBalance)
-* [`additionalModules.impex.exportBalance`](#additionalModulesimpexexportBalance)
-* [`additionalModules.impex.exportBalance`](#additionalModulesimpexexportBalance)
-* [`additionalModules.impex.exportBalance`](#additionalModulesimpexexportBalance)
-* [`additionalModules.impex.exportBalance`](#additionalModulesimpexexportBalance)
-* [`additionalModules.impex.exportBalance`](#additionalModulesimpexexportBalance)
-* [`additionalModules.impex.exportBalance`](#additionalModulesimpexexportBalance)
+* [`additionalModules.impex.importBalance`](#additionalModulesimpeximportBalance)
+* [`additionalModules.impex.broilerRotation`](#additionalModulesimpexbroilerRotation)
+* [`additionalModules.impex.balanceLowerBound`](#additionalModulesimpexbalanceLowerBound)
+* [`additionalModules.impex.validationData`](#additionalModulesimpexvalidationData)
+* [`additionalModules.impex.totalBalancePerPeriod`](#additionalModulesimpextotalBalancePerPeriod)
+* [`additionalModules.impex.totalBalance`](#additionalModulesimpextotalBalance)
+* [`additionalModules.impex.totalBalanceSharePerAnimal`](#additionalModulesimpextotalBalanceSharePerAnimal)
 
-#### `nutrientCycle.fieldCultivation.areaAndYieldPerCultivationCategory`
-The object `areaAndYieldPerCultivationCategory` inside `fieldCultivation` depicts yield and area information of cultivation per `cultivationCategory`.
+#### `additionalModules.impex.exportBalance`
+The object `exportBalance` inside `impex` depicts calculation result regarding nutrient export of the declared `animalCategoryIMPEX` within the `impexCategory`. Final result of `exportBalance` is subsequently balanced with the final nutrient result of `importBalance`
+
+**JSON Object Structure (Expanded)**
+
+```yaml
+                "exportBalance": {
+                    "beginningInventoryPerAnimal": [{
+                            "animalCategoryIMPEX": "string",
+                            "order": "string",
+                            "sumLivingWeight": 0,
+                            "isHeavyWeightCategory": true
+                        }
+                    ],
+                    "endingInventoryPerAnimal": [{
+                            "animalCategoryIMPEX": "string",
+                            "order": "string",
+                            "sumLivingWeight": 0,
+                            "isHeavyWeightCategory": true
+                        }
+                    ],
+                    "supplyPerAnimal": [{
+                            "animalCategoryIMPEX": "string",
+                            "order": "string",
+                            "quantity": 0,
+                            "sumLivingWeight": 0,
+                            "isHeavyWeightCategory": true
+                        }
+                    ],
+                    "dispensePerAnimal": [{
+                            "animalCategoryIMPEX": "string",
+                            "order": "string",
+                            "sumLivingWeight": 0,
+                            "isHeavyWeightCategory": true
+                        }
+                    ],
+                    "beginningInventoryPerWeightCategory": [{
+                            "sumLivingWeight": 0,
+                            "isHeavyWeightCategory": true
+                        }
+                    ],
+                    "endingInventoryPerWeightCategory": [{
+                            "sumLivingWeight": 0,
+                            "isHeavyWeightCategory": true
+                        }
+                    ],
+                    "supplyPerWeightCategory": [{
+                            "sumLivingWeight": 0,
+                            "isHeavyWeightCategory": true
+                        }
+                    ],
+                    "dispensePerWeightCategory": [{
+                            "sumLivingWeight": 0,
+                            "isHeavyWeightCategory": true
+                        }
+                    ],
+                    "totalBeginningInventory": {
+                        "sumLivingWeight": 0
+                    },
+                    "totalEndingInventory": {
+                        "sumLivingWeight": 0
+                    },
+                    "totalSupply": {
+                        "sumLivingWeight": 0
+                    },
+                    "totalDispense": {
+                        "sumLivingWeight": 0
+                    },
+                    "totalBalancePerAnimal": [{
+                            "animalCategoryIMPEX": "string",
+                            "order": "string",
+                            "sumLivingWeight": 0,
+                            "isHeavyWeightCategory": true,
+                            "nutrientExport": [{
+                                    "quantity": 0,
+                                    "unit": "string",
+                                    "substance": "string"
+                                }
+                            ]
+                        }
+                    ],
+                    "totalBalancePerWeightCategory": [{
+                            "sumLivingWeight": 0,
+                            "isHeavyWeightCategory": true,
+                            "nutrientExport": [{
+                                    "quantity": 0,
+                                    "unit": "string",
+                                    "substance": "string"
+                                }
+                            ]
+                        }
+                    ],
+                    "totalBalance": {
+                        "sumLivingWeight": 0,
+                        "nutrientExport": [{
+                                "quantity": 0,
+                                "unit": "string",
+                                "substance": "string"
+                            }
+                        ]
+                    }
+                },
+```
+
+For this purpose results are divided into the following objects:
+
+##### `additionalModules.impex.exportBalance.beginningInventoryPerAnimal`
+Depicts summarized weight information during beginning inventory . Results are shown per `animalCategoryIMPEX` and `isHeavyWeightCategory`.
+
+##### `additionalModules.impex.exportBalance.endingInventoryPerAnimal`
+Depicts summarized  weight information during ending inventory . Results are shown per `animalCategoryIMPEX` and `isHeavyWeightCategory`.
+
+##### `additionalModules.impex.exportBalance.beginningInventoryPerAnimal`
+Depicts summarized  weight information animal supply . Results are shown per `animalCategoryIMPEX` and `isHeavyWeightCategory`.
+
+##### `additionalModules.impex.exportBalance.endingInventoryPerAnimal`
+Depicts summarized  weight information animal dispense. Results are shown per `animalCategoryIMPEX` and `isHeavyWeightCategory`.
+
+##### Summation of Results 
+For each object listed above a summed result object is shown. Objects are summarized by the following criteria:
+* Weight Category (naming convention with the ending `[...]PerWeightCategory`. Results are shown per `isHeavyWeightCategory`.
+* Sum over all `animalCategoryIMPEX` and all `isHeavyWeightCategory` with the prefix `total[...]`.
