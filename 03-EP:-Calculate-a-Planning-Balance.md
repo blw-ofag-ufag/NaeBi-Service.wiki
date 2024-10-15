@@ -2169,3 +2169,92 @@ Depicts summarized  import quantity and nutrient calculation result balancing be
 
 ##### `additionalModules.impex.importBalance.totalBalance`
 Depicts overall summarized  import quantity and nutrient calculation result balancing beginning inventory with supply, dispense and ending inventory. Nutrient import result is finally balanced with [`additionalModules.impex.exportBalance.totalBalance`](#additionalModulesimpexexportBalancetotalBalance)
+
+#### `additionalModules.impex.broilerRotation`
+The object `broilerRotation` inside `impex` depicts calculation result rotation of declared broiler animals within the `impexCategory`. `broilerRotation` does not neither show nutrient results nor export balance, as they are shown as within `exportBalance`. However results form `broilerRotation` are used to calculate `exportBalance` and `balanceLowerBound`.
+
+**JSON Object Structure (Expanded)**
+
+```yaml
+                "broilerRotation": {
+                    "animalCategoryIMPEX": "string",
+                    "rotation": [{
+                            "stableNr": 0,
+                            "rotationNr": 0,
+                            "quantity": 0,
+                            "quantityForLowerBound": 0,
+                            "stableDaysOccupied": 0,
+                            "stableDaysEmpty": 0,
+                            "slaughterExitQuantity": 0,
+                            "slaughterExitProportion": 0,
+                            "slaughterExitLivingWeight": 0
+                        }
+                    ],
+                    "stable": [{
+                            "stableNr": 0,
+                            "rotationCount": 0,
+                            "averageStableDaysOccupiedPerPeriod": 0,
+                            "stableDaysOccupiedPerPeriod": 0,
+                            "minimumStableDaysOccupiedPerPeriod": 0,
+                            "averageQuantity": 0,
+                            "averageQuantityForLowerBound": 0,
+                            "livestockUnit": 0
+                        }
+                    ],
+                    "totalBroilerRotation": {
+                        "averageQuantity": 0,
+                        "averageQuantityForLowerBound": 0,
+                        "livestockUnit": 0
+                    }
+                }
+```
+
+For this purpose results are divided into the following objects:
+
+##### `additionalModules.impex.importBalance.broilerRotation.rotation`
+Depicts results of single rotation for broiler. Results are shown per `stableNr` and `rotationNr`.
+Results are used for calculation of `supplyPerAnimal` and `dispensePerAnimal`.
+
+##### `additionalModules.impex.importBalance.broilerRotation.stable`
+Depicts summarized results of all rotations within one stable for broiler. Results are shown per `stableNr`.
+
+##### `additionalModules.impex.importBalance.broilerRotation.totalBroilerRotation`
+Depicts summarized results of all rotations all stables for broiler. Results are used for calculation of `balanceLowerBound` and `exportBalance`
+
+#### `additionalModules.impex.balanceLowerBound`
+The object `balanceLowerBound` inside `impex` depicts calculation result rotation of declared broiler animals within the `impexCategory`. `broilerRotation` does not neither show nutrient results nor export balance, as they are shown as within `exportBalance`. However results form `broilerRotation` are used to calculate `exportBalance` and `balanceLowerBound`.
+
+**JSON Object Structure (Expanded)**
+
+```yaml
+                "balanceLowerBound": {
+                    "lowerBoundPerAnimal": [{
+                            "animalCategoryPRIF": 0,
+                            "nutrientBound": [{
+                                    "quantity": 0,
+                                    "unit": "string",
+                                    "substance": "string"
+                                }
+                            ]
+                        }
+                    ],
+                    "totalLowerBound": [{
+                            "quantity": 0,
+                            "unit": "string",
+                            "substance": "string"
+                        }
+                    ]
+                }
+```
+
+For this purpose results are divided into the following objects:
+
+##### `additionalModules.impex.importBalance.broilerRotation.rotation`
+Depicts results of single rotation for broiler. Results are shown per `stableNr` and `rotationNr`.
+Results are used for calculation of `supplyPerAnimal` and `dispensePerAnimal`.
+
+##### `additionalModules.impex.importBalance.broilerRotation.stable`
+Depicts summarized results of all rotations within one stable for broiler. Results are shown per `stableNr`.
+
+##### `additionalModules.impex.importBalance.broilerRotation.totalBroilerRotation`
+Depicts summarized results of all rotations all stables for broiler. Results are used for calculation of `balanceLowerBound` and `exportBalance`
