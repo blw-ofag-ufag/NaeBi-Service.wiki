@@ -12,6 +12,6 @@
   * [IMPEX](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/03-EP:-Calculate-a-Planning-Balance/#additionalModulesimpex)  
   * Linear Correction
 * Calculation Results
-  * [Nutrient Balance/SuisseBilanz](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/03-EP:-Calculate-a-Planning-Balance/#nutrientCycle.nutrientBalance)
+  * [Nutrient Balance/SuisseBilanz](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/03-EP:-Calculate-a-Planning-Balance/#nutrientCyclenutrientBalance)
   * [IMPEX](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/03-EP:-Calculate-a-Planning-Balance/#additionalModulesimpexexportBalance)
   * Linear Correction Results
