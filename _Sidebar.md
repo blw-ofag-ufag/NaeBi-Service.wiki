@@ -8,5 +8,8 @@ d. [Farm Manure Trading](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/03-
 e. [Fertiliser Field Spreading](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/03-EP:-Calculate-a-Planning-Balance/#nutrientCyclefieldSpreading)  
 f. [Fodder Balance](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/03-EP:-Calculate-a-Planning-Balance/#nutrientCyclefodder)    
 g. [Field Cultivation](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/03-EP:-Calculate-a-Planning-Balance/#nutrientCyclefieldCultivation)      
-h. [IMPEX](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/03-EP:-Calculate-a-Planning-Balance/#additionalModulesimpex)  
-i. Linear Correction  
+* [IMPEX-Input Logic](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/03-EP:-Calculate-a-Planning-Balance/#additionalModulesimpex)  
+* Linear Correction Input Logic 
+* [Nutrient Balance/SuisseBilanz Calculation Results](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/03-EP:-Calculate-a-Planning-Balance/#nutrientCycle.nutrientBalance)
+* [IMPEX Calculation Results](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/03-EP:-Calculate-a-Planning-Balance/#additionalModulesimpexexportBalance)
+* Linear Correction Results
