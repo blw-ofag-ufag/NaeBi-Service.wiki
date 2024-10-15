@@ -1916,8 +1916,29 @@ Depicts summarized area information for cultivation labelled as main cultivation
                 "balanceLowerBound": {
                 "validationData": {
                 "totalBalancePerPeriod": [{
+                        "quantity": 0,
+                        "unit": "string",
+                        "substance": "string"
+                    }
+                ],
                 "totalBalance": [{
+                        "quantity": 0,
+                        "quantityCorrected": 0,
+                        "unit": "string",
+                        "substance": "string"
+                    }
+                ],
                 "totalBalanceSharePerAnimal": [{
+                        "animalCategoryPRIF": 0,
+                        "quantity": 0,
+                        "nutrientShare": [{
+                                "quantity": 0,
+                                "unit": "string",
+                                "substance": "string"
+                            }
+                        ]
+                    }
+                ]
             }
         ],
 ```
@@ -2222,7 +2243,7 @@ Depicts summarized results of all rotations within one stable for broiler. Resul
 Depicts summarized results of all rotations all stables for broiler. Results are used for calculation of `balanceLowerBound` and `exportBalance`
 
 #### `additionalModules.impex.balanceLowerBound`
-The object `balanceLowerBound` inside `impex` depicts calculation result rotation of declared broiler animals within the `impexCategory`. `broilerRotation` does not neither show nutrient results nor export balance, as they are shown as within `exportBalance`. However results form `broilerRotation` are used to calculate `exportBalance` and `balanceLowerBound`.
+The object `balanceLowerBound` inside `impex` depicts lower bound nutrient calculation result for each `animalCategoryPRIF` and for the whole `impexCategory`. Result is subsequently compared to `impex.totalBalance`. For broiler `balanceLowerBound` is calculated via results from`broilerRotation`.
 
 **JSON Object Structure (Expanded)**
 
@@ -2249,12 +2270,19 @@ The object `balanceLowerBound` inside `impex` depicts calculation result rotatio
 
 For this purpose results are divided into the following objects:
 
-##### `additionalModules.impex.importBalance.broilerRotation.rotation`
-Depicts results of single rotation for broiler. Results are shown per `stableNr` and `rotationNr`.
-Results are used for calculation of `supplyPerAnimal` and `dispensePerAnimal`.
+##### `additionalModules.impex.importBalance.balanceLowerBound.lowerBoundPerAnimal`
+Depicts results of lower bound nutrient calculation. Results are shown per `animalCategoryPRIF` and `substance`.
 
-##### `additionalModules.impex.importBalance.broilerRotation.stable`
-Depicts summarized results of all rotations within one stable for broiler. Results are shown per `stableNr`.
+##### `additionalModules.impex.importBalance.balanceLowerBound.totalLowerBound`
+Depicts summarized results of lower bound nutrient calculation. Results are shown per `substance`. Results are used for calculation of `impex.totalBalance.quantityCorrected` if lower bound is bigger than `impex.totalBalance.quantity`
 
-##### `additionalModules.impex.importBalance.broilerRotation.totalBroilerRotation`
-Depicts summarized results of all rotations all stables for broiler. Results are used for calculation of `balanceLowerBound` and `exportBalance`
+#### `additionalModules.impex.totalBalancePerPeriod`
+The object `totalBalancePerPeriod` inside `impex` depicts total import export nutrient balance of `impexCategory` for the declared impex period. Results are shown per `substance` and used for calculating nutrient balance for 365 days.
+
+#### `additionalModules.impex.totalBalance`
+The object `totalBalance` inside `impex` depicts total import export nutrient balance of `impexCategory` for 365 days using `totalBalancePerPeriod`. Results are shown per `substance` and divided into the following categories:
+* `quantity`: result of nutrient quantity of import export balance not yet compared to `totalLowerBound`
+* `quantityCorrected`: result of nutrient quantity of import export balance compared to and corrected with `totalLowerBound`. `quantity` is identical to `quantityCorrected` for nutrients for wich `impex.totalLowerBound.quantity` is smaller or equal `impex.totalBalance.quantity`
+
+#### `additionalModules.impex.totalBalanceSharePerAnimal`
+The object `totalBalanceSharePerAnimal` inside `impex` depicts import export nutrient balance for declared `animalCategoryPRIF` within `balanceLowerBound`, which subsequently is used for SuiBi calculation. For broiler impex `totalBalanceSharePerAnimal` is set for broiler `animalCategoryPRIF` without having to declare `balanceLowerBound`. This result can be transferred for all the listed `animalCategoryPRIF` within `totalBalanceSharePerAnimal` response by using `hasImpexDerivedExcretion` within [Animal Lifestock]#nutrientCycleanimalStock) request object.
