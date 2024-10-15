@@ -2286,6 +2286,3 @@ The object `totalBalance` inside `impex` depicts total import export nutrient ba
 
 #### `additionalModules.impex.totalBalanceSharePerAnimal`
 The object `totalBalanceSharePerAnimal` inside `impex` depicts import export nutrient balance for declared `animalCategoryPRIF` within `balanceLowerBound`, which subsequently is used for SuiBi calculation. For broiler impex `totalBalanceSharePerAnimal` is set for broiler `animalCategoryPRIF` without having to declare `balanceLowerBound`. This result can be transferred for all the listed `animalCategoryPRIF` within `totalBalanceSharePerAnimal` response by using `hasImpexDerivedExcretion` within [`animalLifestock`](#nutrientCycleanimalStock) request object.
-
-#### `additionalModules.impex.totalBalanceSharePerAnimal`
-The object `totalBalanceSharePerAnimal` inside `impex` depicts import export nutrient balance for declared `animalCategoryPRIF` within `balanceLowerBound`, which subsequently is used for SuiBi calculation. For broiler impex `totalBalanceSharePerAnimal` is set for broiler `animalCategoryPRIF` without having to declare `balanceLowerBound`. This result can be transferred for all the listed `animalCategoryPRIF` within `totalBalanceSharePerAnimal` response by using `hasImpexDerivedExcretion` within [`animalLifestock`](#nutrientCycleanimalStock) request object.
