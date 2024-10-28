@@ -1182,6 +1182,7 @@ The main structure of a planning balance response depicts the calculation in ana
         "fodderBalance": {
         "fieldCultivation": {
         "facilitySpecificProducts": {
+        "report": "string"
     },
     "additionalModules": {
         "impex": [{
@@ -1902,6 +1903,9 @@ Depicts summarized area information. Results are shown per `cultivationType`. Th
 Depicts summarized area information for cultivation labelled as main cultivation. The result is a summation of the results of the objects:
 * `nutrientCycle.fieldCultivation.areaAndYieldPerCultivationCategory.areaAreaAndYieldPerCultivationType`
 
+### `nutrientCycle.report`
+Depicts result of SuiBi calculation in Base64 encoded PDF. This file includes results and input relevant for enforcement to control SuiBi.
+
 ### `additionalModules.impex`
 `impex` shows nutrient accumulation results of the additional module calculating import export balance per `impexCategory`.
 
@@ -1938,7 +1942,8 @@ Depicts summarized area information for cultivation labelled as main cultivation
                             }
                         ]
                     }
-                ]
+                ],
+                "report: "string"
             }
         ],
 ```
@@ -2286,3 +2291,6 @@ The object `totalBalance` inside `impex` depicts total import export nutrient ba
 
 #### `additionalModules.impex.totalBalanceSharePerAnimal`
 The object `totalBalanceSharePerAnimal` inside `impex` depicts import export nutrient balance for declared `animalCategoryPRIF` within `balanceLowerBound`, which subsequently is used for SuiBi calculation. For broiler impex `totalBalanceSharePerAnimal` is set for broiler `animalCategoryPRIF` without having to declare `balanceLowerBound`. This result can be transferred for all the listed `animalCategoryPRIF` within `totalBalanceSharePerAnimal` response by using `hasImpexDerivedExcretion` within [`animalLifestock`](#nutrientCycleanimalStock) request object.
+
+### `additionalModules.impex.report`
+Depicts result of IMPEX calculation in Base64 encoded PDF. This file includes results and input relevant for enforcement to control IMPEX.
