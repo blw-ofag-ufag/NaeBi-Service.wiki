@@ -1958,6 +1958,7 @@ Depicts result of SuiBi calculation in Base64 encoded PDF. This file includes re
 * [`additionalModules.impex.totalBalancePerPeriod`](#additionalModulesimpextotalBalancePerPeriod)
 * [`additionalModules.impex.totalBalance`](#additionalModulesimpextotalBalance)
 * [`additionalModules.impex.totalBalanceSharePerAnimal`](#additionalModulesimpextotalBalanceSharePerAnimal)
+* [`additionalModules.impex.report`](#additionalModulesimpexreport)
 
 #### `additionalModules.impex.exportBalance`
 The object `exportBalance` inside `impex` depicts calculation result regarding nutrient export of the declared `animalCategoryIMPEX` within the `impexCategory`. Final result of `exportBalance` is subsequently balanced with the final nutrient result of `importBalance`
