@@ -112,7 +112,8 @@ The array `animalStock` inside `nutrientCycle ` is needed to percieve informaito
                     "winterFeeding": {
                         "feedingRoutine": [{
                                 "feedstuffProductType": "string",
-                                "quantityTotal": 0
+                                "transactionUnit": "string",
+                                "quantity": 0
                             }
                         ],
                         "dailyConcentratedFeedStuff": {
@@ -122,7 +123,8 @@ The array `animalStock` inside `nutrientCycle ` is needed to percieve informaito
                     "summerFeeding": {
                         "feedingRoutine": [{
                                 "feedstuffProductType": "string",
-                                "quantityTotal": 0
+                                "transactionUnit": "string",
+                                "quantity": 0
                             }
                         ],
                         "dailyConcentratedFeedStuff": {
@@ -342,10 +344,11 @@ See [`winterFeeding`](#nutrientCycleanimalStockfeedingwinterFeeding)
 
 ##### `nutrientCycle.animalStock.feeding.winterFeeding.feedingRoutine`
 
-| name                   | type          | description                                       | ExBi      | SuiBi     | dependency |
-|------------------------|---------------|---------------------------------------------------|-----------|-----------|------------|
-| `feedstuffProductType` | string(code)  | Type of product fed to   `animalCategoryPRIF`.    | mandatory | forbidden | none       |
-| `quantityTotal`        | number(float) | Amount per product fed to   `animalCategoryPRIF`. | mandatory | forbidden | none       |
+| name                   | type          | description                                                                                        | ExBi      | SuiBi     | dependency |
+|------------------------|---------------|----------------------------------------------------------------------------------------------------|-----------|-----------|------------|
+| `feedstuffProductType` | string(code)  | Type of product fed to   `animalCategoryPRIF`.                                                     | mandatory | forbidden | none       |
+| `transactionUnit`      | string        | Transaction unit for declared   `feedstuffProductType` describing `quantity` `animalCategoryPRIF`. | mandatory | forbidden | none       |
+| `quantity`             | number(float) | Amount per product fed to   `animalCategoryPRIF`.                                                  | mandatory | forbidden | none       |
 
 ##### `nutrientCycle.animalStock.feeding.summerFeeding.feedingRoutine`
 See [`feedingRoutine`](#nutrientCycleanimalStockfeedingwinterFeedingfeedingRoutine)
