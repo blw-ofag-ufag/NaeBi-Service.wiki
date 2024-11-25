@@ -2468,3 +2468,130 @@ The object `totalBalanceSharePerAnimal` inside `impex` depicts import export nut
 
 ### `additionalModules.impex.report`
 Depicts result of IMPEX calculation in Base64 encoded PDF. This file includes results and input relevant for enforcement to control IMPEX.
+
+### `additionalModules.linearCorrection`
+`linearCorrection` shows nutrient accumulation results of the additional module calculating linear correction per `animalCategoryPRIF`.
+
+**JSON Object Structure (Collapsed)**
+
+```yaml
+        "linearCorrection": {
+            "supplyPerProduct": [{
+            "dispensePerProduct": [{
+            "totalBalancePerProduct": [{
+            "totalBalance": [{
+            "report: "string"
+        }
+```
+
+`additionalModules.linearCorrection` results are divided into the following objects:
+
+##### `additionalModules.linearCorrection.importBalance.supplyPerProduct`
+Depicts summarized  quantity information feedstuff supply. Results are shown per `feedstuffProductType` and `order`.
+
+##### `additionalModules.linearCorrection.importBalance.dispensePerProduct`
+Depicts summarized  quantity information feedstuff dispense. Results are shown per `feedstuffProductType` and `order`.
+
+**JSON Object Structure (Expanded)**
+
+```yaml
+                "exportBalance": {
+                    "beginningInventoryPerAnimal": [{
+                            "animalCategoryIMPEX": "string",
+                            "order": "string",
+                            "sumLivingWeight": 0,
+                            "isHeavyWeightCategory": true
+                        }
+                    ],
+                    "endingInventoryPerAnimal": [{
+                            "animalCategoryIMPEX": "string",
+                            "order": "string",
+                            "sumLivingWeight": 0,
+                            "isHeavyWeightCategory": true
+                        }
+                    ],
+                    "supplyPerAnimal": [{
+                            "animalCategoryIMPEX": "string",
+                            "order": "string",
+                            "quantity": 0,
+                            "sumLivingWeight": 0,
+                            "isHeavyWeightCategory": true
+                        }
+                    ],
+                    "dispensePerAnimal": [{
+                            "animalCategoryIMPEX": "string",
+                            "order": "string",
+                            "sumLivingWeight": 0,
+                            "isHeavyWeightCategory": true
+                        }
+                    ],
+                    "beginningInventoryPerWeightCategory": [{
+                            "sumLivingWeight": 0,
+                            "isHeavyWeightCategory": true
+                        }
+                    ],
+                    "endingInventoryPerWeightCategory": [{
+                            "sumLivingWeight": 0,
+                            "isHeavyWeightCategory": true
+                        }
+                    ],
+                    "supplyPerWeightCategory": [{
+                            "sumLivingWeight": 0,
+                            "isHeavyWeightCategory": true
+                        }
+                    ],
+                    "dispensePerWeightCategory": [{
+                            "sumLivingWeight": 0,
+                            "isHeavyWeightCategory": true
+                        }
+                    ],
+                    "totalBeginningInventory": {
+                        "sumLivingWeight": 0
+                    },
+                    "totalEndingInventory": {
+                        "sumLivingWeight": 0
+                    },
+                    "totalSupply": {
+                        "sumLivingWeight": 0
+                    },
+                    "totalDispense": {
+                        "sumLivingWeight": 0
+                    },
+                    "totalBalancePerAnimal": [{
+                            "animalCategoryIMPEX": "string",
+                            "order": "string",
+                            "sumLivingWeight": 0,
+                            "isHeavyWeightCategory": true,
+                            "nutrientExport": [{
+                                    "quantity": 0,
+                                    "unit": "string",
+                                    "substance": "string"
+                                }
+                            ]
+                        }
+                    ],
+                    "totalBalancePerWeightCategory": [{
+                            "sumLivingWeight": 0,
+                            "isHeavyWeightCategory": true,
+                            "nutrientExport": [{
+                                    "quantity": 0,
+                                    "unit": "string",
+                                    "substance": "string"
+                                }
+                            ]
+                        }
+                    ],
+                    "totalBalance": {
+                        "sumLivingWeight": 0,
+                        "nutrientExport": [{
+                                "quantity": 0,
+                                "unit": "string",
+                                "substance": "string"
+                            }
+                        ]
+                    }
+                }
+```
+
+For this purpose results are divided into the following objects:
+
