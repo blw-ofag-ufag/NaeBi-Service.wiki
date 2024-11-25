@@ -1286,48 +1286,56 @@ Resulting nutrient excretion from LC can be transferred for multiple `animalCate
 Inputs inside request object may influence results of the following response objects:
 * [`additionalModules.linearCorrection.totalBalance`](#additionalModuleslinearCorrectiontotalBalance)
 
-##### `additionalModules.impex.feedstuff`
+##### `additionalModules.linearCorrection.feedstuff`
 
 **Object Structure Description**
 
-| name                                                                  | type          | description                                                                                                                                                                                                                                                                              | ExBi        | SuiBi       | dependency             |
-|-----------------------------------------------------------------------|---------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------|-------------|------------------------|
-| `order`                                                               | string        | Order of the feed stuff. Helps   to identify feed stuff inside result set. No limitations in terminology.                                                                                                                                                                                | optional    | optional    | none                   |
-| `descriptor`                                                          | string        | Custom name for declared   `feedstuffProductType`. Mandatory for    `feedstuffProductType` mixed feed stuff, in order to be display   correctly on PDF report.                                                                                                                           | conditional | conditional | `feedstuffProductType` |
-| `feedstuffProductType`                                                | string(code)  | Category of feed stuff for   import balance calculation. Only `feedstuffProductType` input possible which   are allowed for impex.                                                                                                                                                       | mandatory   | mandatory   | none                   |
-| [`ingredient`](#additionalModuleslinearCorrectionfeedstuffingredient) | object        | Object nutritional ingredients   for declaration of nutritional values of declared `feedstuffProductType`.                                                                                                                                                                               | mandatory   | mandatory   | none                   |
-| `beginningInventory`                                                  | number(float) | Quantity in kilograms for  of declared `feedstuffProductType` during   begin of impex period. Quantity in kilograms dry substance for roughage feed   stuff, in kilogram total feed stuff for concentrtated feed stuff or in   kilogram solid substance for other feed stuff categories. | mandatory   | mandatory   | none                   |
-| `endingInventory`                                                     | number(float) | Quantity in kilograms for  of declared `feedstuffProductType` during   end of impex period. Quantity in kilograms dry substance for roughage feed   stuff, in kilogram total feed stuff for concentrtated feed stuff or in kilogram   solid substance for other feed stuff categories.   | mandatory   | mandatory   | none                   |
-| [`animalFed`](#additionalModuleslinearCorrectionfeedstuffanimalFed)   | array         | Array for declaration of fed   animal distribution of declared `feedstuffProductType`.                                                                                                                                                                                                   | mandatory   | mandatory   | none                   |
-| [`trading`](#additionalModuleslinearCorrectionfeedstufftrading)       | object        | Object trading for declaration   of supply and dispense of declared `feedstuffProductType`.                                                                                                                                                                                              | optional    | optional    | none                   |
+| name                                                                  | type          | description                                                                                                                                                                                                                                                                                          | ExBi        | SuiBi       | dependency             |
+|-----------------------------------------------------------------------|---------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------|-------------|------------------------|
+| `order`                                                               | string        | Order of the feed stuff. Helps   to identify feed stuff inside result set. No limitations in terminology.                                                                                                                                                                                            | optional    | optional    | none                   |
+| `descriptor`                                                          | string        | Custom name for declared   `feedstuffProductType`. Mandatory for    `feedstuffProductType` mixed feed stuff, in order to be display   correctly on PDF report.                                                                                                                                       | conditional | conditional | `feedstuffProductType` |
+| `feedstuffProductType`                                                | string(code)  | Category of feed stuff for   import balance calculation. Only `feedstuffProductType` input possible which   are allowed for linear correction.                                                                                                                                                       | mandatory   | mandatory   | none                   |
+| [`ingredient`](#additionalModuleslinearCorrectionfeedstuffingredient) | object        | Object nutritional ingredients   for declaration of nutritional values of declared `feedstuffProductType`.                                                                                                                                                                                           | mandatory   | mandatory   | none                   |
+| `beginningInventory`                                                  | number(float) | Quantity in kilograms for  of declared `feedstuffProductType` during   begin of linear correction period. Quantity in kilograms dry substance for   roughage feed stuff, in kilogram total feed stuff for concentrtated feed   stuff or in kilogram solid substance for other feed stuff categories. | mandatory   | mandatory   | none                   |
+| `endingInventory`                                                     | number(float) | Quantity in kilograms for  of declared `feedstuffProductType` during   end of linear correction period. Quantity in kilograms dry substance for   roughage feed stuff, in kilogram total feed stuff for concentrtated feed stuff   or in kilogram solid substance for other feed stuff categories.   | mandatory   | mandatory   | none                   |
+| [`animalFed`](#additionalModuleslinearCorrectionfeedstuffanimalFed)   | array         | Array for declaration of fed   animal distribution of declared `feedstuffProductType`.                                                                                                                                                                                                               | mandatory   | mandatory   | none                   |
+| [`trading`](#additionalModuleslinearCorrectionfeedstufftrading)       | object        | Object trading for declaration   of supply and dispense of declared `feedstuffProductType`.                                                                                                                                                                                                          | optional    | optional    | none                   |
 
 **Impact on Calculation Results**  
 Inputs inside request object may influence results of the following response objects:
-* [`additionalModules.linearCorrection.totalBalance`](#additionalModuleslinearCorrectiontotalBalance)
-* [`additionalModules.linearCorrection.totalBalance`](#additionalModuleslinearCorrectiontotalBalance)
+* [`additionalModules.linearCorrection.supplyPerProduct`](#additionalModuleslinearCorrectionsupplyPerProduct)
+* [`additionalModules.linearCorrection.dispensePerProduct`](#additionalModuleslinearCorrectiondispensePerProduct)
+* [`additionalModules.linearCorrection.totalBalancePerProduct`](#additionalModuleslinearCorrectiontotalBalancePerProduct)
 * [`additionalModules.linearCorrection.totalBalance`](#additionalModuleslinearCorrectiontotalBalance)
 
-##### `additionalModules.impex.feedstuff.nutritionalValues`
+##### `additionalModules.linearCorrection.feedstuff.nutritionalValues`
 
 **Object Structure Description**
 
-| name                  | type          | description                                                                                                                                                                                                                                                                 | ExBi        | SuiBi       | dependency             |
-|-----------------------|---------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------|-------------|------------------------|
-| `dryMatterContent`    | date          | Content of dry matter in   kilograms. For  `feedstuffProductType`   belonging to category concentrated fodder kilograms per kilogram dry   substance. For the rest kilograms per kilogram solid matter. Only allowed for   `feedstuffProductType` without standard content. | conditional | conditional | `feedstuffProductType` |
-| `energyContent`       | number(float) | Energy content in megajoule.   For  `feedstuffProductType` belonging   to category concentrated fodder kilograms per kilogram dry substance. For the   rest kilograms per kilogram solid matter. Only allowed for `feedstuffProductType`   without standard content.        | conditional | conditional | `feedstuffProductType` |
-| `crudeProteinContent` | number(float) | Content of crude protein in   grams. For  `feedstuffProductType`   belonging to category concentrated fodder kilograms per kilogram dry   substance. For the rest kilograms per kilogram solid matter. Only allowed for   `feedstuffProductType` without standard content.  | conditional | conditional | `feedstuffProductType` |
-| `phosphorContent`     | number(float) | Content of phosphor in grams.   For  `feedstuffProductType` belonging   to category concentrated fodder kilograms per kilogram dry substance. For the   rest kilograms per kilogram solid matter. Only allowed for `feedstuffProductType`   without standard content.       | conditional | conditional | `feedstuffProductType` |
+| name                 | type          | description                                                                                                             | ExBi        | SuiBi       | dependency             |
+|----------------------|---------------|-------------------------------------------------------------------------------------------------------------------------|-------------|-------------|------------------------|
+| `animalCategoryPRIF` | number(float) | `animalCategoryPRIF` declared in   `animalStock` of linear correction to which declared `animalCategoryPRIF` was   fed. | conditional | conditional | `feedstuffProductType` |
+| `proportionFed`      | string(code)  | Amount in percent, of declared   `feedstuffProductType` that was fed to declared `feedstuffProductType`.                | conditional | conditional | `feedstuffProductType` |
 
-##### `additionalModules.impex.feedstuff.trading`
+##### `additionalModules.linearCorrection.feedstuff.ingredient`
 
 **Object Structure Description**
 
-| name                                                           | type  | description                                                                                          | ExBi     | SuiBi    | dependency |
-|----------------------------------------------------------------|-------|------------------------------------------------------------------------------------------------------|----------|----------|------------|
-| [`supply`](#additionalModulesimpexfeedstufftradingsupply)     | array | Object supply input for supplied   feed stuff. For each supply one object needs to be declared.      | optional | optional | none       |
-| [`dispense`](#additionalModulesimpexfeedstufftradingdispense) | array | Object dispense input for   dispensed feed stuff. For each dispense one object needs to be declared. | optional | optional | none       |
+| name        | type          | description                                                                                                                                                                                                                                                             | ExBi        | SuiBi       | dependency             |
+|-------------|---------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------|-------------|------------------------|
+| `quantity`  | number(float) | Quantity of ingredient in   kilograms per kilogram `feedstuffProductType`. Quantity in kilograms dry   substance for roughage feed stuff, in kilogram total feed stuff for   concentrtated feed stuff or in kilogram solid substance for other feed stuff   categories. | conditional | conditional | `feedstuffProductType` |
+| `substance` | string(code)  | Nutritional ingredient for   declared `feedstuffProductType`. Depending on `feedstuffProductType`   ingredients must be declared or left empty.                                                                                                                         | conditional | conditional | `feedstuffProductType` |
 
-##### `additionalModules.impex.feedstuff.trading.supply`
+##### `additionalModules.linearCorrection.feedstuff.trading`
+
+**Object Structure Description**
+
+| name                                                                     | type  | description                                                                                          | ExBi     | SuiBi    | dependency |
+|--------------------------------------------------------------------------|-------|------------------------------------------------------------------------------------------------------|----------|----------|------------|
+| [`supply`](#additionalModuleslinearCorrectionfeedstufftradingsupply)     | array | Object supply input for supplied   feed stuff. For each supply one object needs to be declared.      | optional | optional | none       |
+| [`dispense`](#additionalModuleslinearCorrectionfeedstufftradingdispense) | array | Object dispense input for   dispensed feed stuff. For each dispense one object needs to be declared. | optional | optional | none       |
+
+##### `additionalModules.linearCorrection.feedstuff.trading.supply`
 
 **Object Structure Description**
 
@@ -1336,9 +1344,9 @@ Inputs inside request object may influence results of the following response obj
 | `date`     | date          | Date of supply or dispense in   format yyyy.mm.dd. Supply date must lay between `periodStartDate` and   `periodEndDate`                                                                                                                    | mandatory | mandatory | `periodStartDate`       `periodEndDate` |
 | `quantity` | number(float) | Quantity of supplied feed stuff   in kilograms. Quantity in kilograms dry substance for roughage feed stuff, in   kilogram total feed stuff for concentrtated feed stuff or in kilogram solid   substance for other feed stuff categories. | mandatory | mandatory | none                                    |
 
-##### `additionalModules.impex.feedstuff.trading.dispense`
+##### `additionalModules.linearCorrection.feedstuff.trading.dispense`
 
-See [`impex.feedstuff.trading.supply`](#additionalModulesimpexfeedstufftradingsupply)
+See [`linearCorrection.feedstuff.trading.supply`](#additionalModuleslinearCorrectionfeedstufftradingsupply)
 
 # Response Structure
 
