@@ -1172,6 +1172,105 @@ Inputs inside request object may influence results of the following response obj
 * [`additionalModules.impex.totalBalancePerPeriod`](#additionalModulesimpextotalBalancePerPeriod)
 * [`additionalModules.impex.totalBalance`](#additionalModulesimpextotalBalance)
 
+#### `additionalModules.impex`
+With the LC-module it is possible to calculate a non standardized nutrient excretion per animal based on feed stuff inventory at beginning and at the end of a calculation period. However it has to be taken into account, that only NTOT and P2O5 excretion are calculated within the LC module.  
+
+**Key Characteristics**
+* `linearCorrection` can be calculated without an input for the object `nutrientCycle`. 
+* Only a single `linearCorrectionc` objects can be declared. 
+
+
+**JSON Object Structure (Expanded)**
+
+```yaml
+        "linearCorrection": {
+            "periodStartDate": "1111-11-11",
+            "periodEndDate": "1111-11-11",
+            "animalStock": [
+                {
+                    "animalCategoryPRIF": 0,
+                    "livestockReportViaAnimalTracingOriginal": {
+                        "quantityTotal": 0,
+                        "surveyFarmDetails": {
+                            "quantity": 0,
+                            "durationSum": 0
+                        }
+                    },
+                    "livestockReportedViaAnimalTracingFinal": {
+                        "quantityTotal": 0,
+                        "surveyFarmDetails": {
+                            "quantity": 0,
+                            "durationSum": 0
+                        }
+                    },
+                    "selfReportedLivestock": {
+                        "averageQuantity": 0,
+                        "durationSum": 0
+                    },
+                    "stableCapacity": 0
+                }
+            ],
+            "feedstuff": [
+                {
+                    "order": "string",
+					"descriptor": "string",
+                    "feedstuffProductType": "string",
+                    "transactionUnit": "string",
+                    "ingredient": [
+                        {
+                            "quantity": 0,
+                            "substance": "string"
+                        }
+                    ],
+                    "beginningInventory": 0,
+                    "endingInventory": 0,
+                    "animalFed": [
+                        {
+                            "animalCategoryPRIF": 0,
+                            "proportionFed": 0
+                        }
+                    ],
+                    "trading": {
+                        "supply": [
+                            {
+                                "date": "1111-11-11",
+                                "quantity": 0
+                            }
+                        ],
+                        "dispense": [
+                            {
+                                "date": "1111-11-11",
+                                "quantity": 0
+                            }
+                        ]
+                    }
+                }
+            ],
+            "generateReport": true
+        }
+```
+
+**Object Structure Description**
+
+| linearCorrection                                               |         |                                                                                                                                                                     |           |           |            |
+|----------------------------------------------------------------|---------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------|-----------|------------|
+| name                                                           | type    | description                                                                                                                                                         | ExBi      | SuiBi     | dependency |
+| `periodStartDate`                                              | date    | Start of linear correction   period in format yyyy.mm.dd                                                                                                            | mandatory | mandatory | none       |
+| `periodEndDate`                                                | date    | End of linear correction period   in format yyyy.mm.dd                                                                                                              | mandatory | mandatory | none       |
+| [`animalStock`](#additionalModuleslinearCorrectionanimalStock) | array   | Object animal livestock   properties relevant for nutrient correction calculation. For each animal an   object inside the array `animalStock` needs to be declared. | optional  | optional  | none       |
+| [`feedstuff`](#additionalModuleslinearCorrectionfeedstuff)     | array   | Object feedstuff relevant for   nutrient correction calculation. For each feedstuff an object inside the   array `feedstuff` needs to be declared.                  | optional  | optional  | none       |
+| `generateReport`                                               | boolean | When set to TRUE PDF-report for   linear correction results is generated.                                                                                           | forbidden | optional  | none       |
+
+
+**Transfer `linearCorrection` Result to `nutrientCycle`**
+
+If desired, the calculated nutrient excretion can be used for the calculation of the nutrient balance (SuiBi & Exbi). In order to acess this functionality the following conditions have to be fulfilled:
+1. The exact `animalCategoryPRIF` for which the nutrient excretion should be imported form the LC result needs to be declared inside the objects `nutrientCycle.animalStock` as well as inside the object `additionalModules.linearCorrection.animalStock`
+2. For the `animalCategoryPRIF` for which the nutrient excretion should be imported form the IMPEX result the flag `hasLinearCorrectionDerivedExcretion` needs to be set to true inside the object `nutrientCycle.animalStock`.
+
+Resulting nutrient excretion from LC can be transferred for multiple `animalCategoryPRIF` if the conditions above are fulfilled. If in `nutrientCycle.animalStock` the same `animalCategoryPRIF`, for which nutrient excretion is transferred from LC , is present multiple times, the result form LC is distributed over all identical `animalCategoryPRIF` inside the object `nutrientCycle.animalStock` according to the declared livestock quantity.
+
+
 # Response Structure
 
 ### Main JSON Object Structure (Collapsed)
