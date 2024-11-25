@@ -1186,8 +1186,7 @@ With the LC-module it is possible to calculate a non standardized nutrient excre
         "linearCorrection": {
             "periodStartDate": "1111-11-11",
             "periodEndDate": "1111-11-11",
-            "animalStock": [
-                {
+            "animalStock": [{
                     "animalCategoryPRIF": 0,
                     "livestockReportViaAnimalTracingOriginal": {
                         "quantityTotal": 0,
@@ -1210,35 +1209,30 @@ With the LC-module it is possible to calculate a non standardized nutrient excre
                     "stableCapacity": 0
                 }
             ],
-            "feedstuff": [
-                {
+            "feedstuff": [{
                     "order": "string",
-					"descriptor": "string",
+                    "descriptor": "string",
                     "feedstuffProductType": "string",
                     "transactionUnit": "string",
-                    "ingredient": [
-                        {
+                    "ingredient": [{
                             "quantity": 0,
                             "substance": "string"
                         }
                     ],
                     "beginningInventory": 0,
                     "endingInventory": 0,
-                    "animalFed": [
-                        {
+                    "animalFed": [{
                             "animalCategoryPRIF": 0,
                             "proportionFed": 0
                         }
                     ],
                     "trading": {
-                        "supply": [
-                            {
+                        "supply": [{
                                 "date": "1111-11-11",
                                 "quantity": 0
                             }
                         ],
-                        "dispense": [
-                            {
+                        "dispense": [{
                                 "date": "1111-11-11",
                                 "quantity": 0
                             }
