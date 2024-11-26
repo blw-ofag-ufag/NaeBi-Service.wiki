@@ -2461,7 +2461,9 @@ The object `totalBalancePerPeriod` inside `impex` depicts total import export nu
 #### `additionalModules.impex.totalBalance`
 The object `totalBalance` inside `impex` depicts total import export nutrient balance of `impexCategory` for 365 days using `totalBalancePerPeriod`. Results are shown per `substance` and divided into the following categories:
 * `quantity`: result of nutrient quantity of import export balance not yet compared to `totalLowerBound`
-* `quantityCorrected`: result of nutrient quantity of import export balance compared to and corrected with `totalLowerBound`. `quantity` is identical to `quantityCorrected` for nutrients for wich `impex.totalLowerBound.quantity` is smaller or equal `impex.totalBalance.quantity`
+* `quantityCorrected`: result of nutrient quantity of import export balance compared to and corrected with `totalLowerBound`. 
+  * `quantity` is identical to `quantityCorrected` for nutrients for wich `impex.totalLowerBound.quantity` is smaller or equal `impex.totalBalance.quantity`
+  * `quantityCorrected` is set to same value as `impex.totalLowerBound.quantity` for nutrients for wich `impex.totalBalance.quantity` is bigger than `impex.totalBalance.quantity`
 
 #### `additionalModules.impex.totalBalanceSharePerAnimal`
 The object `totalBalanceSharePerAnimal` inside `impex` depicts import export nutrient balance for declared `animalCategoryPRIF` within `balanceLowerBound`, which subsequently is used for SuiBi calculation. For broiler impex `totalBalanceSharePerAnimal` is set for broiler `animalCategoryPRIF` without having to declare `balanceLowerBound`. This result can be transferred for all the listed `animalCategoryPRIF` within `totalBalanceSharePerAnimal` response by using `hasImpexDerivedExcretion` within [`animalLifestock`](#nutrientCycleanimalStock) request object.
@@ -2583,4 +2585,6 @@ Depicts results of lower bound nutrient calculation. Results are shown per `anim
 ##### `additionalModules.linearCorrection.totalBalance.nutrientAccumulation`
 The object `nutrientAccumulation` depicts total excretion of animals calculated in LC using `feedstuffNutrition`. Results are shown per `substance` and divided into the following categories:
 * `quantity`: result of nutrient quantity of import export balance not yet compared to `nutrientBound`
-* `quantityCorrected`: result of nutrient quantity of import export balance compared to and corrected with `nutrientBound`. `quantity` is identical to `quantityCorrected` for nutrients for wich `totalBalance.nutrientBound.quantity` is smaller or equal `totalBalance.nutrientAccumulation.quantity`
+* `quantityCorrected` result of nutrient quantity of import export balance compared to and corrected with `nutrientBound`:
+  * `quantity`: is identical to `quantityCorrected` for nutrients for wich `totalBalance.nutrientBound.quantity` is smaller or equal `totalBalance.nutrientAccumulation.quantity`
+  * `quantityCorrected` is set to same value as `totalBalance.nutrientBound.quantity` for nutrients for wich `totalBalance.nutrientBound.quantity` is bigger than `totalBalance.nutrientAccumulation.quantity`
