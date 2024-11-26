@@ -2079,7 +2079,7 @@ Depicts summarized area information for cultivation labelled as main cultivation
 ### `nutrientCycle.report`
 Depicts result of SuiBi calculation in Base64 encoded PDF. This file includes results and input relevant for enforcement to control SuiBi.
 
-### `additionalModules.impex`
+### `additionalModules.impex(Result)`
 `impex` shows nutrient accumulation results of the additional module calculating import export balance per `impexCategory`.
 
 **JSON Object Structure (Collapsed)**
@@ -2468,10 +2468,10 @@ The object `totalBalance` inside `impex` depicts total import export nutrient ba
 #### `additionalModules.impex.totalBalanceSharePerAnimal`
 The object `totalBalanceSharePerAnimal` inside `impex` depicts import export nutrient balance for declared `animalCategoryPRIF` within `balanceLowerBound`, which subsequently is used for SuiBi calculation. For broiler impex `totalBalanceSharePerAnimal` is set for broiler `animalCategoryPRIF` without having to declare `balanceLowerBound`. This result can be transferred for all the listed `animalCategoryPRIF` within `totalBalanceSharePerAnimal` response by using `hasImpexDerivedExcretion` within [`animalLifestock`](#nutrientCycleanimalStock) request object.
 
-### `additionalModules.impex.report`
+#### `additionalModules.impex.report`
 Depicts result of IMPEX calculation in Base64 encoded PDF. This file includes results and input relevant for enforcement to control IMPEX.
 
-### `additionalModules.linearCorrection`
+### `additionalModules.linearCorrection(Result)`
 `linearCorrection` shows nutrient accumulation results of the additional module calculating linear correction per `animalCategoryPRIF`.
 
 **JSON Object Structure (Collapsed)**
@@ -2588,3 +2588,6 @@ The object `nutrientAccumulation` depicts total excretion of animals calculated 
 * `quantityCorrected` result of nutrient quantity of import export balance compared to and corrected with `nutrientBound`:
   * `quantity`: is identical to `quantityCorrected` for nutrients for wich `totalBalance.nutrientBound.quantity` is smaller or equal `totalBalance.nutrientAccumulation.quantity`
   * `quantityCorrected` is set to same value as `totalBalance.nutrientBound.quantity` for nutrients for wich `totalBalance.nutrientBound.quantity` is bigger than `totalBalance.nutrientAccumulation.quantity`
+
+#### `additionalModules.linearCorrection.report`
+Depicts result of LC-calculation in Base64 encoded PDF. This file includes results and input relevant for enforcement to control LC.
