@@ -2477,7 +2477,19 @@ Depicts result of IMPEX calculation in Base64 encoded PDF. This file includes re
 ```yaml
         "linearCorrection": {
             "supplyPerProduct": [{
+                    "feedstuffProductType": "string",
+                    "order": "string",
+                    "quantity": 0,
+                    "unit": "string"
+                }
+            ],
             "dispensePerProduct": [{
+                    "feedstuffProductType": "string",
+                    "order": "string",
+                    "quantity": 0,
+                    "unit": "string"
+                }
+            ],
             "totalBalancePerProduct": [{
             "totalBalance": [{
             "report: "string"
@@ -2485,113 +2497,90 @@ Depicts result of IMPEX calculation in Base64 encoded PDF. This file includes re
 ```
 
 `additionalModules.linearCorrection` results are divided into the following objects:
+* [`additionalModules.linearCorrection.supplyPerProduct`](#additionalModuleslinearCorrectionsupplyPerProduct)
+* [`additionalModules.linearCorrection.dispensePerProduct`](#additionalModuleslinearCorrectiondispensePerProduct)
+* [`additionalModules.linearCorrection.totalBalancePerProduct`](#additionalModuleslinearCorrectiontotalBalancePerProduct)
+* [`additionalModules.linearCorrection.totalBalance`](#additionalModuleslinearCorrectiontotalBalance)
 
-##### `additionalModules.linearCorrection.importBalance.supplyPerProduct`
+#### `additionalModules.linearCorrection.supplyPerProduct`
 Depicts summarized  quantity information feedstuff supply. Results are shown per `feedstuffProductType` and `order`.
 
-##### `additionalModules.linearCorrection.importBalance.dispensePerProduct`
+#### `additionalModules.linearCorrection.dispensePerProduct`
 Depicts summarized  quantity information feedstuff dispense. Results are shown per `feedstuffProductType` and `order`.
+
+#### `additionalModules.linearCorrection.totalBalancePerProduct`
+The object `totalBalancePerProduct` inside `linearCorrection` depiucts balance per `feedstuffProductType` based on results from `supplyPerProduct` and `dispensePerProduct`. Result is subsequently used to calculate consumption of animal stock resulting in `totalBalance`.
 
 **JSON Object Structure (Expanded)**
 
 ```yaml
-                "exportBalance": {
-                    "beginningInventoryPerAnimal": [{
-                            "animalCategoryIMPEX": "string",
-                            "order": "string",
-                            "sumLivingWeight": 0,
-                            "isHeavyWeightCategory": true
-                        }
-                    ],
-                    "endingInventoryPerAnimal": [{
-                            "animalCategoryIMPEX": "string",
-                            "order": "string",
-                            "sumLivingWeight": 0,
-                            "isHeavyWeightCategory": true
-                        }
-                    ],
-                    "supplyPerAnimal": [{
-                            "animalCategoryIMPEX": "string",
-                            "order": "string",
-                            "quantity": 0,
-                            "sumLivingWeight": 0,
-                            "isHeavyWeightCategory": true
-                        }
-                    ],
-                    "dispensePerAnimal": [{
-                            "animalCategoryIMPEX": "string",
-                            "order": "string",
-                            "sumLivingWeight": 0,
-                            "isHeavyWeightCategory": true
-                        }
-                    ],
-                    "beginningInventoryPerWeightCategory": [{
-                            "sumLivingWeight": 0,
-                            "isHeavyWeightCategory": true
-                        }
-                    ],
-                    "endingInventoryPerWeightCategory": [{
-                            "sumLivingWeight": 0,
-                            "isHeavyWeightCategory": true
-                        }
-                    ],
-                    "supplyPerWeightCategory": [{
-                            "sumLivingWeight": 0,
-                            "isHeavyWeightCategory": true
-                        }
-                    ],
-                    "dispensePerWeightCategory": [{
-                            "sumLivingWeight": 0,
-                            "isHeavyWeightCategory": true
-                        }
-                    ],
-                    "totalBeginningInventory": {
-                        "sumLivingWeight": 0
-                    },
-                    "totalEndingInventory": {
-                        "sumLivingWeight": 0
-                    },
-                    "totalSupply": {
-                        "sumLivingWeight": 0
-                    },
-                    "totalDispense": {
-                        "sumLivingWeight": 0
-                    },
+            "totalBalancePerProduct": [{
+                    "feedstuffProductType": "string",
+                    "order": "string",
+                    "quantity": 0,
+                    "unit": "string",
                     "totalBalancePerAnimal": [{
-                            "animalCategoryIMPEX": "string",
-                            "order": "string",
-                            "sumLivingWeight": 0,
-                            "isHeavyWeightCategory": true,
-                            "nutrientExport": [{
-                                    "quantity": 0,
-                                    "unit": "string",
-                                    "substance": "string"
-                                }
-                            ]
+                            "animalCategoryPRIF": 0,
+                            "proportionFed": 0,
+                            "quantity": 0,
+                            "unit": "string"
                         }
-                    ],
-                    "totalBalancePerWeightCategory": [{
-                            "sumLivingWeight": 0,
-                            "isHeavyWeightCategory": true,
-                            "nutrientExport": [{
-                                    "quantity": 0,
-                                    "unit": "string",
-                                    "substance": "string"
-                                }
-                            ]
-                        }
-                    ],
-                    "totalBalance": {
-                        "sumLivingWeight": 0,
-                        "nutrientExport": [{
-                                "quantity": 0,
-                                "unit": "string",
-                                "substance": "string"
-                            }
-                        ]
-                    }
+                    ]
                 }
+            ]
 ```
 
-For this purpose results are divided into the following objects:
+For this purpose results are further divided into the following objects:
 
+##### `additionalModules.linearCorrection.totalBalancePerProduct.lowerBoundPerAnimal`
+Depicts calculation result balancing beginning inventory with supply, dispense and ending inventory. Results are shown per `feedstuffProductType` and `order`.
+
+#### `additionalModules.linearCorrection.totalBalance`
+The object `totalBalance` inside `linearCorrection` depicts feeding balance and based on feeding balance corrected nutrient excretion per `animalCategoryPRIF`. Results are based on results from `totalBalancePerProduct`.
+
+**JSON Object Structure (Expanded)**
+
+```yaml
+            "totalBalance": [{
+                    "animalCategoryPRIF": 0,
+                    "feedstuffNutrition": {
+                        "totalSolidMatter": 0,
+                        "totalDryMatter": 0,
+                        "totalDryMatter88": 0,
+                        "totalEnergy": 0,
+                        "totalCrudeProtein": 0,
+                        "totalPhosphor": 0,
+                        "energyContent": 0,
+                        "crudeProteinContent": 0,
+                        "phosphorContent": 0,
+                        "ratioCrudeProteinToEnergyContent": 0
+                    },
+                    "nutrientBound": [{
+                            "quantity": 0,
+                            "unit": "string",
+                            "substance": "string"
+                        }
+                    ],
+                    "nutrientAccumulation": [{
+                            "quantity": 0,
+                            "quantityCorrected": 0,
+                            "unit": "string",
+                            "substance": "string"
+                        }
+                    ]
+                }
+            ]
+```
+
+For this purpose results are further divided into the following objects:
+
+##### `additionalModules.linearCorrection.totalBalance.feedstuffNutrition`
+Depicts composition of concentration and total nutritional values of declared LC-period. Results are shown per `feedstuffProductType` and `order`.
+
+##### `additionalModules.linearCorrection.totalBalance.nutrientBound`
+Depicts results of lower bound nutrient calculation. Results are shown per `animalCategoryPRIF` and `substance`.
+
+##### `additionalModules.linearCorrection.totalBalance.nutrientAccumulation`
+The object `nutrientAccumulation` depicts total excretion of animals calculated in LC using `feedstuffNutrition`. Results are shown per `substance` and divided into the following categories:
+* `quantity`: result of nutrient quantity of import export balance not yet compared to `nutrientBound`
+* `quantityCorrected`: result of nutrient quantity of import export balance compared to and corrected with `nutrientBound`. `quantity` is identical to `quantityCorrected` for nutrients for wich `totalBalance.nutrientBound.quantity` is smaller or equal `totalBalance.nutrientAccumulation.quantity`
