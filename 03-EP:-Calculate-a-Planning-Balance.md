@@ -370,9 +370,11 @@ The object `storage` inside `nutrientCycle ` is used to percieve information reg
 
 ```yaml
         "storage": {
+            "stableStrawLitter": 0,
             "manureSupplyProportionStored": 0,
             "slurrySupplyProportionStored": 0,
             "manurePit": [{
+                    "descriptor": "string",
                     "cover": 0,
                     "manureFromAnimalStockStored": [{
                             "manureDerivation": "string",
@@ -382,7 +384,9 @@ The object `storage` inside `nutrientCycle ` is used to percieve information reg
                 }
             ],
             "slurryTankQuantity": 0,
+            "dilutionRatio": 0,
             "slurryTank": [{
+                    "descriptor": "string",
                     "volumeInM3": 0,
                     "depthInM": 0,
                     "cover": 0,
@@ -392,18 +396,20 @@ The object `storage` inside `nutrientCycle ` is used to percieve information reg
                     ]
                 }
             ]
-        },
+        }
 ```
 
 **Object Structure Description**
 
-| name                                            | type           | description                                                                                                                                                | ExBi      | SuiBi     | dependency |
-|-------------------------------------------------|----------------|------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------|-----------|------------|
-| `manureSupplyProportionStored`                  | number (float) | Percentage of supplied manure   from object `farmManureTrading.supply`    which is stored. Percentage which is not declared as stored will be calculated as directly applied to the field. Default value is 0, when field is empty.                        | optional  | forbidden | none       |
-| `slurrySupplyProportionStored`                  | number (float) | Percentage of supplied slurry   from object `farmManureTrading.supply`    which is stored. Percentage which is not declared as stored will be calculated as directly applied to the field. Default value is 0, when field is empty.                        | optional  | forbidden | none       |
-| `slurryTankQuantity`                            | number (float) | Number of present slurry   tanks.                                                                                                                          | forbidden | optional  | none       |
-| [`manurePit`](#nutrientCyclestoragemanurePit)   | array          | Object manure storage input for   manure derived from `animalStock`. If multiple manure pits are present   multiple `manurePit` objects can be declared.   | optional  | forbidden | none       |
-| [`slurryTank`](#nutrientCyclestorageslurryTank) | array          | Object slurry storage input for   slurry derived from `animalStock`. If multiple slurry tanks are present   multiple `slurryTank` objects can be declared. | optional  | forbidden | none       |
+| name                                            | type           | description                                                                                                                                                                                                                           | ExBi      | SuiBi     | dependency |
+|-------------------------------------------------|----------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------|-----------|------------|
+| `stableStrawLitter`                             | number (float) | Amount of straw litter in   kilograms distributed in all stabling systems.                                                                                                                                                            | optional  | optional  | none       |
+| `manureSupplyProportionStored`                  | number (float) | Percentage of supplied manure   from object `farmManureTrading.supply`    which is stored. Percentage which is not declared as stored will be   counted as directly applied to the field. Default value is 0, when field is   empty.  | optional  | forbidden | none       |
+| dilutionRatio                                   | number (float) | Average dilution ratio of   slurry. If 3m³ of slurry is diluted with 9000 litres of water (1:3), the   factor 3 must be entered in the field.                                                                                         | optional  | optional  | none       |
+| `slurrySupplyProportionStored`                  | number (float) | Percentage of supplied slurry   from object `farmManureTrading.supply`    which is stored.  Percentage   which is not declared as stored will be counted as directly applied to the   field. Default value is 0, when field is empty. | optional  | forbidden | none       |
+| `slurryTankQuantity`                            | number (float) | Number of present slurry   tanks.                                                                                                                                                                                                     | forbidden | optional  | none       |
+| [`manurePit`](#nutrientCyclestoragemanurePit)   | array          | Object manure storage input for   manure derived from `animalStock`. If multiple manure pits are present   multiple `manurePit` objects can be declared.                                                                              | optional  | forbidden | none       |
+| [`slurryTank`](#nutrientCyclestorageslurryTank) | array          | Object slurry storage input for   slurry derived from `animalStock`. If multiple slurry tanks are present   multiple `slurryTank` objects can be declared.                                                                            | optional  | forbidden | none       |
 
 **Impact on Calculation Results**  
 Inputs inside request object may influence results of the following response objects:
@@ -417,22 +423,24 @@ Inputs inside request object may influence results of the following response obj
 
 **Object Structure Description**
 
-| name                                                                                        | type        | description                                                                                                     | ExBi      | SuiBi     | dependency |
-|---------------------------------------------------------------------------------------------|-------------|-----------------------------------------------------------------------------------------------------------------|-----------|-----------|------------|
-| `cover`                                                                                     | number (id) | NH3-Emission-modifying cover for   declared  `manurePit` object.                                                | optional  | forbidden | none       |
+| name                                                                                       | type        | description                                                                                                     | ExBi      | SuiBi     | dependency |
+|--------------------------------------------------------------------------------------------|-------------|-----------------------------------------------------------------------------------------------------------------|-----------|-----------|------------|
+| `descriptor`                                                                               | string      | User specific deisgnation of the   declared `manurePit` object.                                                 | mandatory | forbidden | none       |
+| `cover`                                                                                    | number (id) | NH3-Emission-modifying cover for   declared  `manurePit` object.                                                | optional  | forbidden | none       |
 | [`manureFromAnimalStockStored`](#nutrientCyclestoragemanurePitmanureFromAnimalStockStored) | array       | List of  `zoologicalAnimal` from `animalStock` for   which manure is stored inside declared `manurePit` object. | mandatory | forbidden | none       |
 
 ##### `nutrientCycle.storage.slurryTank`
 
 **Object Structure Description**
 
-| name               | type           | description                                                                                                                                                                                                        | ExBi      | SuiBi     | dependency                  |
-|--------------------|----------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------|-----------|-----------------------------|
-| volumeInM3         | number (float) | Self-declaration of the volume   of the declared `slurryTank` for calculating the surface area.                                                                                                                    | mandatory | forbidden | none                        |
-| depthInM           | number (float) | Self-declaration of the depth of   the declared `slurryTank` for calculating the surface area.                                                                                                                     | mandatory | forbidden | none                        |
-| mixingFrequency    | number (id)    | NH3-Emission-modifying mixing   frequency for declared  `slurryTank`   object.                                                                                                                                     | optional  | forbidden | none                        |
-| `cover`            | number (id)    | NH3-Emission-modifying cover for   declared  `slurryTank` object.                                                                                                                                                  | optional  | forbidden | none                        |
-| `manureDerivation` | string(code)| List of  `zoologicalAnimal` from `animalStock` for which slurry is stored inside declared `slurryTank` object. Only animals from `animalStock` can be declared, having accumulation of slurry in yard or stall. If `zoologicalAnimal` with production of slurry is not declared, neither `storage` nor `fieldSpreading` nutrition will be calculated for the `zoologicalAnimal`. | mandatory | forbidden | `animalStock`       `stall` |
+| name               | type           | description                                                                                                                                                                                                                                                                                                                                                                                | ExBi      | SuiBi     | dependency                  |
+|--------------------|----------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------|-----------|-----------------------------|
+| `descriptor`       | string         | User specific deisgnation of the   declared `slurryTank` object.                                                                                                                                                                                                                                                                                                                           | mandatory | forbidden | none                        |
+| `volumeInM3`       | number (float) | Self-declaration of the volume   of the declared `slurryTank` for calculating the surface area.                                                                                                                                                                                                                                                                                            | mandatory | forbidden | none                        |
+| `depthInM`         | number (float) | Self-declaration of the depth of   the declared `slurryTank` for calculating the surface area.                                                                                                                                                                                                                                                                                             | mandatory | forbidden | none                        |
+| `mixingFrequency`  | number (id)    | NH3-Emission-modifying mixing   frequency for declared  `slurryTank`   object.                                                                                                                                                                                                                                                                                                             | optional  | forbidden | none                        |
+| `cover`            | number (id)    | NH3-Emission-modifying cover for   declared  `slurryTank` object.                                                                                                                                                                                                                                                                                                                          | optional  | forbidden | none                        |
+| `manureDerivation` | string(code)   | List of  `zoologicalAnimal` from `animalStock` for   which slurry is stored inside declared `slurryTank` object. Only animals from   `animalStock` can be declared, having accumulation of slurry in yard or   stall. If `zoologicalAnimal` with production of slurry is not declared,   neither `storage` nor `fieldSpreading` nutrition will be calculated for the   `zoologicalAnimal`. | mandatory | forbidden | `animalStock`       `stall` |
 
 ##### `nutrientCycle.storage.manurePit.manureFromAnimalStockStored`
 
