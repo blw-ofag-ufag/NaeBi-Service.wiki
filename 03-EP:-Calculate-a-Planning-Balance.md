@@ -374,8 +374,8 @@ The object `storage` inside `nutrientCycle ` is used to percieve information reg
             "stableStrawLitter": 0,
             "manureSupplyProportionStored": 0,
             "slurrySupplyProportionStored": 0,
-			"createFacilitySpecificManureProduct": true,
-			"createFacilitySpecificSlurryProduct": true,				
+            "createFacilitySpecificManureProduct": true,
+            "createFacilitySpecificSlurryProduct": true,			
             "manurePit": [{
                     "descriptor": "string",
                     "cover": 0,
@@ -404,15 +404,17 @@ The object `storage` inside `nutrientCycle ` is used to percieve information reg
 
 **Object Structure Description**
 
-| name                                            | type           | description                                                                                                                                                                                                                           | dependency |
-|-------------------------------------------------|----------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------|
-| `stableStrawLitter`                             | number (float) | Amount of straw litter in   kilograms distributed in all stabling systems.                                                                                                                                                            | none       |
-| `manureSupplyProportionStored`                  | number (float) | Percentage of supplied manure   from object `farmManureTrading.supply`    which is stored. Percentage which is not declared as stored will be   counted as directly applied to the field. Default value is 0, when field is   empty.  | none       |
-| `dilutionRatio`                                 | number (float) | Average dilution ratio of   slurry. If 3m³ of slurry is diluted with 9000 litres of water (1:3), the   factor 3 must be entered in the field.                                                                                         | none       |
-| `slurrySupplyProportionStored`                  | number (float) | Percentage of supplied slurry   from object `farmManureTrading.supply`    which is stored.  Percentage   which is not declared as stored will be counted as directly applied to the   field. Default value is 0, when field is empty. | none       |
-| `slurryTankQuantity`                            | number (float) | Number of present slurry   tanks.                                                                                                                                                                                                     | none       |
-| [`manurePit`](#nutrientCyclestoragemanurePit)   | array          | Object manure storage input for   manure derived from `animalStock`. If multiple manure pits are present   multiple `manurePit` objects can be declared.                                                                              | none       |
-| [`slurryTank`](#nutrientCyclestorageslurryTank) | array          | Object slurry storage input for   slurry derived from `animalStock`. If multiple slurry tanks are present   multiple `slurryTank` objects can be declared.                                                                            | none       |
+| name                                            | type           | description                                                                                                                                                                                                                           | dependency                                      |
+|-------------------------------------------------|----------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------|
+| `stableStrawLitter`                             | number (float) | Amount of straw litter in   kilograms distributed in all stabling systems.                                                                                                                                                            | none                                            |
+| `createFacilitySpecificManureProduct`           | boolean        | If set to true, facility   specific manure products are being generated. For this   [`manurePit`](#nutrientCyclestoragemanurePit) needs to be declared.                                                                               | [`manurePit`](#nutrientCyclestoragemanurePit)   |
+| `createFacilitySpecificSlurryProduct`           | boolean        | If set to true, facility   specific slurry products are being generated. For this   [`slurryTank`](#nutrientCyclestorageslurryTank) needs to be declared.                                                                             | [`slurryTank`](#nutrientCyclestorageslurryTank) |
+| `manureSupplyProportionStored`                  | number (float) | Percentage of supplied manure   from object `farmManureTrading.supply`    which is stored. Percentage which is not declared as stored will be   counted as directly applied to the field. Default value is 0, when field is   empty.  | none                                            |
+| `dilutionRatio`                                 | number (float) | Average dilution ratio of   slurry. If 3m³ of slurry is diluted with 9000 litres of water (1:3), the   factor 3 must be entered in the field.                                                                                         | none                                            |
+| `slurrySupplyProportionStored`                  | number (float) | Percentage of supplied slurry   from object `farmManureTrading.supply`    which is stored.  Percentage   which is not declared as stored will be counted as directly applied to the   field. Default value is 0, when field is empty. | none                                            |
+| `slurryTankQuantity`                            | number (float) | Number of present slurry   tanks.                                                                                                                                                                                                     | none                                            |
+| [`manurePit`](#nutrientCyclestoragemanurePit)   | array          | Object manure storage input for   manure derived from `animalStock`. If multiple manure pits are present   multiple `manurePit` objects can be declared.                                                                              | none                                            |
+| [`slurryTank`](#nutrientCyclestorageslurryTank) | array          | Object slurry storage input for   slurry derived from `animalStock`. If multiple slurry tanks are present   multiple `slurryTank` objects can be declared.                                                                            | none                                            |
 
 **Impact on Calculation Results**  
 Inputs inside request object may influence results of the following response objects:
@@ -428,7 +430,7 @@ Inputs inside request object may influence results of the following response obj
 
 | name                                                                                       | type        | description                                                                                                     | dependency |
 |--------------------------------------------------------------------------------------------|-------------|-----------------------------------------------------------------------------------------------------------------|------------|
-| `descriptor`                                                                               | string      | User specific deisgnation of the   declared `manurePit` object.                                                 | none       |
+| `descriptor`                                                                               | string      | User specific deisgnation of the   declared `manurePit` object.                                                 | `createFacilitySpecificManureProduct`       |
 | `cover`                                                                                    | number (id) | NH3-Emission-modifying cover for   declared  `manurePit` object.                                                | none       |
 | [`manureFromAnimalStockStored`](#nutrientCyclestoragemanurePitmanureFromAnimalStockStored) | array       | List of  `zoologicalAnimal` from `animalStock` for   which manure is stored inside declared `manurePit` object. | none       |
 
@@ -438,7 +440,8 @@ Inputs inside request object may influence results of the following response obj
 
 | name               | type           | description                                                                                                                                                                                                                                                                                                                                                                                | dependency                  |
 |--------------------|----------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------|
-| `descriptor`       | string         | User specific deisgnation of the   declared `slurryTank` object.                                                                                                                                                                                                                                                                                                                           | none                        |
+| `descriptor`       | string         | User specific deisgnation of the   declared `slurryTank` object.                                                                                                                                                                                                                                                                                                                           | `animalStock` 
+`stall`|
 | `volumeInM3`       | number (float) | Self-declaration of the volume   of the declared `slurryTank` for calculating the surface area.                                                                                                                                                                                                                                                                                            | none                        |
 | `depthInM`         | number (float) | Self-declaration of the depth of   the declared `slurryTank` for calculating the surface area.                                                                                                                                                                                                                                                                                             | none                        |
 | `mixingFrequency`  | number (id)    | NH3-Emission-modifying mixing   frequency for declared  `slurryTank`   object.                                                                                                                                                                                                                                                                                                             | none                        |
@@ -495,10 +498,10 @@ The object `farmManureTrading` inside `nutrientCycle ` is used to percieve infor
 
 **Object Structure Description**
 
-| name                                                  | type  | description                                                    | ExBi     | SuiBi    | dependency |
-|-------------------------------------------------------|-------|----------------------------------------------------------------|----------|----------|------------|
-| [`supply`](#nutrientCyclefarmManureTradingsupply)     | array | Object farm manure supply input   for supplied farm manure.    | optional | optional | none       |
-| [`dispense`](#nutrientCyclefarmManureTradingdispense) | array | Object farm manure dispense   input for dispensed farm manure. | optional | optional | none       |
+| name                                                  | type  | description                                                    | dependency |
+|-------------------------------------------------------|-------|----------------------------------------------------------------|------------|
+| [`supply`](#nutrientCyclefarmManureTradingsupply)     | array | Object farm manure supply input   for supplied farm manure.    | none       |
+| [`dispense`](#nutrientCyclefarmManureTradingdispense) | array | Object farm manure dispense   input for dispensed farm manure. | none       |
 
 **Impact on Calculation Results**  
 Inputs inside request object may influence results of the following response objects:
@@ -512,12 +515,13 @@ Inputs inside request object may influence results of the following response obj
 
 **Object Structure Description**
 
-| name                            | type          | description                                                                                                | ExBi      | SuiBi     | dependency |
-|---------------------------------|---------------|------------------------------------------------------------------------------------------------------------|-----------|-----------|------------|
-| `quantity`                      | number(float) | Quantity of supplied or   dispensed `typeOfManureRecyclinogProduct` if liquid in m³ if solid in tons.      | mandatory | mandatory | none       |
-| `typeOfManureRecyclinogProduct` | string(code)  | Type of farm manure product   supplied or dispensed. Only farm manure products as input possible.          | mandatory | mandatory | none       |
-| `manureDerivation`              | array         | List of `zoologicalAnimal` from   which supplied or dispensed `typeOfManureRecyclinogProduct` originates.  | mandatory | mandatory | none       |
-| [`ingredient`](#nutrientCyclefarmManureTradingsupplyingredient)                    | array         | Nutrient ingredients of supplied   or dispensed `typeOfManureRecyclingProduct`.                            | mandatory | mandatory | none       |
+| name                                                            | type          | description                                                                                                | dependency |
+|-----------------------------------------------------------------|---------------|------------------------------------------------------------------------------------------------------------|------------|
+| `quantity`                                                      | number(float) | Quantity of supplied or   dispensed `typeOfManureRecyclinogProduct` if liquid in m³ if solid in tons.      | none       |
+| `typeOfManureRecyclinogProduct`                                 | string(code)  | Type of farm manure product   supplied or dispensed. Only farm manure products as input possible.          | none       |
+| `transactionUnit`                                               | string        | Transaction unit for declared   `typeOfManureRecyclinogProduct` describing `quantity`                      | none       |
+| `manureDerivation`                                              | array         | List of `zoologicalAnimal` from   which supplied or dispensed `typeOfManureRecyclinogProduct` originates.  | none       |
+| [`ingredient`](#nutrientCyclefarmManureTradingsupplyingredient) | array         | Nutrient ingredients of supplied   or dispensed `typeOfManureRecyclingProduct`.                            | none       |
 
 ##### `nutrientCycle.farmManureTrading.dispense`
 
@@ -527,10 +531,10 @@ See [`supply`](#nutrientCyclefarmManureTradingsupply)
 
 **Object Structure Description**
 
-| name        | type          | description                                                                                                                                         | ExBi      | SuiBi     | dependency |
-|-------------|---------------|-----------------------------------------------------------------------------------------------------------------------------------------------------|-----------|-----------|------------|
-| `substance` | string(code)  | Nutrient substance for declaration of quantity. Mandatory/allowed inputs for `typeOfManureRecyclingProduct` supply : `NTOT`,`NLOS`, `P2O5`, `K2O`, `MG` for dispense `NLOS` is calculated automatically and input is not allowed | mandatory | mandatory | none       |
-| `quantity`  | number(float) | Quantity of declared `substance`   if liquid per m³ if solid per ton of `typeOfManureRecyclingProduct`                                              | mandatory | mandatory | none       |
+| name        | type          | description                                                                                                                                                 | dependency |
+|-------------|---------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------|------------|
+| `substance` | string(code)  | Nutrient substance for   declaration of quantity. Mandatory/allowed inputs for   `typeOfManureRecyclingProduct` supply : `NTOT`,`NLOS`, `P2O5`, `K2O`, `MG` | none       |
+| `quantity`  | number(float) | Quantity of declared `substance`   if liquid per m³ if solid per ton of `typeOfManureRecyclingProduct`                                                      | none       |
 
 
 ##### `nutrientCycle.farmManureTrading.dispense.ingredient`
