@@ -122,7 +122,7 @@ The array `animalStock` inside `nutrientCycle ` is needed to percieve informaito
                     },
                     "summerFeeding": {
                         "feedingRoutine": [{
-                                "feedstuffProductType": "string",
+                                "typeOfFeedstuffProduct": "string",
                                 "transactionUnit": "string",
                                 "quantity": 0
                             }
@@ -373,6 +373,8 @@ The object `storage` inside `nutrientCycle ` is used to percieve information reg
             "stableStrawLitter": 0,
             "manureSupplyProportionStored": 0,
             "slurrySupplyProportionStored": 0,
+			"createFacilitySpecificManureProduct": true,
+			"createFacilitySpecificSlurryProduct": true,				
             "manurePit": [{
                     "descriptor": "string",
                     "cover": 0,
@@ -462,6 +464,7 @@ The object `farmManureTrading` inside `nutrientCycle ` is used to percieve infor
             "supply": [{
                     "quantity": 0,
                     "typeOfManureRecyclinogProduct": "string",
+                    "transactionUnit": "string",
                     "manureDerivation": [
                         "string"
                     ],
@@ -475,6 +478,7 @@ The object `farmManureTrading` inside `nutrientCycle ` is used to percieve infor
             "dispense": [{
                     "quantity": 0,
                     "typeOfManureRecyclingProduct": "string",
+                    "transactionUnit": "string",
                     "manureDerivation": [
                         "string"
                     ],
@@ -543,11 +547,16 @@ The object`fieldSpreading` inside `nutrientCycle ` is used to percieve informait
             "slurry": {
                 "quantity": 0,
                 "dilutionRatio": 0,
-                "applicationTechnologyType": 0,
+                "otherApplicationTechnologies": [{
+                        "applicationTechnologyType": 0,
+                        "proportionOfArea": 0
+                    }
+                ],
                 "applicationDuringWarmDays": 0,
                 "proportionAppliedSummerMonths": 0,
                 "proportionAppliedOtherMonths": 0,
-                "proportionAppliedAfter6PM": 0
+                "proportionAppliedAfter6PM": 0,
+                "dragHoseAreaSize": 0
             },
             "manure": {
                 "applicationIncorporationTime": 0,
@@ -557,6 +566,7 @@ The object`fieldSpreading` inside `nutrientCycle ` is used to percieve informait
             "fertiliser": [{
                     "fertiliserProductCategory": "string",
                     "quantity": 0,
+                    "transactionUnit": "string",
                     "ingredient": [{
                             "substance": "string",
                             "quantity": 0
@@ -567,6 +577,7 @@ The object`fieldSpreading` inside `nutrientCycle ` is used to percieve informait
             "recycling": [{
                     "typeOfManureRecyclingProduct": "string",
                     "quantity": 0,
+                    "transactionUnit": "string",
                     "ingredient": [{
                             "substance": "string",
                             "quantity": 0
@@ -716,26 +727,91 @@ The object `fodder` inside `nutrientCycle` is used to percieve information regar
         "fodder": {
             "trading": {
                 "supply": [{
-                        "feedstuffProductType": "string",
+                        "typeOfFeedstuffProduct": "string",
                         "quantity": 0,
-                        "dryMatterContent": 0
+                        "transactionUnit": "string",
+                        "ingredient": [{
+                                "quantity": 0,
+                                "substance": "string"
+                            }
+                        ]
                     }
                 ],
                 "dispense": [{
-                        "feedstuffProductType": "string",
+                        "typeOfFeedstuffProduct": "string",
                         "quantity": 0,
-                        "dryMatterContent": 0
+                        "transactionUnit": "string",
+                        "ingredient": [{
+                                "quantity": 0,
+                                "substance": "string"
+                            }
+                        ]
                     }
                 ]
             },
             "cropFromNonFodderCropland": [{
-                    "feedstuffProductType": "string",
+                    "typeOfFeedstuffProduct": "string",
                     "quantity": 0,
-                    "dryMatterContent": 0
+                    "transactionUnit": "string",
+                    "ingredient": [{
+                            "quantity": 0,
+                            "substance": "string"
+                        }
+                    ]
                 }
             ],
             "proportionStorageLoss": 0,
             "totalBalanceErrorMargin": 0
+        },
+        "fieldCultivation": {
+            "tempFertilizableAreaSize": 0,
+            "tempExtensiveMeadowAreaSize": 0,
+            "tempLessIntenseMeadowAreaSize": 0,
+            "tempNutrientTransferUnfertilizedCultivation ": {
+                "quantity": 0,
+                "substance": "string"
+            },
+            "tempNutrientRequirement": [{
+                    "quantity": 0,
+                    "substance": "string"
+                }
+            ],
+            "buildingZoneAreaSize": 0,
+			"outdoorVegetableCatchCropAreaSize": 0,
+            "fodderCropland": [{
+                    "agronomicCropCategory": "string",
+					"isMainCrop": true,
+                    "areaSize": 0,
+                    "yieldPerSquareMeasure": 0,
+                    "fieldName": "string",
+					"calculateYieldThroughFodderBalance": true
+                }
+            ],
+            "arableLand": [{
+                    "agronomicCropCategory": "string",
+					"isMainCrop": true,
+                    "areaSize": 0,
+                    "yieldPerSquareMeasure": 0,
+                    "hasLongTermYieldDivergence": true,
+                    "ingredientCorrection": [{
+                            "proportion": 0,
+                            "substance": "string"
+                        }
+                    ]					
+                }
+            ],
+            "special": [{
+                    "agronomicCropCategory": "string",
+					"isMainCrop": true,
+                    "areaSize": 0,
+                    "yieldPerSquareMeasure": 0,
+                    "ingredientCorrection": [{
+                            "proportion": 0,
+                            "substance": "string"
+                        }
+                    ]
+                }
+            ]
         }
 ```
 
@@ -875,8 +951,9 @@ With the IMPEX-module it is possible to calculate a non standardized nutrient ex
                 "periodStartDate": "1111-11-11",
                 "periodEndDate": "1111-11-11",
                 "animalStock": [{
+                        "order": "string",
                         "animalCategoryIMPEX": "string",
-                        "customAnimalCategoryName": "string",
+                        "descriptor": "string",
                         "stableCapacity": 0,
                         "beginningInventory": {
                             "declarationDayQuantity": 0,
@@ -890,8 +967,7 @@ With the IMPEX-module it is possible to calculate a non standardized nutrient ex
                             "supply": [{
                                     "date": "1111-11-11",
                                     "quantity": 0,
-                                    "sumLivingWeight": 0,
-                                    "isHeavyWeightCategory": true
+                                    "sumLivingWeight": 0
                                 }
                             ],
                             "dispense": [{
@@ -899,7 +975,6 @@ With the IMPEX-module it is possible to calculate a non standardized nutrient ex
                                     "quantity": 0,
                                     "sumLivingWeight": 0,
                                     "sumSlaughterWeight": 0,
-                                    "isHeavyWeightCategory": true,
                                     "isSkinned": true
                                 }
                             ]
@@ -927,14 +1002,15 @@ With the IMPEX-module it is possible to calculate a non standardized nutrient ex
                     }
                 ],
                 "feedstuff": [{
-                        "customFeedstuffCategoryName": "string",
-                        "feedstuffProductType": "string",
-                        "nutritionalValues": {
-                            "dryMatterContent": 0,
-                            "energyContent": 0,
-                            "crudeProteinContent": 0,
-                            "phosphorContent": 0
-                        },
+                        "order": "string",
+                        "descriptor": "string",
+                        "typeOfFeedstuffProduct": "string",
+                        "transactionUnit": "string",
+                        "ingredient": [{
+                                "quantity": 0,
+                                "substance": "string"
+                            }
+                        ],
                         "beginningInventory": 0,
                         "endingInventory": 0,
                         "trading": {
@@ -1220,7 +1296,7 @@ With the LC-module it is possible to calculate a non standardized nutrient excre
             "feedstuff": [{
                     "order": "string",
                     "descriptor": "string",
-                    "feedstuffProductType": "string",
+                    "typeOfFeedstuffProduct": "string",
                     "transactionUnit": "string",
                     "ingredient": [{
                             "quantity": 0,
