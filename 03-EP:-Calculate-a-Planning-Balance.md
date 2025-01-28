@@ -28,15 +28,15 @@ The nutrient cycle (NC) shows the cycle of nutrients inside and outside a farm. 
 
 **Object Structure Description**
 
-| name                                                       | type    | description                                                                                                                                                               | ExBi      | SuiBi    | dependency |
-|------------------------------------------------------------|---------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------|----------|------------|
-| [`animalStock`](#nutrientCycleanimalStock)                 | array   | Animal livestock properties. For   each animal an object inside the array `animalStock` needs to exist. Array   can be left empty if business has no animal livestock.    | optional  | optional | none       |
-| [`storage`](#nutrientCyclestorage)                         | object  | Manure and slurry storage   properties Object can be left empty if business has no manure or slurry   storage.                                                            | optional  | optional | none       |
-| [`fieldSpreading`](#nutrientCyclefieldSpreading)           | object  | Field spreading and application   of farm manure, recycling and mineral fertiliser properties. Object can be   left empty if business has no specific spreading measures. | optional  | optional | none       |
-| [`lifetimePerformance`](#nutrientCyclelifetimePerformance) | object  | Lifetime Performance properties   of `animalStock`. Object can be left empty if `animalStock` has no specific   Lifetime Performance measurement.                         | optional  | optional | none       |
-| [`farmManureTrading`](#nutrientCyclefarmManureTrading)     | object  | Manure and slurry trading   information Object can be left empty if business has no manure or slurry   trading.                                                           | optional  | optional | none       |
-| [`fieldCultivation`](#nutrientCyclefieldCultivation)       | object  | Plant Cultivation information   Object can be left empty if business has no plant cultivations.                                                                           | optional  | optional | none       |
-| `generateReport`                                           | boolean | When set to TRUE PDF-report for   SuisseBilanz Results is generated.                                                                                                      | forbidden | optional | none       |
+| name                                                       | type    | description                                                                                                                                                               | dependency |
+|------------------------------------------------------------|---------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------|
+| [`animalStock`](#nutrientCycleanimalStock)                 | array   | Animal livestock properties. For   each animal an object inside the array `animalStock` needs to exist. Array   can be left empty if business has no animal livestock.    | none       |
+| [`storage`](#nutrientCyclestorage)                         | object  | Manure and slurry storage   properties Object can be left empty if business has no manure or slurry   storage.                                                            | none       |
+| [`fieldSpreading`](#nutrientCyclefieldSpreading)           | object  | Field spreading and application   of farm manure, recycling and mineral fertiliser properties. Object can be   left empty if business has no specific spreading measures. | none       |
+| [`lifetimePerformance`](#nutrientCyclelifetimePerformance) | object  | Lifetime Performance properties   of `animalStock`. Object can be left empty if `animalStock` has no specific   Lifetime Performance measurement.                         | none       |
+| [`farmManureTrading`](#nutrientCyclefarmManureTrading)     | object  | Manure and slurry trading   information Object can be left empty if business has no manure or slurry   trading.                                                           | none       |
+| [`fieldCultivation`](#nutrientCyclefieldCultivation)       | object  | Plant Cultivation information   Object can be left empty if business has no plant cultivations.                                                                           | none       |
+| `generateReport`                                           | boolean | When set to TRUE PDF-report for   SuisseBilanz Results is generated.                                                                                                      | none       |
 
 Based on the number of animals present, their duration of stay on the farm including absences NBS calculates for each `animalCategoryPRIF` the entirely excreted total nitrogen (NTOT) and the amount of soluble nitrogen (NLOS) as well as the nutrients phosphorus pentoxide (P2O5), potassium oxide (K2O5) and magnesium (MG). Ammonia Emission (NH3) is calculated based on the inputs of `nutrientCycle.animalStock.formOfDetention`, `nutrientCycle.storage` and `nutrientCycle.fieldSpreading` The input of emission modifying factors (EMF) for the correction of the calculated nitrogen and NH3 emissions are optional for ExBi. 
 
@@ -140,19 +140,90 @@ The array `animalStock` inside `nutrientCycle ` is needed to percieve informaito
 
 Objects and arrays are linked with their respective structure description
 
-| name                                                                                                          | type          | description                                                                                                                                                                                                                                                                               | ExBi        | SuiBi       | dependency                                                                               |
-|---------------------------------------------------------------------------------------------------------------|---------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------|-------------|------------------------------------------------------------------------------------------|
-| `order`                                                                                                       | string        | Order of the animal. Helps to   identify animal in result set. No limitations in terminology.                                                                                                                                                                                             | optional    | optional    | none                                                                                     |
-| `animalCategoryPRIF`                                                                                          | number(id)    | PRIF-animal categories   correspond to all listed animal categories according to the Suisse-Bilanz   guidelines. The nutrient content in Ntot, P2O5, Mg and K2O per animal   category is based on the PRIF. The proportion of NLOS according to the   Agrammon technical parameter model. | mandatory   | mandatory   | none                                                                                     |
-| [`livestockReportViaAnimalTracingOriginal`](#nutrientCycleanimalStocklivestockReportViaAnimalTracingOriginal) | object        | Information on animal stock data   according to animal tracing. Mandatory if   `livestockReportViaAnimalTracingFinal` and `selfReportedLivestock` are empty                                                                                                                               | conditional | conditional | `livestockReportedViaAnimalTracingFinal`      `selfReportedLivestock`                    |
-| [`livestockReportedViaAnimalTracingFinal`](#nutrientCycleanimalStocklivestockReportedViaAnimalTracingFinal)   | object        | Information on animal stock   according to animal tracing and cantonal correction. Mandatory if   `livestockReportViaAnimalTracingOriginal` and `selfReportedLivestock` are   empty                                                                                                       | conditional | conditional | `livestockReportViaAnimalTracingOriginal`      `selfReportedLivestock`                   |
-| [`selfReportedLivestock`](#nutrientCycleanimalStockselfReportedLivestock)                                     | object        | Self declared information on   animal stock. Mandatory if `livestockReportViaAnimalTracingOriginal` and   `livestockReportViaAnimalTracingOriginal` are empty                                                                                                                             | conditional | conditional | `livestockReportViaAnimalTracingOriginal`      `livestockReportViaAnimalTracingOriginal` |
-| `daysAbsent`                                                                                                  | number(float) | Temporarily absent animals from   the specific animal group on the entire farm. E.g. retired cattle. Summering   has already been taken into account.                                                                                                                                     | mandatory   | mandatory   | none                                                                                     |
-| `utilisation`                                                                                                 | number(id)    | Form of utilisation of   `animalCategoryPRIF`                                                                                                                                                                                                                                             | mandatory   | mandatory   | none                                                                                     |
-| [`formOfDetention`](#nutrientCycleanimalStockformOfDetention)                                                 | object        | Information regarding animal   detention                                                                                                                                                                                                                                                  | mandatory   | mandatory   | none                                                                                     |
-| `hasImpexDerivedExcretion`                                                                                    | boolean       | Has to be set "true"   when nutrient accumulation for animal is derived from `impex` in   `additionalModules`. Can only be set as true if same `animalCategoryPRIF` is   used for calculation of IMPEX `balanceLowerBound`                                                                | optional    | optional    | `additionalModules.impex.balanceLowerBound`                                              |
-| `hasLinearCorrectionDerivedExcretion`                                                                         | boolean       | Has to be set "true"   when nutrient accumulation for animal is derived from `linearCorrection` in   additionalModules. Can only be set as true if same `animalCategoryPRIF` is   used for `linearCorrection` calculation.                                                                | optional    | optional    | `additionalModules.linearCorrection.balanceLowerBoun`                                    |
-| [`feeding`](#nutrientCycleanimalStockfeeding)                                                                 | object        | Feeding information of   `animalCategoryPRIF`.                                                                                                                                                                                                                                            | optional    | optional    | none                                                                                     |
+<html xmlns:v="urn:schemas-microsoft-com:vml"
+xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:x="urn:schemas-microsoft-com:office:excel"
+xmlns="http://www.w3.org/TR/REC-html40">
+
+<head>
+
+<meta name=ProgId content=Excel.Sheet>
+<meta name=Generator content="Microsoft Excel 15">
+<link id=Main-File rel=Main-File
+href="file:///C:/Users/X60037~1/AppData/Local/Temp/msohtmlclip1/01/clip.htm">
+<link rel=File-List
+href="file:///C:/Users/X60037~1/AppData/Local/Temp/msohtmlclip1/01/clip_filelist.xml">
+<style>
+<!--table
+	{mso-displayed-decimal-separator:"\.";
+	mso-displayed-thousand-separator:"\0027";}
+@page
+	{margin:.79in .7in .79in .7in;
+	mso-header-margin:.3in;
+	mso-footer-margin:.3in;}
+tr
+	{mso-height-source:auto;}
+col
+	{mso-width-source:auto;}
+br
+	{mso-data-placement:same-cell;}
+td
+	{padding-top:1px;
+	padding-right:1px;
+	padding-left:1px;
+	mso-ignore:padding;
+	color:black;
+	font-size:11.0pt;
+	font-weight:400;
+	font-style:normal;
+	text-decoration:none;
+	font-family:Arial, sans-serif;
+	mso-font-charset:0;
+	mso-number-format:General;
+	text-align:general;
+	vertical-align:bottom;
+	border:none;
+	mso-background-source:auto;
+	mso-pattern:auto;
+	mso-protection:locked visible;
+	white-space:nowrap;
+	mso-rotate:0;}
+.xl65
+	{text-align:left;
+	vertical-align:middle;
+	white-space:normal;}
+.xl66
+	{vertical-align:middle;
+	white-space:normal;}
+.xl67
+	{vertical-align:middle;}
+-->
+</style>
+</head>
+
+<body link="#0563C1" vlink="#954F72">
+
+
+name | type | description | dependency
+-- | -- | -- | --
+`order` | string | Order of the animal. Helps to   identify animal in result set. No limitations in terminology. | none
+`animalCategoryPRIF` | number(id) | PRIF-animal categories   correspond to all listed animal categories according to the Suisse-Bilanz   guidelines. The nutrient content in Ntot, P2O5, Mg and K2O per animal   category is based on the PRIF. The proportion of NLOS according to the   Agrammon technical parameter model. | none
+[`livestockReportViaAnimalTracingOriginal`](#nutrientCycleanimalStocklivestockReportViaAnimalTracingOriginal) | object | Information on animal stock data   according to animal tracing. Mandatory if   `livestockReportViaAnimalTracingFinal` and `selfReportedLivestock` are empty | `livestockReportedViaAnimalTracingFinal`     `selfReportedLivestock`
+[`livestockReportedViaAnimalTracingFinal`](#nutrientCycleanimalStocklivestockReportedViaAnimalTracingFinal) | object | Information on animal stock   according to animal tracing and cantonal correction. Mandatory if   `livestockReportViaAnimalTracingOriginal` and `selfReportedLivestock` are   empty | `livestockReportViaAnimalTracingOriginal`     `selfReportedLivestock`
+[`selfReportedLivestock`](#nutrientCycleanimalStockselfReportedLivestock) | object | Self declared information on   animal stock. Mandatory if `livestockReportViaAnimalTracingOriginal` and   `livestockReportViaAnimalTracingOriginal` are empty | `livestockReportViaAnimalTracingOriginal`     `livestockReportViaAnimalTracingOriginal`
+`daysAbsent` | number(float) | Temporarily absent animals from   the specific animal group on the entire farm. E.g. retired cattle. Summering   has already been taken into account. | none
+`utilisation` | number(id) | Form of utilisation of   `animalCategoryPRIF` | none
+[`formOfDetention`](#nutrientCycleanimalStockformOfDetention) | object | Information regarding animal   detention | none
+`hasImpexDerivedExcretion` | boolean | Has to be set "true"   when nutrient accumulation for animal is derived from `impex` in   `additionalModules`. Can only be set as true if same `animalCategoryPRIF` is   used for calculation of IMPEX `balanceLowerBound` | `additionalModules.impex.balanceLowerBound`
+`hasLinearCorrectionDerivedExcretion` | boolean | Has to be set "true"   when nutrient accumulation for animal is derived from `linearCorrection` in   additionalModules. Can only be set as true if same `animalCategoryPRIF` is   used for `linearCorrection` calculation. | `additionalModules.linearCorrection.balanceLowerBoun`
+[`feeding`](#nutrientCycleanimalStockfeeding) | object | Feeding information of   `animalCategoryPRIF`. | none
+
+
+
+</body>
+
+</html>
+
 
 **Impact on Calculation Results**  
 Inputs inside request object may influence results of the following response objects:
@@ -168,10 +239,10 @@ Inputs inside request object may influence results of the following response obj
 
 **Object Structure Description**
 
-| name          | type          | description                                                                                                  | ExBi      | SuiBi     | dependency |
-|---------------|---------------|--------------------------------------------------------------------------------------------------------------|-----------|-----------|------------|
-| `quantity`    | number(float) | Number of `animalCategoryPRIF` according to animal tracing.         | mandatory | mandatory | none       |
-| `durationSum` | number(id)    | Number of `animalCategoryPRIF`   in days according to animal tracing. | mandatory | mandatory | none       |
+| name          | type          | description                                                           | dependency |
+|---------------|---------------|-----------------------------------------------------------------------|------------|
+| `quantity`    | number(float) | Number of   `animalCategoryPRIF`  according to   animal tracing.      | none       |
+| `durationSum` | number(id)    | Number of `animalCategoryPRIF`   in days according to animal tracing. | none       |
 
 **Impact on Calculation Results**  
 Inputs inside request object may influence results of the following response objects:
@@ -186,10 +257,10 @@ Inputs inside request object may influence results of the following response obj
 
 **Object Structure Description**
 
-| name          | type          | description                                                                                                                                      | ExBi      | SuiBi     | dependency |
-|---------------|---------------|--------------------------------------------------------------------------------------------------------------------------------------------------|-----------|-----------|------------|
-| `quantity`    | number(float) | Number of `animalCategoryPRIF`   according to animal tracing and after   cantonal correction.             | mandatory | mandatory | none       |
-| `durationSum` | number(id)    | Number of   `animalCategoryPRIF`  in days according to animal tracing and after cantonal   correction.  | mandatory | mandatory | none       |
+| name          | type          | description                                                                                             | dependency |
+|---------------|---------------|---------------------------------------------------------------------------------------------------------|------------|
+| `quantity`    | number(float) | Number of   `animalCategoryPRIF`  according to   animal tracing and after cantonal correction.          | none       |
+| `durationSum` | number(id)    | Number of   `animalCategoryPRIF`  in days according   to animal tracing and after cantonal correction.  | none       |
 
 **Impact on Calculation Results**  
 Inputs inside request object may influence results of the following response objects:
@@ -204,10 +275,10 @@ Inputs inside request object may influence results of the following response obj
 
 **Object Structure Description**
 
-| name              | type          | description                                                                                                   | ExBi      | SuiBi     | dependency |
-|-------------------|---------------|---------------------------------------------------------------------------------------------------------------|-----------|-----------|------------|
-| `averageQuantity` | number(float) | Total number of animals per   `animalCategoryPRIF` of all animal categories self declared.                    | mandatory | mandatory | none       |
-| `durationSum`     | number(id)    | Total stay per   `animalCategoryPRIF` and year on the farm in days for all animal categories   self declared. | mandatory | mandatory | none       |
+| name              | type          | description                                                                                                   | dependency |
+|-------------------|---------------|---------------------------------------------------------------------------------------------------------------|------------|
+| `averageQuantity` | number(float) | Total number of animals per   `animalCategoryPRIF` of all animal categories self declared.                    | none       |
+| `durationSum`     | number(id)    | Total stay per   `animalCategoryPRIF` and year on the farm in days for all animal categories   self declared. | none       |
 
 **Impact on Calculation Results**  
 Inputs inside request object may influence results of the following response objects:
@@ -224,11 +295,11 @@ Inputs inside request object may influence results of the following response obj
 
 Objects and arrays are linked with their respective structure description
 
-| name                                                         | type    | description                                                                                                                             | ExBi| SuiBi | dependency                                              |
-|--------------------------------------------------------------|---------|-----------------------------------------------------------------------------------------------------------------------------------------|---------------|----------------|---------------------------------------------------------|
-| `hasGrazing`                                                 | boolean | Set 'true' if   `animalCategoryPRIF` has grazing (freerange or stay on pasture)                                                         | optional      | optional       | none                                                    |
-| [`pasture`](#nutrientCycleanimalStockformOfDetentionpasture) | object  | Object for quantitative input   for `animalCategoryPRIF` during pasture stay. Dependend on   `animalCategoryPRIF` if input allowed.     | conditional| conditional| `animalCategoryPRIF`                                    |
-| [`stall`](#nutrientCycleanimalStockformOfDetentionstall)     | object  | Object housing input for   `animalCategoryPRIF`. Dependend on `hasGrazing` in combimation with   `animalCategoryPRIF` if input allowed. | conditional| conditional| `animalCategoryPRIF` `hasGrazing` |
+| name                                                         | type    | description                                                                                                                             | dependency                                              |
+|--------------------------------------------------------------|---------|-----------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------|
+| `hasGrazing`                                                 | boolean | Set 'true' if   `animalCategoryPRIF` has grazing (freerange or stay on pasture)                                                         | none                                                    |
+| [`pasture`](#nutrientCycleanimalStockformOfDetentionpasture) | object  | Object for quantitative input   for `animalCategoryPRIF` during pasture stay. Dependend on   `animalCategoryPRIF` if input allowed.     | `animalCategoryPRIF`                                    |
+| [`stall`](#nutrientCycleanimalStockformOfDetentionstall)     | object  | Object housing input for   `animalCategoryPRIF`. Dependend on `hasGrazing` in combimation with   `animalCategoryPRIF` if input allowed. | `animalCategoryPRIF` in   combination with `hasGrazing` |
 
 **Exceptions for ExBi and Suibi:**
 `stall`
@@ -239,10 +310,11 @@ Objects and arrays are linked with their respective structure description
 
 **Object Structure Description**
 
-| name          | type          | description                                                                                                                                        | ExBi        | SuiBi       | dependency                        |
-|---------------|---------------|----------------------------------------------------------------------------------------------------------------------------------------------------|-------------|-------------|-----------------------------------|
-| `days`        | number(float) | Number of days per year spent on   pasture per `animalCategoryPRIF`. Cannot be empty, when hasGrazing is set   "true". Exceptions described below. | conditional | conditional | `hasGrazing` `animalCategoryPRIF` |
-| `hoursPerDay` | number(float) | Hours per day spent on pasture   per `animalCategoryPRIF`. Cannot be empty, when hasGrazing is set   "true". Exceptions described below.           | conditional | conditional | `hasGrazing` `animalCategoryPRIF` |
+| name                                                     | type          | description                                                                                                                                        | dependency                                              |
+|----------------------------------------------------------|---------------|----------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------|
+| `days`                                                   | number(float) | Number of days per year spent on   pasture per `animalCategoryPRIF`. Cannot be empty, when hasGrazing is set   "true". Exceptions described below. | `hasGrazing` `animalCategoryPRIF`                       |
+| `hoursPerDay`                                            | number(float) | Hours per day spent on pasture   per `animalCategoryPRIF`. Cannot be empty, when hasGrazing is set   "true". Exceptions described below.           | `hasGrazing` `animalCategoryPRIF`                       |
+| [`stall`](#nutrientCycleanimalStockformOfDetentionstall) | object        | Object housing input for   `animalCategoryPRIF`. Dependend on `hasGrazing` in combimation with   `animalCategoryPRIF` if input allowed.            | `animalCategoryPRIF` in   combination with `hasGrazing` |
 
 
 **Impact on Calculation Results**  
@@ -272,24 +344,24 @@ Inputs inside request object may influence results of the following response obj
 
 **Object Structure Description**
 
-| name                                 | type          | description                                                                                                                                                                                                                       | ExBi        | SuiBi       | dependency                                            |
-|--------------------------------------|---------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------|-------------|-------------------------------------------------------|
-| `stableSystem`                       | string(code)  | The housing system determing the   emission factor in the barn. Housing system must be permitted for the   `animalCategoryPRIF`.                                                                                                  | mandatory   | mandatory   | `animalCategoryPRIF`                                  |
-| `stableCapacity`                     | number(float) | Maximum number of animal places   in `stableSystem`. The number of animal places in `stableSystem` is greater   than the stock if, for example, additional animal places are available of a   future expansion of `stableSystem`. | mandatory   | forbidden   | none                                                  |
-| `stableVentilationType`              | number(id)    | NH3-Emission-modifying air   ventilation for `stableSystem`. Only permitted for certain `stableSystem`.                                                                                                                           | optional    | forbidden   | `stableSystem`                                        |
-| `stableAirPurification`              | number(id)    | NH3-Emission-modifying exhaust   air purifiers for `stableSystem`. Only permitted for certain   `stableSystem`.                                                                                                                   | optional    | conditional | `stableSystem`                                        |
-| `hasStableDeepLitter`                | boolean       | If `stableSystem` has spreaded   straw or sawdust material in indoor booths. Only permitted for certain   `stableSystem`. Can only be set to "true" when  `hasStableManureAndSlurryProduction` is   empty or set to "false"       | conditional | conditional | `stableSystem`   `hasStableManureAndSlurryProduction` |
-| `hasStableManureBeltDrying`          | boolean       | If `stableSystem` has manure   drying system where manure falls down on the underlying belt. Only permitted   for certain `stableSystem`.                                                                                         | optional    | optional    | `stableSystem`                                        |
-| `stableManureRemovalFrequency`       | number(id)    | NH3-Emission-modifying manure   removal intervals for `stableSystem`. Only permitted for certain   `stableSystem`.                                                                                                                | optional    | forbidden   | `stableSystem`                                        |
-| `stableWaterSupply`                  | number(id)    | NH3-Emission-modifying watering   system for `stableSystem`. Only permitted for certain `stableSystem`.                                                                                                                           | optional    | forbidden   | `stableSystem`                                        |
-| `hasStableManureAndSlurryProduction` | boolean       | If `stableSystem` produces both,   slurry and manure. Only permitted for certain `stableSystem`. Can only be set   to "true" when    `hasStableDeepLitter` is empty or set to "false"                                             | conditional | conditional | `stableSystem`   `hasStableDeepLitter`                |
-| `hasStableFeedingStationElevated`    | boolean       | If `stableSystem` has   NH3-Emission-modifying feeding level increased to the walkway. Only permitted   for certain `stableSystem`.                                                                                                | optional    | forbidden   | `stableSystem`                                        |
-| `hasStableFeedingStationElevated`    | boolean       | If `stableSystem` has   NH3-Emission-modifying feeding level increased to the walkway. Only permitted   for certain `stableSystem`.                                                                                                | optional    | forbidden   | `stableSystem`                                        |
-| `hasStableFloorSlopedUrineDrainage`  | boolean       | If `stableSystem` has   NH3-Emission-modifying cross slope and urine drainage. Only permitted for   certain `stableSystem`.                                                                                                        | optional    | forbidden   | `stableSystem`                                        |
-| `hasYard`                            | boolean       | If `stableSystem` has exercise   yard. Only permitted for certain `stableSystem`.                                                                                                                                                  | optional    | forbidden   | `stableSystem`                                        |
-| `yardFeeding`                        | number(id)    | Type of forage feeding in the   exercise yard. Only permitted for certain `stableSystem` and when `hasYard`   is set "true".                                                                                                      | conditional | forbidden   | `stableSystem` `hasYard`                              |
-| `yardDays`                           | number(float) | Access time in days per year to   the exercise yard. Mandatory when `hasYard` is set "true" otherwise   not permitted.                                                                                                            | conditional | conditional | `stableSystem` `hasYard`                              |
-| `yardHoursPerDay`                    | number(float) | Access time in hours per day to   the exercise yard. Only permitted for certain `stableSystem` and when   `hasYard` is set "true".                                                                                                | conditional | forbidden   | `stableSystem` `hasYard`                              |
+| name                                 | type          | description                                                                                                                                                                                                                       | dependency                                            |
+|--------------------------------------|---------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------|
+| `stableSystem`                       | string(code)  | The housing system determing the   emission factor in the barn. Housing system must be permitted for the   `animalCategoryPRIF`.                                                                                                  | `animalCategoryPRIF`                                  |
+| `stableCapacity`                     | number(float) | Maximum number of animal places   in `stableSystem`. The number of animal places in `stableSystem` is greater   than the stock if, for example, additional animal places are available of a   future expansion of `stableSystem`. | none                                                  |
+| `stableVentilationType`              | number(id)    | NH3-Emission-modifying air   ventilation for `stableSystem`. Only permitted for certain `stableSystem`.                                                                                                                           | `stableSystem`                                        |
+| `stableAirPurification`              | number(id)    | NH3-Emission-modifying exhaust   air purifiers for `stableSystem`. Only permitted for certain   `stableSystem`.                                                                                                                   | `stableSystem`                                        |
+| `hasStableDeepLitter`                | boolean       | If `stableSystem` has spreaded   straw or sawdust material in indoor booths. Only permitted for certain   `stableSystem`. Can only be set to "true" when  `hasStableManureAndSlurryProduction` is   empty or set to "false"       | `stableSystem`   `hasStableManureAndSlurryProduction` |
+| `hasStableManureBeltDrying`          | boolean       | If `stableSystem` has manure   drying system where manure falls down on the underlying belt. Only permitted   for certain `stableSystem`.                                                                                         | `stableSystem`                                        |
+| `stableManureRemovalFrequency`       | number(id)    | NH3-Emission-modifying manure   removal intervals for `stableSystem`. Only permitted for certain   `stableSystem`.                                                                                                                | `stableSystem`                                        |
+| `stableWaterSupply`                  | number(id)    | NH3-Emission-modifying watering   system for `stableSystem`. Only permitted for certain `stableSystem`.                                                                                                                           | `stableSystem`                                        |
+| `hasStableManureAndSlurryProduction` | boolean       | If `stableSystem` produces both,   slurry and manure. Only permitted for certain `stableSystem`. Can only be set   to "true" when    `hasStableDeepLitter` is empty or set to "false"                                             | `stableSystem`   `hasStableDeepLitter`                |
+| `hasStableFeedingStationElevated`    | boolean       | If `stableSystem has   NH3-Emission-modifying feeding level increased to the walkway. Only permitted   for certain `stableSystem`.                                                                                                | `stableSystem`                                        |
+| `hasStableFeedingStationElevated`    | boolean       | If `stableSystem has   NH3-Emission-modifying feeding level increased to the walkway. Only permitted   for certain `stableSystem`.                                                                                                | `stableSystem`                                        |
+| `hasStableFloorSlopedUrineDrainage`  | boolean       | If `stableSystem has   NH3-Emission-modifying cross slope and urine drainage. Only permitted for   certain `stableSystem`.                                                                                                        | `stableSystem`                                        |
+| `hasYard`                            | boolean       | If `stableSystem has exercise   yard. Only permitted for certain `stableSystem`.                                                                                                                                                  | `stableSystem`                                        |
+| `yardFeeding`                        | number(id)    | Type of forage feeding in the   exercise yard. Only permitted for certain `stableSystem` and when `hasYard`   is set "true".                                                                                                      | `stableSystem` `hasYard`                              |
+| `yardDays`                           | number(float) | Access time in days per year to   the exercise yard. Mandatory when `hasYard` is set "true" otherwise   not permitted.                                                                                                            | `stableSystem` `hasYard`                              |
+| `yardHoursPerDay`                    | number(float) | Access time in hours per day to   the exercise yard. Only permitted for certain `stableSystem` and when   `hasYard` is set "true".                                                                                                | `stableSystem` `hasYard`                              |
 
 **Impact on Calculation Results**  
 Inputs inside request object may influence results of the following response objects:
@@ -317,12 +389,12 @@ Inputs inside request object may influence results of the following response obj
 
 **Object Structure Description**
 
-| name                                                             | type          | description                                                                                                                     | ExBi     | SuiBi     | dependency           |
-|------------------------------------------------------------------|---------------|---------------------------------------------------------------------------------------------------------------------------------|----------|-----------|----------------------|
-| `fodderConsumption`                                              | number(float) | Consumed fodder in kilograms per   declared `animalCategoryPRIF` unit. Only allowed for specific   `animalCategoryPRIF`                | optional | optional  | `animalCategoryPRIF` |
-| `concentratedFeedstuffConsumption`                               | number(float) | Totally consumed concentraded   Feedstuff in kilograms  per `animalCategoryPRIF`. Only allowed for specific   `animalCategoryPRIF`      | optional | optional  | `animalCategoryPRIF` |
-| [`winterFeeding`](#nutrientCycleanimalStockfeedingwinterFeeding) | object        | Information regarding feeding   hatibs during winter per `animalCategoryPRIF`. Only allowed for specific   `animalCategoryPRIF` | optional | forbidden | `animalCategoryPRIF` |
-| [`summerFeeding`](#nutrientCycleanimalStockfeedingsummerFeeding) | object        | Information regarding feeding   hatibs during summer per `animalCategoryPRIF`. Only allowed for specific   `animalCategoryPRIF` | optional | forbidden | `animalCategoryPRIF` |
+| name                                                             | type          | description                                                                                                                     | dependency           |
+|------------------------------------------------------------------|---------------|---------------------------------------------------------------------------------------------------------------------------------|----------------------|
+| `fodderConsumption`                                              | number(float) | Consumed fodder in KG per   declared `animalCategoryPRIF` unit. Only allowed for specific   `animalCategoryPRIF`                | `animalCategoryPRIF` |
+| `concentratedFeedstuffConsumption`                               | number(float) | Totally consumed concentraded   Feedstuff in KG per `animalCategoryPRIF`. Only allowed for specific   `animalCategoryPRIF`      | `animalCategoryPRIF` |
+| [`winterFeeding`](#nutrientCycleanimalStockfeedingwinterFeeding) | object        | Information regarding feeding   hatibs during winter per `animalCategoryPRIF`. Only allowed for specific   `animalCategoryPRIF` | `animalCategoryPRIF` |
+| [`summerFeeding`](#nutrientCycleanimalStockfeedingsummerFeeding) | object        | Information regarding feeding   hatibs during summer per `animalCategoryPRIF`. Only allowed for specific   `animalCategoryPRIF` | `animalCategoryPRIF` |
 
 **Impact on Calculation Results**  
 Inputs inside request object may influence results of the following response objects:
@@ -333,10 +405,10 @@ Inputs inside request object may influence results of the following response obj
 
 ##### `nutrientCycle.animalStock.feeding.winterFeeding`
 
-| name                                                                                                    | type   | description                                                                                    | ExBi     | SuiBi     | dependency |
-|---------------------------------------------------------------------------------------------------------|--------|------------------------------------------------------------------------------------------------|----------|-----------|------------|
-| [`feedingRoutine`](#nutrientCycleanimalStockfeedingwinterFeedingfeedingRoutine)                         | array  | Information regarding product   type and amount of feedstuff per `animalCategoryPRIF`.         | optional | forbidden | none       |
-| [`dailyConcentratedFeedStuff`](#nutrientCycleanimalStockfeedingwinterFeedingdailyConcentratedFeedStuff) | object | Information regarding fed amount   of concentraded feedstuff per day per `animalCategoryPRIF`. | optional | forbidden | none       |
+| name                                                                                                    | type   | description                                                                                    | dependency |
+|---------------------------------------------------------------------------------------------------------|--------|------------------------------------------------------------------------------------------------|------------|
+| [`feedingRoutine`](#nutrientCycleanimalStockfeedingwinterFeedingfeedingRoutine)                         | array  | Information regarding product   type and amount of feedstuff per `animalCategoryPRIF`.         | none       |
+| [`dailyConcentratedFeedStuff`](#nutrientCycleanimalStockfeedingwinterFeedingdailyConcentratedFeedStuff) | object | Information regarding fed amount   of concentraded feedstuff per day per `animalCategoryPRIF`. | none       |
 
 ##### `nutrientCycle.animalStock.feeding.summerFeeding`
 See [`winterFeeding`](#nutrientCycleanimalStockfeedingwinterFeeding)
@@ -344,19 +416,19 @@ See [`winterFeeding`](#nutrientCycleanimalStockfeedingwinterFeeding)
 
 ##### `nutrientCycle.animalStock.feeding.winterFeeding.feedingRoutine`
 
-| name                   | type          | description                                                                                        | ExBi      | SuiBi     | dependency |
-|------------------------|---------------|----------------------------------------------------------------------------------------------------|-----------|-----------|------------|
-| `feedstuffProductType` | string(code)  | Type of product fed to   `animalCategoryPRIF`.                                                     | mandatory | forbidden | none       |
-| `transactionUnit`      | string        | Transaction unit for declared   `feedstuffProductType` describing `quantity` `animalCategoryPRIF`. | mandatory | forbidden | none       |
-| `quantity`             | number(float) | Amount per product fed to   `animalCategoryPRIF`.                                                  | mandatory | forbidden | none       |
+| name                   | type          | description                                                                                        | dependency |
+|------------------------|---------------|----------------------------------------------------------------------------------------------------|------------|
+| `feedstuffProductType` | string(code)  | Type of product fed to   `animalCategoryPRIF`.                                                     | none       |
+| `transactionUnit`      | string        | Transaction unit for declared   `feedstuffProductType` describing `quantity` `animalCategoryPRIF`. | none       |
+| `quantity`             | number(float) | Amount per product fed to   `animalCategoryPRIF`.                                                  | none       |
 
 ##### `nutrientCycle.animalStock.feeding.summerFeeding.feedingRoutine`
 See [`feedingRoutine`](#nutrientCycleanimalStockfeedingwinterFeedingfeedingRoutine)
 
 ##### `nutrientCycle.animalStock.feeding.winterFeeding.dailyConcentratedFeedStuff`
-| name       | type          | description                                                              | ExBi      | SuiBi     | dependency |
-|------------|---------------|--------------------------------------------------------------------------|-----------|-----------|------------|
-| `quantity` | number(float) | Fed amount of concentraded   feedstuff per day per `animalCategoryPRIF`. | mandatory | forbidden | none       |
+| name       | type          | description                                                              | dependency |
+|------------|---------------|--------------------------------------------------------------------------|------------|
+| `quantity` | number(float) | Fed amount of concentraded   feedstuff per day per `animalCategoryPRIF`. | none       |
 
 
 ##### `nutrientCycle.animalStock.feeding.summerFeeding.feedingRoutine`
