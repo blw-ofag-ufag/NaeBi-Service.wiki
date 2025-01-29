@@ -45,7 +45,7 @@ The [Additional Modules](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/03-
 ## Calculation Request Logic
 Technical properties of request structure, as well as master data is fully described inside the technical [openAPI documentation](https://rf-en.agate.ch/digiflux/naebi/naebiservice-backend/q/openapi?format=json).
 Dependencies of request input is described within the following chapters of this wiki:
-
+* [03 EP: Calculate a Planning Balance](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/03-EP:-Calculate-a-Planning-Balance)
 
 ### Input Validation
 Transmitted input fields determine not only the constants which are chosen for the nutrient balance calculation but also the methodology being used for different calculation steps. Several input fields are specific for `animalCategoryPRIF` and `stableSystem`. Depending on which `animalCategoryPRIF` and `stableSystem` are chosen, different constants are chosen and alternative calculation steps will be carried out. Errors do only appear, for fields where conditions for dependency are not met. Fields which are methodolocially not relevant for a certain `animalCategoryPRIF` or a certain `stableSystem` are simply ignored by the NBS.
