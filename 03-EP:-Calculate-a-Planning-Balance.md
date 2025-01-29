@@ -348,7 +348,7 @@ See [`winterFeeding`](#nutrientCycleanimalStockfeedingwinterFeeding)
 | name                   | type          | description                                                                                        | dependency |
 |------------------------|---------------|----------------------------------------------------------------------------------------------------|------------|
 | `feedstuffProductType` | string(code)  | Type of product fed to   `animalCategoryPRIF`.                                                     | none       |
-| `transactionUnit`      | string        | Transaction unit for declared   `feedstuffProductType` describing `quantity` `animalCategoryPRIF`. | none       |
+| `transactionUnit`      | string        | Transaction unit for declared   `feedstuffProductType` describing `quantity` `animalCategoryPRIF`. | `feedstuffProductType`|
 | `quantity`             | number(float) | Amount per product fed to   `animalCategoryPRIF`.                                                  | none       |
 
 ##### `nutrientCycle.animalStock.feeding.summerFeeding.feedingRoutine`
@@ -519,7 +519,7 @@ Inputs inside request object may influence results of the following response obj
 |-----------------------------------------------------------------|---------------|------------------------------------------------------------------------------------------------------------|------------|
 | `quantity`                                                      | number(float) | Quantity of supplied or   dispensed `typeOfManureRecyclinogProduct` if liquid in m³ if solid in tons.      | none       |
 | `typeOfManureRecyclinogProduct`                                 | string(code)  | Type of farm manure product   supplied or dispensed. Only farm manure products as input possible.          | none       |
-| `transactionUnit`                                               | string        | Transaction unit for declared   `typeOfManureRecyclinogProduct` describing `quantity`                      | none       |
+| `transactionUnit`                                               | string        | Transaction unit for declared   `typeOfManureRecyclinogProduct` describing `quantity`                      | `typeOfManureRecyclinogProduct`|
 | `manureDerivation`                                              | array         | List of `zoologicalAnimal` from   which supplied or dispensed `typeOfManureRecyclinogProduct` originates.  | none       |
 | [`ingredient`](#nutrientCyclefarmManureTradingsupplyingredient) | array         | Nutrient ingredients of supplied   or dispensed `typeOfManureRecyclingProduct`.                            | none       |
 
@@ -613,16 +613,15 @@ Inputs inside request object may influence results of the following response obj
 
 **Object Structure Description**
 
-| name                            | type          | description                                                                                                                                                          | dependency |
-|---------------------------------|---------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------|
-| `quantity`                      | number(float) | Average quantity m³ of slurry   applied per square acre of land.                                                                                                     | none       |
-| `dilutionRatio`                 | number(float) | Average dilution ratio of   slurry. If 3m³ of slurry is diluted with 9000 litres of water (1:3), the   factor 3 must be entered in the field.                        | none       |
-| `applicationTechnologyType`     | number(id)    | NH3-Emission-modifying slurry   application type used during field spreading. If declared factor is applied   to fermented slurry too.                               | none       |
-| `otherApplicationTechnologies`  | array         | Other application   technologies  than drag hose used for   slurry spreading.                                                                                        | none       |
-| `applicationDuringWarmDays`     | number(id)    | NH3-Emission-modifying   declaration of application during warm days. If declared factor is applied to   fermented slurry too.                                       | none       |
-| `proportionAppliedSummerMonths` | number(float) | NH3-Emission-modifying   declaration of percentage of slurry applied during moths of june, july and   august. If declared factor is applied to fermented slurry too. | none       |
-| `proportionAppliedOtherMonths`  | number(float) | NH3-Emission-modifying   declaration of percentage of slurry applied during rest of the year. If   declared factor is applied to fermented slurry too.               | none       |
-| `proportionAppliedAfter6PM`     | number(float) | NH3-Emission-modifying   declaration of percentage of slurry applied after 6pm. If declared factor is   applied to fermented slurry too.                             | none       |
+| name                                                                                             | type          | description                                                                                                                                                          | dependency |
+|--------------------------------------------------------------------------------------------------|---------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------|
+| `quantity`                                                                                       | number(float) | Average quantity m³ of slurry   applied per square acre of land.                                                                                                     | none       |
+| `dilutionRatio`                                                                                  | number(float) | Average dilution ratio of   slurry. If 3m³ of slurry is diluted with 9000 litres of water (1:3), the   factor 3 must be entered in the field.                        | none       |
+| [`otherApplicationTechnologies`](#nutrientCyclefieldspreadingslurryotherApplicationTechnologies) | array         | Other application   technologies  than drag hose used for   slurry spreading.                                                                                        | none       |
+| `applicationDuringWarmDays`                                                                      | number(id)    | NH3-Emission-modifying   declaration of application during warm days. If declared factor is applied to   fermented slurry too.                                       | none       |
+| `proportionAppliedSummerMonths`                                                                  | number(float) | NH3-Emission-modifying   declaration of percentage of slurry applied during moths of june, july and   august. If declared factor is applied to fermented slurry too. | none       |
+| `proportionAppliedOtherMonths`                                                                   | number(float) | NH3-Emission-modifying   declaration of percentage of slurry applied during rest of the year. If   declared factor is applied to fermented slurry too.               | none       |
+| `proportionAppliedAfter6PM`                                                                      | number(float) | NH3-Emission-modifying   declaration of percentage of slurry applied after 6pm. If declared factor is   applied to fermented slurry too.                             | none       |
 
 ##### `nutrientCycle.fieldSpreading.manure`
 
@@ -641,7 +640,7 @@ Inputs inside request object may influence results of the following response obj
 | name                                                             | type          | description                                                                       | dependency |
 |------------------------------------------------------------------|---------------|-----------------------------------------------------------------------------------|------------|
 | `fertiliserProductCategory`                                      | string(code)  | Applied mineral fertiliser   product category.                                    | none       |
-| `transactionUnit`                                                | string        | Transaction unit for declared   `fertiliserProductCategory` describing `quantity` | none       |
+| `transactionUnit`                                                | string        | Transaction unit for declared   `fertiliserProductCategory` describing `quantity` | `fertiliserProductCategory`|
 | `quantity`                                                       | number(float) | Quantity of applied   `fertiliserProductCategory` in kg.                          | none       |
 | [`ingredient`](#nutrientCyclefieldspreadingfertiliseringredient) | array         | Nutrient ingredients of applied   `fertiliserProductCategory`.                    | none       |
 
@@ -652,7 +651,7 @@ Inputs inside request object may influence results of the following response obj
 | name                                                            | type          | description                                                                            | dependency |
 |-----------------------------------------------------------------|---------------|----------------------------------------------------------------------------------------|------------|
 | `typeOfManureRecyclingProduct`                                  | string(code)  | Applied mineral fertiliser   product category.                                         | none       |
-| `transactionUnit`                                               | string        | Transaction unit for declared   `typeOfManureRecyclingProduct` describing `quantity`   | none       |
+| `transactionUnit`                                               | string        | Transaction unit for declared   `typeOfManureRecyclingProduct` describing `quantity`   | `typeOfManureRecyclingProduct`|
 | `quantity`                                                      | number(float) | Quantity of applied   `typeOfManureRecyclingProduct` if liquid in m³ if solid in tons. | none       |
 | [`ingredient`](#nutrientCyclefieldspreadingrecyclingingredient) | array         | Nutrient ingredients of applied   `typeOfManureRecyclingProduct`.                      | none       |
 
@@ -779,56 +778,6 @@ The object `fodder` inside `nutrientCycle` is used to percieve information regar
             ],
             "proportionStorageLoss": 0,
             "totalBalanceErrorMargin": 0
-        },
-        "fieldCultivation": {
-            "tempFertilizableAreaSize": 0,
-            "tempExtensiveMeadowAreaSize": 0,
-            "tempLessIntenseMeadowAreaSize": 0,
-            "tempNutrientTransferUnfertilizedCultivation ": {
-                "quantity": 0,
-                "substance": "string"
-            },
-            "tempNutrientRequirement": [{
-                    "quantity": 0,
-                    "substance": "string"
-                }
-            ],
-            "buildingZoneAreaSize": 0,
-			"outdoorVegetableCatchCropAreaSize": 0,
-            "fodderCropland": [{
-                    "agronomicCropCategory": "string",
-					"isMainCrop": true,
-                    "areaSize": 0,
-                    "yieldPerSquareMeasure": 0,
-                    "fieldName": "string",
-					"calculateYieldThroughFodderBalance": true
-                }
-            ],
-            "arableLand": [{
-                    "agronomicCropCategory": "string",
-					"isMainCrop": true,
-                    "areaSize": 0,
-                    "yieldPerSquareMeasure": 0,
-                    "hasLongTermYieldDivergence": true,
-                    "ingredientCorrection": [{
-                            "proportion": 0,
-                            "substance": "string"
-                        }
-                    ]					
-                }
-            ],
-            "special": [{
-                    "agronomicCropCategory": "string",
-					"isMainCrop": true,
-                    "areaSize": 0,
-                    "yieldPerSquareMeasure": 0,
-                    "ingredientCorrection": [{
-                            "proportion": 0,
-                            "substance": "string"
-                        }
-                    ]
-                }
-            ]
         }
 ```
 
@@ -864,11 +813,12 @@ Inputs inside request object may influence results of the following response obj
 
 **Object Structure Description**
 
-| name                   | type          | description                                                                                                                    | ExBi      | SuiBi     | dependency |
-|------------------------|---------------|--------------------------------------------------------------------------------------------------------------------------------|-----------|-----------|------------|
-| `quantity`             | number(float) | Quantity of supplied, dispensed   or harvest from non fodder cropland `feedstuffProductType` per kilograms dry matter   substance     | mandatory | mandatory | none       |
-| `feedstuffProductType` | string(code)  | Type of fodder product supplied,   dispensed or harvested form non fodder croppland. Only fodder products as   input possible. | mandatory | mandatory | none       |
-| `dryMatterContent`     | number(float) | Percentage of dry matter for the   declared `feedstuffProductType`.                                                            | mandatory | mandatory | none       |
+| name                   | type          | description                                                                                                                    | dependency |
+|------------------------|---------------|--------------------------------------------------------------------------------------------------------------------------------|------------|
+| `quantity`             | number(float) | Quantity of supplied, dispensed   or harvest from non fodder cropland `feedstuffProductType` per kg dry matter   substance     | none       |
+| `transactionUnit`      | string        | Transaction unit for declared   `feedstuffProductType` describing `quantity`                                                   | `feedstuffProductType`|
+| `feedstuffProductType` | string(code)  | Type of fodder product supplied,   dispensed or harvested form non fodder croppland. Only fodder products as   input possible. | none       |
+| `dryMatterContent`     | number(float) | Percentage of dry matter for the   declared `feedstuffProductType`.                                                            | none       |
 
 ##### `nutrientCycle.fodder.trading.dispense`
 See [`fodder.trading.supply`](#nutrientCyclefoddertradingsupply)
@@ -889,7 +839,8 @@ The object `fieldCultivation` inside `nutrientCycle` is used to percieve informa
                     "areaSize": 0,
                     "yieldPerSquareMeasure": 0,
                     "cultivationType": 0,
-                    "fieldName": "string"
+                    "fieldName": "string",
+                    "calculateYieldThroughFodderBalance": true
                 }
             ],
             "arableLand": [{
@@ -930,14 +881,15 @@ Inputs inside request object may influence results of the following response obj
 
 **Object Structure Description**
 
-| name                         | type          | description                                                                                                                                                                                                       | ExBi        | SuiBi       | dependency |
-|------------------------------|---------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------|-------------|------------|
-| `agronomicCropCategory`      | string(code)  | Category of agronimic   cultivation. Only cultivation categories belonging to the cateroy of the   object allowed.                                                                                                | mandatory   | mandatory   | none       |
-| `cultivationType`            | number(id)    | Type of cultivation usage.   Depending on input, declared `agronomicCropCategory` is used for nutrient   balance calculation and `areaSize` is included in main crop area.                                        | mandatory   | mandatory   | none       |
-| `fieldName`                  | string        | Name given to the small-scale   part of the total area of all cultivations specifically for the   `agronomicCropCategory`. Only allowed for object `fodderCropland`                                               | optional    | optional    | none       |
-| `areaSize`                   | number(float) | Size of declared   `agronomicCropCategory` Area in square meters.                                                                                                                                                 | mandatory   | mandatory   | none       |
-| `yieldPerSquareMeasure`      | number(float) | Yield of declared `agronomicCropCategory` in kilograms per square meters. Input is only allowed if nutrition requirement form `agronomicCropCategory` is calculated via `yieldPerSquareMeasure`.                                                                                                                                       | conditional | conditional | none       |
-| `hasLongTermYieldDivergence` | boolean       | If yield is above/below the   standard yield. Set true if average yields of the declared   `agronomicCropCategory` of last 3 years are above or below the standard   yield. Only allowed for object `arableLand`  | conditional | conditional | none       |
+| name                                 | type          | description                                                                                                                                                                                                                                                                                                                         | dependency |
+|--------------------------------------|---------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------|
+| `agronomicCropCategory`              | string(code)  | Category of agronimic   cultivation. Only cultivation categories belonging to the cateroy of the   object allowed.                                                                                                                                                                                                                  | none       |
+| `cultivationType`                    | number(id)    | Type of cultivation usage.   Depending on input, declared `agronomicCropCategory` is used for nutrient   balance calculation and `areaSize` is included in main crop area.                                                                                                                                                          | none       |
+| `fieldName`                          | string        | Name given to the small-scale   part of the total area of all cultivations specifically for the   `agronomicCropCategory`. Only allowed for object `fodderCropland`                                                                                                                                                                 | none       |
+| `areaSize`                           | number(float) | Size of declared   `agronomicCropCategory` Area in square meters.                                                                                                                                                                                                                                                                   | none       |
+| `calculateYieldThroughFodderBalance` | boolean       | If set to true, yield is   automatically set to the rest amount of fodder yield necessary to cover   animal fodder consumption. The value is calculated using   `requiredEffectiveYieldFromFodderCropland.totalBalance.quantity` and   `totalEffectiveYieldFromFodderCropland.quantity`. Only allowed for object   `fodderCropland` | none       |
+| `yieldPerSquareMeasure`              | number(float) | Yield of declared   `agronomicCropCategory` in kilograms per square meters. Input is only allowed   if nutrition requirement form `agronomicCropCategory` is calculated via   `yieldPerSquareMeasure`.                                                                                                                              | none       |
+| `hasLongTermYieldDivergence`         | boolean       | If yield is above/below the   standard yield. Set true if average yields of the declared   `agronomicCropCategory` of last 3 years are above or below the standard   yield. Only allowed for object `arableLand`                                                                                                                    | none       |
 
 ##### `nutrientCycle.fieldCultivation.arableLand`
 See [`fieldCultivation.fodderCropland`](#nutrientCyclefieldCultivationfodderCropland)
@@ -1073,15 +1025,15 @@ With the IMPEX-module it is possible to calculate a non standardized nutrient ex
 
 **Object Structure Description**
 
-| name                                                            | type         | description                                                                                                                                                                                                  | ExBi      | SuiBi     | dependency |
-|-----------------------------------------------------------------|--------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------|-----------|------------|
-| `impexCategory`                                                 | string(code) | Category of impex.   `impexCategory` can only be declared once in object `impex`                                                                                                                             | mandatory | mandatory | none       |
-| `periodStartDate`                                               | date         | Start of impex period in format   yyyy.mm.dd from declared `impexCategory`                                                                                                                                   | mandatory | mandatory | none       |
-| `periodEndDate`                                                 | date         | End of impex period in format   yyyy.mm.dd from declared `impexCategory`                                                                                                                                     | mandatory | optional  | none       |
-| [`animalStock`](#additionalModulesimpexanimalStock)             | array        | Object animal livestock   properties relevant for export balance calculation. For each animal an object   inside the array `animalStock` needs to be declared.                                               | optional  | optional  | none       |
-| [`feedstuff`](#additionalModulesimpexfeedstuff)                 | array        | Object feedstuff relevant for   import balance calculation. For each feedstuff an object inside the array   `feedstuff` needs to be declared.                                                                | optional  | optional  | none       |
-| [`balanceLowerBound`](#additionalModulesimpexbalanceLowerBound) | array        | Object for animal nutrient   excreiton lower bound calculation input relevant for impex balance   plausibility check. For each animal an object inside the array   `balanceLowerBound` needs to be declared. | optional  | optional  | none       |
-| `generateReport`                                                | boolean      | When set to TRUE PDF-report for   IMPEX results is generated.                                                                                                                                                | forbidden | optional  | none       |
+| name                                                            | type         | description                                                                                                                                                                                                  | dependency |
+|-----------------------------------------------------------------|--------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------|
+| `impexCategory`                                                 | string(code) | Category of impex.   `impexCategory` can only be declared once in object `impex`                                                                                                                             | none       |
+| `periodStartDate`                                               | date         | Start of impex period in format   yyyy.mm.dd from declared `impexCategory`                                                                                                                                   | none       |
+| `periodEndDate`                                                 | date         | End of impex period in format   yyyy.mm.dd from declared `impexCategory`                                                                                                                                     | none       |
+| [`animalStock`](#additionalModulesimpexanimalStock)             | array        | Object animal livestock   properties relevant for export balance calculation. For each animal an object   inside the array `animalStock` needs to be declared.                                               | none       |
+| [`feedstuff`](#additionalModulesimpexfeedstuff)                 | array        | Object feedstuff relevant for   import balance calculation. For each feedstuff an object inside the array   `feedstuff` needs to be declared.                                                                | none       |
+| [`balanceLowerBound`](#additionalModulesimpexbalanceLowerBound) | array        | Object for animal nutrient   excreiton lower bound calculation input relevant for impex balance   plausibility check. For each animal an object inside the array   `balanceLowerBound` needs to be declared. | none       |
+| `generateReport`                                                | boolean      | When set to TRUE PDF-report for   IMPEX results is generated.                                                                                                                                                | none       |
 
 
 **Transfer `impex` Result to `nutrientCycle`**
@@ -1096,15 +1048,15 @@ Resulting nutrient excretion from IMPEX can be transferred for multiple `animalC
 
 **Object Structure Description**
 
-| name                                                                         | type          | description                                                                                                                                                                                                                       | ExBi        | SuiBi       | dependency            |
-|------------------------------------------------------------------------------|---------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------|-------------|-----------------------|
-| `animalCategoryIMPEX`                                                        | string(code)  | Category of animal for export   balance calculation. Only animals are allowed belonging to declared  `impexCategory`.                                                                                                             | mandatory   | mandatory   | `impexCategory`       |
-| `order`                                                                      | string        | Order of the animal. Helps to   identify animal in result set. No limitations in terminology.                                                                                                                                     | optional    | optional    | none                  |
-| `stableCapacity`                                                             | number(float) | Maximum number of animal places   in `stableSystem`. The number of animal places in `stableSystem` is greater   than the stock if, for example, additional animal places are available of a   future expansion of `stableSystem`. | mandatory   | mandatory   | none                  |
-| [`beginningInventory`](#additionalModulesimpexanimalStockbeginningInventory) | object        | Object beginning inventory for   declaration of quantity of animals during begin of impex period for declared   `animalCategoryIMPEX`.                                                                                            | mandatory   | mandatory   | none                  |
-| [`endingInventory`](#additionalModulesimpexanimalStockendingInventory)       | object        | Object ending  inventory for declaration of quantity of   animals during end of impex period for declared `animalCategoryIMPEX`.                                                                                                  | mandatory   | mandatory   | none                  |
-| [`trading`](#additionalModulesimpexanimalStocktrading)                       | array         | Object trading for declaration   of supply and dispense of declared `animalCategoryIMPEX`.                                                                                                                                        | optional    | optional    | none                  |
-| [`broilerRotation`](#additionalModulesimpexanimalStockbroilerRotation)       | array         | Object broiler rotation for of   stables and rotaions for calculation of lower bound nutrient excretion. Only   allowed for `animalCategoryIMPEX` broiler. For each stable one object   `broilerRotation` needs to be declared    | conditional | conditional | `animalCategoryIMPEX` |
+| name                                                                         | type          | description                                                                                                                                                                                                                       | dependency            |
+|------------------------------------------------------------------------------|---------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------|
+| `animalCategoryIMPEX`                                                        | string(code)  | Category of animal for export   balance calculation. Only animals are allowed belonging to declared  `impexCategory`.                                                                                                             | `impexCategory`       |
+| `order`                                                                      | string        | Order of the animal. Helps to   identify animal in result set. No limitations in terminology.                                                                                                                                     | none                  |
+| `stableCapacity`                                                             | number(float) | Maximum number of animal places   in `stableSystem`. The number of animal places in `stableSystem` is greater   than the stock if, for example, additional animal places are available of a   future expansion of `stableSystem`. | none                  |
+| [`beginningInventory`](#additionalModulesimpexanimalStockbeginningInventory) | object        | Object beginning inventory for   declaration of quantity of animals during begin of impex period for declared   `animalCategoryIMPEX`.                                                                                            | none                  |
+| [`endingInventory`](#additionalModulesimpexanimalStockendingInventory)       | object        | Object ending  inventory for declaration of quantity of   animals during end of impex period for declared `animalCategoryIMPEX`.                                                                                                  | none                  |
+| [`trading`](#additionalModulesimpexanimalStocktrading)                       | array         | Object trading for declaration   of supply and dispense of declared `animalCategoryIMPEX`.                                                                                                                                        | none                  |
+| [`broilerRotation`](#additionalModulesimpexanimalStockbroilerRotation)       | array         | Object broiler rotation for of   stables and rotaions for calculation of lower bound nutrient excretion. Only   allowed for `animalCategoryIMPEX` broiler. For each stable one object   `broilerRotation` needs to be declared    | `animalCategoryIMPEX` |
 
 **Impact on Calculation Results**  
 Inputs inside request object may influence results of the following response objects:
@@ -1118,10 +1070,10 @@ Inputs inside request object may influence results of the following response obj
 
 **Object Structure Description**
 
-| name                     | type          | description                                                         | ExBi      | SuiBi     | dependency |
-|--------------------------|---------------|---------------------------------------------------------------------|-----------|-----------|------------|
-| `declarationDayQuantity` | number(float) | Quantity of animals during start   or ending of impex period.       | mandatory | mandatory | none       |
-| `livingWeight`           | number(float) | Average weight per animal during   start or ending of impex period. | mandatory | mandatory | none       |
+| name                     | type          | description                                                         | dependency |
+|--------------------------|---------------|---------------------------------------------------------------------|------------|
+| `declarationDayQuantity` | number(float) | Quantity of animals during start   or ending of impex period.       | none       |
+| `livingWeight`           | number(float) | Average weight per animal during   start or ending of impex period. | none       |
 
 ##### `additionalModules.impex.animalStock.endingInventory`
 
@@ -1132,88 +1084,89 @@ See [`impex.animalStock.beginningInventory`](#additionalModulesimpexanimalStockb
 
 **Object Structure Description**
 
-| name                                                            | type  | description                                                                                       | ExBi     | SuiBi    | dependency |
-|-----------------------------------------------------------------|-------|---------------------------------------------------------------------------------------------------|----------|----------|------------|
-| [`supply`](#additionalModulesimpexanimalStocktradingsupply)     | array | Object supply input for supplied   animals. For each supply one object needs to be declared.      | optional | optional | none       |
-| [`dispense`](#additionalModulesimpexanimalStocktradingdispense) | array | Object dispense input for   dispensed animals. For each dispense one object needs to be declared. | optional | optional | none       |
+| name                                                            | type  | description                                                                                       | dependency |
+|-----------------------------------------------------------------|-------|---------------------------------------------------------------------------------------------------|------------|
+| [`supply`](#additionalModulesimpexanimalStocktradingsupply)     | array | Object supply input for supplied   animals. For each supply one object needs to be declared.      | none       |
+| [`dispense`](#additionalModulesimpexanimalStocktradingdispense) | array | Object dispense input for   dispensed animals. For each dispense one object needs to be declared. | none       |
 
 ##### `additionalModules.impex.animalStock.trading.supply`
 
 **Object Structure Description**
 
-| name                    | type          | description                                                                                                                                    | ExBi      | SuiBi     | dependency                              |
-|-------------------------|---------------|------------------------------------------------------------------------------------------------------------------------------------------------|-----------|-----------|-----------------------------------------|
-| `date`                  | date          | Date of supply in format   yyyy.mm.dd. Supply date must lay between `periodStartDate` and   `periodEndDate`                                    | mandatory | mandatory | `periodStartDate`       `periodEndDate` |
-| `quantity`              | number(float) | Quantity of supplied animals.                                                                                                                  | mandatory | mandatory | none                                    |
-| `sumLivingWeight`       | number(float) | Sum of living weight of supplied   animals.                                                                                                    | mandatory | mandatory | none                                    |
-| `isHeavyWeightCategory` | boolean       | Information wether all animals   of supply weight more than 60 kilograms. Set: TRUE if living weight per   animal is bigger than 60 kilograms. | mandatory | mandatory | none                                    |
+| name                    | type          | description                                                                                                                                    | dependency                              |
+|-------------------------|---------------|------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------|
+| `date`                  | date          | Date of supply in format   yyyy.mm.dd. Supply date must lay between `periodStartDate` and   `periodEndDate`                                    | `periodStartDate`       `periodEndDate` |
+| `quantity`              | number(float) | Quantity of supplied animals.                                                                                                                  | none                                    |
+| `sumLivingWeight`       | number(float) | Sum of living weight of supplied   animals.                                                                                                    | none                                    |
+| `isHeavyWeightCategory` | boolean       | Information wether all animals   of supply weight more than 60 kilograms. Set: TRUE if living weight per   animal is bigger than 60 kilograms. | none                                    |
 
 ##### `additionalModules.impex.animalStock.trading.dispense`
 
 **Object Structure Description**
 
-| name                    | type          | description                                                                                                                                                                                                                        | ExBi        | SuiBi       | dependency                              |
-|-------------------------|---------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------|-------------|-----------------------------------------|
-| `date`                  | date          | Date of dispense in format   yyyy.mm.dd. Dispense date must lay between `periodStartDate` and   `periodEndDate`                                                                                                                    | mandatory   | mandatory   | `periodStartDate`       `periodEndDate` |
-| `quantity`              | number(float) | Quantity of dispensed animals.                                                                                                                                                                                                     | mandatory   | mandatory   | none                                    |
-| `sumLivingWeight`       | number(float) | Sum of living weight of   dispensed animals. Input only necessary/allowed, if `sumSlaughterWeight` is   empty.                                                                                                                     | conditional | conditional | none                                    |
-| `sumSlaughterWeight`    | number(float) | Sum of slaughter weight of   dispensed animals. Input only necessary/allowed, if `sumLivingWeight` is   empty.                                                                                                                     | conditional | conditional | none                                    |
-| `isHeavyWeightCategory` | boolean       | Information wether all animals   of dispense weight more than 60 kilograms. Set: TRUE if living weight per   animal is bigger than 60 kilograms.                                                                                   | mandatory   | mandatory   | none                                    |
-| `isSkinned`             | boolean       | Information wether   `sumSlaughterWeight` was measured after animal was skinned. Set TRUE if  animal was skinned before measurement of   `sumSlaughterWeight`. Only allowed for `animalCategoryIMPEX` dry sow and   lactating sow. | conditional | conditional | none                                    |
+| name                    | type          | description                                                                                                                                                                                                                        | dependency                              |
+|-------------------------|---------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------|
+| `date`                  | date          | Date of dispense in format   yyyy.mm.dd. Dispense date must lay between `periodStartDate` and   `periodEndDate`                                                                                                                    | `periodStartDate`       `periodEndDate` |
+| `quantity`              | number(float) | Quantity of dispensed animals.                                                                                                                                                                                                     | none                                    |
+| `sumLivingWeight`       | number(float) | Sum of living weight of   dispensed animals. Input only necessary/allowed, if `sumSlaughterWeight` is   empty.                                                                                                                     | none                                    |
+| `sumSlaughterWeight`    | number(float) | Sum of slaughter weight of   dispensed animals. Input only necessary/allowed, if `sumLivingWeight` is   empty.                                                                                                                     | none                                    |
+| `isHeavyWeightCategory` | boolean       | Information wether all animals   of dispense weight more than 60 kilograms. Set: TRUE if living weight per   animal is bigger than 60 kilograms.                                                                                   | none                                    |
+| `isSkinned`             | boolean       | Information wether   `sumSlaughterWeight` was measured after animal was skinned. Set TRUE if  animal was skinned before measurement of   `sumSlaughterWeight`. Only allowed for `animalCategoryIMPEX` dry sow and   lactating sow. | none                                    |
 
 ##### `additionalModules.impex.animalStock.broilerRotation`
 
 **Object Structure Description**
 
-| name                                                                    | type          | description                                                                                                                                                                                                           | ExBi      | SuiBi     | dependency |
-|-------------------------------------------------------------------------|---------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------|-----------|------------|
-| `stableNr`                                                              | number(float) | Unique identifier for declared   stable of the object `broilerRotation`.    Helps to identify stable and the belonging rotations in result set.   All objects within `broilerRotation` must have a unique `stableNr`. | mandatory | mandatory | none       |
-| `minimumStableDaysOccupiedPerYear`                                      | number(float) | Minimum occupancy period in days   with normal stable utilisation for the declared `stableNr`.                                                                                                                        | mandatory | mandatory | none       |
-| [`rotation`](#additionalModulesimpexanimalStockbroilerRotationrotation) | array         | Object rotation input for animal   rotation. For each rotation cycle one object needs to be declared.                                                                                                                 | mandatory | mandatory | none       |
+| name                                                                    | type          | description                                                                                                                                                                                                           | dependency |
+|-------------------------------------------------------------------------|---------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------|
+| `stableNr`                                                              | number(float) | Unique identifier for declared   stable of the object `broilerRotation`.    Helps to identify stable and the belonging rotations in result set.   All objects within `broilerRotation` must have a unique `stableNr`. | none       |
+| [`rotation`](#additionalModulesimpexanimalStockbroilerRotationrotation) | array         | Object rotation input for animal   rotation. For each rotation cycle one object needs to be declared.                                                                                                                 | none       |
 
 ##### `additionalModules.impex.animalStock.broilerRotation.rotation`
 
 **Object Structure Description**
 
-| name                                                                              | type          | description                                                                                                                                                                                   | ExBi      | SuiBi     | dependency |
-|-----------------------------------------------------------------------------------|---------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------|-----------|------------|
-| `rotationNr`                                                                      | number(float) | Unique identifier for declared   rotation cycle of the object `rotation`.    Helps to identify rotation cycle in result set. All objects within   `rotation` must have a unique `rotationNr`. | mandatory | mandatory | none       |
-| `stabling`                                                                        | object        | Object stabling input for   stabling information during beginning of rotation cycle.                                                                                                          | mandatory | mandatory | none       |
-| [`slaughter`](#additionalModulesimpexanimalStockbroilerRotationrotationslaughter) | array         | Object slaughter input for   animal slaughter information within declared `rotationNr`. For each slaughter   date one object needs to be declared.                                            | mandatory | mandatory | none       |
+| name                                                                              | type          | description                                                                                                                                                                                   | dependency |
+|-----------------------------------------------------------------------------------|---------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------|
+| `rotationNr`                                                                      | number(float) | Unique identifier for declared   rotation cycle of the object `rotation`.    Helps to identify rotation cycle in result set. All objects within   `rotation` must have a unique `rotationNr`. | none       |
+| `stabling`                                                                        | object        | Object stabling input for   stabling information during beginning of rotation cycle.                                                                                                          | none       |
+| [`slaughter`](#additionalModulesimpexanimalStockbroilerRotationrotationslaughter) | array         | Object slaughter input for   animal slaughter information within declared `rotationNr`. For each slaughter   date one object needs to be declared.                                            | none       |
 
 ##### `additionalModules.impex.animalStock.broilerRotation.rotation.stabling`
 
 **Object Structure Description**
 
-| name                     | type          | description                                                                                                                                                                                                                                                                                                         | ExBi      | SuiBi     | dependency |
-|--------------------------|---------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------|-----------|------------|
-| `date`                   | date          | Date of stabling in format   yyyy.mm.dd. Stabling date must lay either before `periodStartDate` or between   `periodStartDate` and `periodEndDate`. Stabling date may only lay before   `periodStartDate` if slaughter date of the corresponding `rotationNr` lays between   `periodStartDate` and `periodEndDate`. | mandatory | mandatory | none       |
-| `declarationDayQuantity` | number(float) | Amount of animals being   installed in stable during start stabling date.                                                                                                                                                                                                                                           | mandatory | mandatory | none       |
+| name                                                                              | type          | description                                                                                                                                                                                                                                                                                                         | dependency |
+|-----------------------------------------------------------------------------------|---------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------|
+| `date`                                                                            | date          | Date of stabling in format   yyyy.mm.dd. Stabling date must lay either before `periodStartDate` or between   `periodStartDate` and `periodEndDate`. Stabling date may only lay before   `periodStartDate` if slaughter date of the corresponding `rotationNr` lays between   `periodStartDate` and `periodEndDate`. | none       |
+| `declarationDayQuantity`                                                          | number(float) | Amount of animals being   installed in stable during start stabling date.                                                                                                                                                                                                                                           | none       |
+| [`slaughter`](#additionalModulesimpexanimalStockbroilerRotationrotationslaughter) | array         | Object slaughter input for   animal slaughter information within declared `rotationNr`. For each slaughter   date one object needs to be declared.                                                                                                                                                                  | none       |
 
 ##### `additionalModules.impex.animalStock.broilerRotation.rotation.slaughter`
 
 **Object Structure Description**
 
-| name                     | type          | description                                                                                                                                                                                                                                                                                                          | ExBi      | SuiBi     | dependency                                                  |
-|--------------------------|---------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------|-----------|-------------------------------------------------------------|
-| `slaughterNr`            | number(float) | Unique identifier for slaughter   cycle of the object `slaughter` belonging to the corresponding rotation.  Helps to identify slaughter cycle in result   set. All objects within `slaughter` must have a unique `slaughterNr`.                                                                                      | mandatory | mandatory | none                                                        |
-| `date`                   | object        | Date of slaughter in format   yyyy.mm.dd. Slaughter date may only lay before `periodStartDate` the last   slaughter date of the corresponding rotation lays between `periodStartDate`   and `periodEndDate`. Slaughter date may only lay after `periodEndDate` for the   last declared `rotationNr` of a `stableNr`. | mandatory | mandatory | `periodStartDate`      `periodEndDate`      `stabling.date` |
-| `sumLivingWeight`        | object        | Sum of the animal living weight   being slaughtered in the corresponding `slaughterNr`.                                                                                                                                                                                                                              | mandatory | mandatory | none                                                        |
-| `declarationDayQuantity` | object        | Quantity of animals being   slaughtered in the corresponding `slaughterNr`.                                                                                                                                                                                                                                          | mandatory | mandatory | none                                                        |
+| name                     | type          | description                                                                                                                                                                                                                                                                                                          | dependency                                                  |
+|--------------------------|---------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------|
+| `slaughterNr`            | number(float) | Unique identifier for slaughter   cycle of the object `slaughter` belonging to the corresponding rotation.  Helps to identify slaughter cycle in result   set. All objects within `slaughter` must have a unique `slaughterNr`.                                                                                      | none                                                        |
+| `date`                   | object        | Date of slaughter in format   yyyy.mm.dd. Slaughter date may only lay before `periodStartDate` the last   slaughter date of the corresponding rotation lays between `periodStartDate`   and `periodEndDate`. Slaughter date may only lay after `periodEndDate` for the   last declared `rotationNr` of a `stableNr`. | `periodStartDate`      `periodEndDate`      `stabling.date` |
+| `sumLivingWeight`        | object        | Sum of the animal living weight   being slaughtered in the corresponding `slaughterNr`.                                                                                                                                                                                                                              | none                                                        |
+| `declarationDayQuantity` | object        | Quantity of animals being   slaughtered in the corresponding `slaughterNr`.                                                                                                                                                                                                                                          | none                                                        |
 
 ##### `additionalModules.impex.feedstuff`
 
 **Object Structure Description**
 
-| name                                                                    | type          | description                                                                                                                                                                                                                                                                              | ExBi        | SuiBi       | dependency             |
-|-------------------------------------------------------------------------|---------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------|-------------|------------------------|
-| `feedstuffProductType`                                                  | string(code)  | Category of feed stuff for   import balance calculation. Only `feedstuffProductType` input possible which   are allowed for impex.                                                                                                                                                       | mandatory   | mandatory   | none                   |
-| `customFeedstuffCategoryName`                                           | string        | Custom name for declared   `feedstuffProductType`. Mandatory for    `feedstuffProductType` mixed feed stuff, in order to be display   correctly on PDF report.                                                                                                                           | conditional | conditional | `feedstuffProductType` |
-| `order`                                                                 | string        | Order of the feed stuff. Helps   to identify feed stuff inside result set. No limitations in terminology.                                                                                                                                                                                | optional    | optional    | none                   |
-| [`nutritionalValues`](#additionalModulesimpexfeedstuffnutritionalValues) | object        | Object nutritional values for   declaration of nutritional values of declared `feedstuffProductType`.                                                                                                                                                                                    | mandatory   | mandatory   | none                   |
-| `beginningInventory`                                                    | number(float) | Quantity in kilograms for  of declared `feedstuffProductType` during   begin of impex period. Quantity in kilograms dry substance for roughage feed   stuff, in kilogram total feed stuff for concentrtated feed stuff or in   kilogram solid substance for other feed stuff categories. | mandatory   | mandatory   | none                   |
-| `endingInventory`                                                       | number(float) | Quantity in kilograms for  of declared `feedstuffProductType` during   end of impex period. Quantity in kilograms dry substance for roughage feed   stuff, in kilogram total feed stuff for concentrtated feed stuff or in kilogram   solid substance for other feed stuff categories.   | mandatory   | mandatory   | none                   |
-| [`trading`](#additionalModulesimpexfeedstufftrading)                     | object        | Object trading for declaration   of supply and dispense of declared `feedstuffProductType`.                                                                                                                                                                                              | optional    | optional    | none                   |
+| name                                                       | type          | description                                                                                                                                                                                                                                                                              | dependency             |
+|------------------------------------------------------------|---------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------|
+| `feedstuffProductType`                                     | string(code)  | Category of feed stuff for   import balance calculation. Only `feedstuffProductType` input possible which   are allowed for impex.                                                                                                                                                       | none                   |
+| `descriptor`                                               | string        | Custom name for declared   `feedstuffProductType`. Mandatory for    `feedstuffProductType` mixed feed stuff, in order to be display   correctly on PDF report.                                                                                                                           | `feedstuffProductType` |
+| `order`                                                    | string        | Order of the feed stuff. Helps   to identify feed stuff inside result set. No limitations in terminology.                                                                                                                                                                                | none                   |
+| [`ingredient`](#additionalModulesimpexfeedstuffingredient) | object        | Object nutritional ingredients   for declaration of nutritional values of declared `feedstuffProductType`.                                                                                                                                                                               | none                   |
+| `transactionUnit`                                          | string        | Transaction unit for declared   `feedstuffProductType` describing `quantity`                                                                                                                                                                                                             | `feedstuffProductType`|
+| `beginningInventory`                                       | number(float) | Quantity in kilograms for  of declared `feedstuffProductType` during   begin of impex period. Quantity in kilograms dry substance for roughage feed   stuff, in kilogram total feed stuff for concentrtated feed stuff or in   kilogram solid substance for other feed stuff categories. | none                   |
+| `endingInventory`                                          | number(float) | Quantity in kilograms for  of declared `feedstuffProductType` during   end of impex period. Quantity in kilograms dry substance for roughage feed   stuff, in kilogram total feed stuff for concentrtated feed stuff or in kilogram   solid substance for other feed stuff categories.   | none                   |
+| [`trading`](#additionalModulesimpexfeedstufftrading)       | object        | Object trading for declaration   of supply and dispense of declared `feedstuffProductType`.                                                                                                                                                                                              | none                   |
 
 **Impact on Calculation Results**  
 Inputs inside request object may influence results of the following response objects:
@@ -1222,34 +1175,32 @@ Inputs inside request object may influence results of the following response obj
 * [`additionalModules.impex.totalBalancePerPeriod`](#additionalModulesimpextotalBalancePerPeriod)
 * [`additionalModules.impex.totalBalance`](#additionalModulesimpextotalBalance)
 
-##### `additionalModules.impex.feedstuff.nutritionalValues`
+##### `additionalModules.impex.feedstuff.ingredient`
 
 **Object Structure Description**
 
-| name                  | type          | description                                                                                                                                                                                                                                                                 | ExBi        | SuiBi       | dependency             |
-|-----------------------|---------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------|-------------|------------------------|
-| `dryMatterContent`    | date          | Content of dry matter in   kilograms. For  `feedstuffProductType`   belonging to category concentrated fodder kilograms per kilogram dry   substance. For the rest kilograms per kilogram solid matter. Only allowed for   `feedstuffProductType` without standard content. | conditional | conditional | `feedstuffProductType` |
-| `energyContent`       | number(float) | Energy content in megajoule.   For  `feedstuffProductType` belonging   to category concentrated fodder kilograms per kilogram dry substance. For the   rest kilograms per kilogram solid matter. Only allowed for `feedstuffProductType`   without standard content.        | conditional | conditional | `feedstuffProductType` |
-| `crudeProteinContent` | number(float) | Content of crude protein in   grams. For  `feedstuffProductType`   belonging to category concentrated fodder kilograms per kilogram dry   substance. For the rest kilograms per kilogram solid matter. Only allowed for   `feedstuffProductType` without standard content.  | conditional | conditional | `feedstuffProductType` |
-| `phosphorContent`     | number(float) | Content of phosphor in grams.   For  `feedstuffProductType` belonging   to category concentrated fodder kilograms per kilogram dry substance. For the   rest kilograms per kilogram solid matter. Only allowed for `feedstuffProductType`   without standard content.       | conditional | conditional | `feedstuffProductType` |
+| name        | type          | description                                                                                                                                                                                                                                                             | dependency             |
+|-------------|---------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------|
+| `quantity`  | number(float) | Quantity of ingredient in   kilograms per kilogram `feedstuffProductType`. Quantity in kilograms dry   substance for roughage feed stuff, in kilogram total feed stuff for   concentrtated feed stuff or in kilogram solid substance for other feed stuff   categories. | `feedstuffProductType` |
+| `substance` | string(code)  | Nutritional ingredient for   declared `feedstuffProductType`. Depending on `feedstuffProductType`   ingredients must be declared or left empty.                                                                                                                         | `feedstuffProductType` |
 
 ##### `additionalModules.impex.feedstuff.trading`
 
 **Object Structure Description**
 
-| name                                                           | type  | description                                                                                          | ExBi     | SuiBi    | dependency |
-|----------------------------------------------------------------|-------|------------------------------------------------------------------------------------------------------|----------|----------|------------|
-| [`supply`](#additionalModulesimpexfeedstufftradingsupply)     | array | Object supply input for supplied   feed stuff. For each supply one object needs to be declared.      | optional | optional | none       |
-| [`dispense`](#additionalModulesimpexfeedstufftradingdispense) | array | Object dispense input for   dispensed feed stuff. For each dispense one object needs to be declared. | optional | optional | none       |
+| name                                                          | type  | description                                                                                          | dependency |
+|---------------------------------------------------------------|-------|------------------------------------------------------------------------------------------------------|------------|
+| [`supply`](#additionalModulesimpexfeedstufftradingsupply)     | array | Object supply input for supplied   feed stuff. For each supply one object needs to be declared.      | none       |
+| [`dispense`](#additionalModulesimpexfeedstufftradingdispense) | array | Object dispense input for   dispensed feed stuff. For each dispense one object needs to be declared. | none       |
 
 ##### `additionalModules.impex.feedstuff.trading.supply`
 
 **Object Structure Description**
 
-| name       | type          | description                                                                                                                                                                                                                                | ExBi      | SuiBi     | dependency                              |
-|------------|---------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------|-----------|-----------------------------------------|
-| `date`     | date          | Date of supply or dispense in   format yyyy.mm.dd. Supply date must lay between `periodStartDate` and   `periodEndDate`                                                                                                                    | mandatory | mandatory | `periodStartDate`       `periodEndDate` |
-| `quantity` | number(float) | Quantity of supplied feed stuff   in kilograms. Quantity in kilograms dry substance for roughage feed stuff, in   kilogram total feed stuff for concentrtated feed stuff or in kilogram solid   substance for other feed stuff categories. | mandatory | mandatory | none                                    |
+| name       | type          | description                                                                                                                                                                                                                                | dependency                              |
+|------------|---------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------|
+| `date`     | date          | Date of supply or dispense in   format yyyy.mm.dd. Supply date must lay between `periodStartDate` and   `periodEndDate`                                                                                                                    | `periodStartDate`       `periodEndDate` |
+| `quantity` | number(float) | Quantity of supplied feed stuff   in kilograms. Quantity in kilograms dry substance for roughage feed stuff, in   kilogram total feed stuff for concentrtated feed stuff or in kilogram solid   substance for other feed stuff categories. | none                                    |
 
 ##### `additionalModules.impex.feedstuff.trading.dispense`
 
