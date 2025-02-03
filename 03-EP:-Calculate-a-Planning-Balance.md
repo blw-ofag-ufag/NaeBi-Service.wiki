@@ -703,10 +703,10 @@ The object `lifetimePerformance` inside `nutrientCycle` is used to percieve info
 
 **Object Structure Description**
 
-| name                                                              | type   | description                                                                                                           | ExBi     | SuiBi    | dependency |
-|-------------------------------------------------------------------|--------|-----------------------------------------------------------------------------------------------------------------------|----------|----------|------------|
-| [`beefCattle`](#nutrientCyclelifetimePerformancebeefCattle)   | object | Object beef cattle lifetime   performance input for `animalCategoryPRIF`. Belonging to `animalGroup` beef   catte.    | optional | optional | none       |
-| [`dairyCattle`](#nutrientCyclelifetimePerformancedairyCattle) | object | Object dairy cattle lifetime   performance input for `animalCategoryPRIF`. Belonging to `animalGroup` dairy   cattle. | optional | optional | none       |
+| name                                                          | type   | description                                                                                                           | dependency                              |
+|---------------------------------------------------------------|--------|-----------------------------------------------------------------------------------------------------------------------|-----------------------------------------|
+| [`beefCattle`](#nutrientCyclelifetimePerformancebeefCattle)   | object | Object beef cattle lifetime   performance input for `animalCategoryPRIF`. Belonging to `animalGroup` beef   catte.    | `periodStartDate`       `periodEndDate` |
+| [`dairyCattle`](#nutrientCyclelifetimePerformancedairyCattle) | object | Object dairy cattle lifetime   performance input for `animalCategoryPRIF`. Belonging to `animalGroup` dairy   cattle. | none                                    |
 
 **Impact on Calculation Results**  
 Inputs inside request object may influence results of the following response objects:
@@ -721,18 +721,18 @@ Inputs inside request object may influence results of the following response obj
 
 **Object Structure Description**
 
-| name         | type          | description                                                                                                                                                                                                         | ExBi     | SuiBi    | dependency           |
-|--------------|---------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------|----------|----------------------|
-| `dailyGain`  | number(float) | Average daily weight gain in kilograms per beef cattle animal.  Input for   adjustment of nutrient excretion. Only allowed if `animalCategoryPRIF`   belonging to `animalGroup` beef cattle is declared in `animalStock. | optional | optional | `animalCategoryPRIF` |
-| `liveWeight` | number(float) | Average live weight in kilograms per   beef cattle animal. Input for adjustment of nutrient excretion. Only allowed   if `animalCategoryPRIF` belonging to `animalGroup` beef cattle is declared in   `animalStock.        | optional | optional | `animalCategoryPRIF` |
+| name         | type          | description                                                                                                                                                                                                         | dependency           |
+|--------------|---------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------|
+| `dailyGain`  | number(float) | Average daily weight gain in kg   per beef cattle animal.  Input for   adjustment of nutrient excretion. Only allowed if `animalCategoryPRIF`   belonging to `animalGroup` beef cattle is declared in `animalStock. | `animalCategoryPRIF` |
+| `liveWeight` | number(float) | Average live weight in kg per   beef cattle animal. Input for adjustment of nutrient excretion. Only allowed   if `animalCategoryPRIF` belonging to `animalGroup` beef cattle is declared in   `animalStock.        | `animalCategoryPRIF` |
 
 ##### `nutrientCycle.lifetimePerformance.dairyCattle`
 
 **Object Structure Description**
 
-| name    | type          | description                                                                                                                                                                                                               | ExBi      | SuiBi     | dependency           |
-|---------|---------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------|-----------|----------------------|
-| `value` | number(float) | Average yearly milk production   in kilograms per dairy cattle animal. Input for adjustment of nutrient excretion.   Only allowed if `animalCategoryPRIF` belonging to `animalGroup` dairy cattle   is declared in `animalStock. | mandatory | mandatory | `animalCategoryPRIF` |
+| name    | type          | description                                                                                                                                                                                                               | dependency           |
+|---------|---------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------|
+| `value` | number(float) | Average yearly milk production   in kg per dairy cattle animal. Input for adjustment of nutrient excretion.   Only allowed if `animalCategoryPRIF` belonging to `animalGroup` dairy cattle   is declared in `animalStock. | `animalCategoryPRIF` |
 
 #### `nutrientCycle.fodder`
 The object `fodder` inside `nutrientCycle` is used to percieve information regarding avaliable fodder by declaring fodder `supply`, `dispense` and `cropFromNonFodderCropland`. The input is balanced with fodder consumption of declared `animalCategoryPRIF` from `animalStock` resulting in fodder balance. Balance can be corrected by declaring `proportionStorageLoss` and `totalBalanceErrorMargin`.
@@ -783,12 +783,12 @@ The object `fodder` inside `nutrientCycle` is used to percieve information regar
 
 **Object Structure Description**
 
-| name                                                                   | type          | description                                                                                | ExBi     | SuiBi    | dependency |
-|------------------------------------------------------------------------|---------------|--------------------------------------------------------------------------------------------|----------|----------|------------|
-| [`trading`](#nutrientCyclefoddertrading)                                     | object        | Object fodder trading input for   fodder balance calculation.                              | optional | optional | none       |
-| [`cropFromNonFodderCropland`](#nutrientCyclefoddercropFromNonFodderCropland) | object        | Object fodder from non fodder cultivation cropland input for fodder balance calculation. For each fodder product one object needs to be declared. | optional | optional | none       |
-| `proportionStorageLoss`                                                | number(float) | Percentage storage loss for   fodder balance calculation.                                  | optional | optional | none       |
-| `totalBalanceErrorMargin`                                              | number(float) | Percentage storage loss for   fodder balance calculation.                                  | optional | optional | none       |
+| name                                                                         | type          | description                                                                                                                                           | dependency |
+|------------------------------------------------------------------------------|---------------|-------------------------------------------------------------------------------------------------------------------------------------------------------|------------|
+| [`trading`](#nutrientCyclefoddertrading)                                     | object        | Object fodder trading input for   fodder balance calculation.                                                                                         | none       |
+| [`cropFromNonFodderCropland`](#nutrientCyclefoddercropFromNonFodderCropland) | object        | Object fodder from non fodder   cultivation cropland input for fodder balance calculation. For each fodder   product one object needs to be declared. | none       |
+| `proportionStorageLoss`                                                      | number(float) | Percentage storage loss for   fodder balance calculation.                                                                                             | none       |
+| `totalBalanceErrorMargin`                                                    | number(float) | Percentage storage loss for   fodder balance calculation.                                                                                             | none       |
 
 **Impact on Calculation Results**  
 Inputs inside request object may influence results of the following response objects:
@@ -804,10 +804,10 @@ Inputs inside request object may influence results of the following response obj
 
 **Object Structure Description**
 
-| name                                        | type  | description                                          | ExBi     | SuiBi    | dependency |
-|---------------------------------------------|-------|------------------------------------------------------|----------|----------|------------|
-| [`supply`](#nutrientCyclefoddertradingsupply)     | array | Object fodder supply input for supplied fodder. For each supply one object needs to be declared.    | optional | optional | none       |
-| [`dispense`](#nutrientCyclefoddertradingdispense) | array | Object fodder dispense input for dispensed fodder. For each dispense one object needs to be declared. | optional | optional | none       |
+| name                                              | type  | description                                                                                             | dependency |
+|---------------------------------------------------|-------|---------------------------------------------------------------------------------------------------------|------------|
+| [`supply`](#nutrientCyclefoddertradingsupply)     | array | Object fodder supply input for   supplied fodder. For each supply one object needs to be declared.      | none       |
+| [`dispense`](#nutrientCyclefoddertradingdispense) | array | Object fodder dispense input for   dispensed fodder. For each dispense one object needs to be declared. | none       |
 
 ##### `nutrientCycle.fodder.trading.supply`
 
@@ -863,12 +863,12 @@ The object `fieldCultivation` inside `nutrientCycle` is used to percieve informa
 
 **Object Structure Description**
 
-| name                                                             | type          | description                                                                                                                                                | ExBi     | SuiBi    | dependency |
-|------------------------------------------------------------------|---------------|------------------------------------------------------------------------------------------------------------------------------------------------------------|----------|----------|------------|
-| `buildingZoneAreaSize`                                           | number(float) | Percentage storage loss for   fodder balance calculation.                                                                                                  | optional | optional | none       |
-| [`fodderCropland`](#nutrientCyclefieldCultivationfodderCropland) | array         | Object fodder cropland input for   cultivations of the category fodder cropland. For each   `agronomicCropCategory` one object needs to be decleared.      | optional | optional | none       |
-| [`arableLand`](#nutrientCyclefieldCultivationarableLand)         | array         | Object fodder cropland input for   cultivations of the category arable land. For each `agronomicCropCategory`   one object needs to be decleared.          | optional | optional | none       |
-| [`special`](#nutrientCyclefieldCultivationspecial)               | array         | Object fodder cropland input for   cultivations of the category special cultivations. For each   `agronomicCropCategory` one object needs to be decleared. | optional | optional | none       |
+| name                                                             | type          | description                                                                                                                                                | dependency |
+|------------------------------------------------------------------|---------------|------------------------------------------------------------------------------------------------------------------------------------------------------------|------------|
+| `buildingZoneAreaSize`                                           | number(float) | Percentage storage loss for   fodder balance calculation.                                                                                                  | none       |
+| [`fodderCropland`](#nutrientCyclefieldCultivationfodderCropland) | array         | Object fodder cropland input for   cultivations of the category fodder cropland. For each   `agronomicCropCategory` one object needs to be decleared.      | none       |
+| [`arableLand`](#nutrientCyclefieldCultivationarableLand)         | array         | Object fodder cropland input for   cultivations of the category arable land. For each `agronomicCropCategory`   one object needs to be decleared.          | none       |
+| [`special`](#nutrientCyclefieldCultivationspecial)               | array         | Object fodder cropland input for   cultivations of the category special cultivations. For each   `agronomicCropCategory` one object needs to be decleared. | none       |
 
 **Impact on Calculation Results**  
 Inputs inside request object may influence results of the following response objects:
@@ -1354,41 +1354,41 @@ Inputs inside request object may influence results of the following response obj
 * [`additionalModules.linearCorrection.totalBalancePerProduct`](#additionalModuleslinearCorrectiontotalBalancePerProduct)
 * [`additionalModules.linearCorrection.totalBalance`](#additionalModuleslinearCorrectiontotalBalance)
 
-##### `additionalModules.linearCorrection.feedstuff.nutritionalValues`
+##### `additionalModules.linearCorrection.feedstuff.animalFed`
 
 **Object Structure Description**
 
-| name                 | type          | description                                                                                                             | ExBi        | SuiBi       | dependency             |
-|----------------------|---------------|-------------------------------------------------------------------------------------------------------------------------|-------------|-------------|------------------------|
-| `animalCategoryPRIF` | number(float) | `animalCategoryPRIF` declared in   `animalStock` of linear correction to which declared `animalCategoryPRIF` was   fed. | conditional | conditional | `feedstuffProductType` |
-| `proportionFed`      | string(code)  | Amount in percent, of declared   `feedstuffProductType` that was fed to declared `feedstuffProductType`.                | conditional | conditional | `feedstuffProductType` |
+| name                 | type          | description                                                                                                             | dependency             |
+|----------------------|---------------|-------------------------------------------------------------------------------------------------------------------------|------------------------|
+| `animalCategoryPRIF` | number(float) | `animalCategoryPRIF` declared in   `animalStock` of linear correction to which declared `animalCategoryPRIF` was   fed. | `feedstuffProductType` |
+| `proportionFed`      | string(code)  | Amount in percent, of declared   `feedstuffProductType` that was fed to declared `feedstuffProductType`.                | `feedstuffProductType` |
 
 ##### `additionalModules.linearCorrection.feedstuff.ingredient`
 
 **Object Structure Description**
 
-| name        | type          | description                                                                                                                                                                                                                                                             | ExBi        | SuiBi       | dependency             |
-|-------------|---------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------|-------------|------------------------|
-| `quantity`  | number(float) | Quantity of ingredient in   kilograms per kilogram `feedstuffProductType`. Quantity in kilograms dry   substance for roughage feed stuff, in kilogram total feed stuff for   concentrtated feed stuff or in kilogram solid substance for other feed stuff   categories. | conditional | conditional | `feedstuffProductType` |
-| `substance` | string(code)  | Nutritional ingredient for   declared `feedstuffProductType`. Depending on `feedstuffProductType`   ingredients must be declared or left empty.                                                                                                                         | conditional | conditional | `feedstuffProductType` |
+| name        | type          | description                                                                                                                                                                                                                                                             | dependency             |
+|-------------|---------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------|
+| `quantity`  | number(float) | Quantity of ingredient in   kilograms per kilogram `feedstuffProductType`. Quantity in kilograms dry   substance for roughage feed stuff, in kilogram total feed stuff for   concentrtated feed stuff or in kilogram solid substance for other feed stuff   categories. | `feedstuffProductType` |
+| `substance` | string(code)  | Nutritional ingredient for   declared `feedstuffProductType`. Depending on `feedstuffProductType`   ingredients must be declared or left empty.                                                                                                                         | `feedstuffProductType` |
 
 ##### `additionalModules.linearCorrection.feedstuff.trading`
 
 **Object Structure Description**
 
-| name                                                                     | type  | description                                                                                          | ExBi     | SuiBi    | dependency |
-|--------------------------------------------------------------------------|-------|------------------------------------------------------------------------------------------------------|----------|----------|------------|
-| [`supply`](#additionalModuleslinearCorrectionfeedstufftradingsupply)     | array | Object supply input for supplied   feed stuff. For each supply one object needs to be declared.      | optional | optional | none       |
-| [`dispense`](#additionalModuleslinearCorrectionfeedstufftradingdispense) | array | Object dispense input for   dispensed feed stuff. For each dispense one object needs to be declared. | optional | optional | none       |
+| name                                                                     | type  | description                                                                                          | dependency |
+|--------------------------------------------------------------------------|-------|------------------------------------------------------------------------------------------------------|------------|
+| [`supply`](#additionalModuleslinearCorrectionfeedstufftradingsupply)     | array | Object supply input for supplied   feed stuff. For each supply one object needs to be declared.      | none       |
+| [`dispense`](#additionalModuleslinearCorrectionfeedstufftradingdispense) | array | Object dispense input for   dispensed feed stuff. For each dispense one object needs to be declared. | none       |
 
 ##### `additionalModules.linearCorrection.feedstuff.trading.supply`
 
 **Object Structure Description**
 
-| name       | type          | description                                                                                                                                                                                                                                | ExBi      | SuiBi     | dependency                              |
-|------------|---------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------|-----------|-----------------------------------------|
-| `date`     | date          | Date of supply or dispense in   format yyyy.mm.dd. Supply date must lay between `periodStartDate` and   `periodEndDate`                                                                                                                    | mandatory | mandatory | `periodStartDate`       `periodEndDate` |
-| `quantity` | number(float) | Quantity of supplied feed stuff   in kilograms. Quantity in kilograms dry substance for roughage feed stuff, in   kilogram total feed stuff for concentrtated feed stuff or in kilogram solid   substance for other feed stuff categories. | mandatory | mandatory | none                                    |
+| name       | type          | description                                                                                                                                                                                                                                | dependency                              |
+|------------|---------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------|
+| `date`     | date          | Date of supply or dispense in   format yyyy.mm.dd. Supply date must lay between `periodStartDate` and   `periodEndDate`                                                                                                                    | `periodStartDate`       `periodEndDate` |
+| `quantity` | number(float) | Quantity of supplied feed stuff   in kilograms. Quantity in kilograms dry substance for roughage feed stuff, in   kilogram total feed stuff for concentrtated feed stuff or in kilogram solid   substance for other feed stuff categories. | none                                    |
 
 ##### `additionalModules.linearCorrection.feedstuff.trading.dispense`
 
