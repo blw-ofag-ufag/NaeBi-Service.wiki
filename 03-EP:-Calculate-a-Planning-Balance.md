@@ -950,7 +950,6 @@ With the IMPEX-module it is possible to calculate a non standardized nutrient ex
                         },
                         "broilerRotation": [{
                                 "stableNr": 0,
-                                "minimumStableDaysOccupiedPerYear": 0,
                                 "rotation": [{
                                         "rotationNr": 0,
                                         "stabling": {
@@ -1867,7 +1866,7 @@ The object `fieldCultivation` inside `nutrientBalance` depicts nutrient requirem
                         "substance": "string"
                     }
                 ],
-                "totalRequirementCultivationMainCrop": [{
+                "totalRequirement": [{
                         "requirement": [{
                                 "quantity": 0,
                                 "unit": "string",
@@ -1904,7 +1903,7 @@ Depicts the entirely emitted nitrogen compounds for the farm. The result is a su
 Depicts the final nutrient balance calculation result relevant for the official enforcement of SuiBi. The result is a balance of the following nutrient accumulation and nutrient requirement objects:
 * `nutrientCycle.nutrientBalance.animalStock.totalEmissionAndAccumulationPasture.accumulation`
 * `nutrientCycle.nutrientBalance.fieldSpreading.totalEmissionAndAccumulationFieldSpreading.accumulation`
-* `nutrientCycle.nutrientBalance.fieldCultivation.totalRequirementCultivationMainCrop.requirement`
+* `nutrientCycle.nutrientBalance.fieldCultivation.totalRequirement.requirement`
 
 ### `nutrientCycle.fodderBalance`
 `fodderBalance` shows results of fodder balance calculation, based on fodder trading, animal consumption, crop from non fodder cropland and effective yield of field cultivation. Results of fodder balance calculation are subsequently used to calculate `effectiveYield` for non-intense, medium intense and intense meadow cultivation, as for those type of cultivation yield estimation is nearly impossible for user.
