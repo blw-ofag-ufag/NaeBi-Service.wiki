@@ -70,9 +70,9 @@ e.g. ExBi
 e.g. SuiBi
 > Inside SuiBi, the parameters slurry dilution (`fieldSpreading.dilutionRatio`) and amount of slurry applied per ha (`fieldSpreading.quantity`) are both set with default parameters. If slurry is either produced by declared `animalStock` or imported via declared `farmManureTrading.dispense` <u>Slurry application on field is calculated automatically via fixed default parameters</u> and does not require input of the described fields.
 
-## Difference between Planning Balance and Control Balance
+## Difference between Planning Balance and Controlling Balance
 
-There are two different endpoints for calculating a planning balance and a control balance. The calculation methodology is made up of nutrient production and a nutrient requirement calculation. The nutrient production is calculated from the animal excrement via the farmyard manure cascade according to the Agramon model, the supply and removal of manure and the nitrogen utilisation rate of the recycled, mineral and farmyard manure produced on the pasture or applied to the field. The nutrient requirement, which is calculated using the basic forage balance and information on the basic forage, arable and specialised areas, is compared with the amount produced.
+There are two different endpoints for calculating a planning balance and a controlling balance. The calculation methodology is made up of nutrient production and a nutrient requirement calculation. The nutrient production is calculated from the animal excrement via the farmyard manure cascade according to the Agramon model, the supply and removal of manure and the nitrogen utilisation rate of the recycled, mineral and farmyard manure produced on the pasture or applied to the field. The nutrient requirement, which is calculated using the basic forage balance and information on the basic forage, arable and specialised areas, is compared with the amount produced.
 
 
 
