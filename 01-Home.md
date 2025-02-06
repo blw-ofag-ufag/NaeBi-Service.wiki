@@ -26,7 +26,7 @@ NBS aims to provide a backend calculation service for Farm Management Informatio
 
 The different functionalities of the calculation service can be called up by the FMIS via specific Rest API endpoints:
 * [Calculate a Planning Balance](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/03-EP:-Calculate-a-Planning-Balance)
-* [Calculate a Control balance](#2-Calculate-a-Control-Balance)
+* [Calculate a Controlling balance](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/04-EP:-Calculate-a-Controlling-Balance)
 * [Retrieve master data for calculation input](#Retrieve-master-data-for-calculation-input)
 * Retrieve digiFLUX-core data for calculation input
 * Validate input data for calculation with transaction data from digiFLUX-core
