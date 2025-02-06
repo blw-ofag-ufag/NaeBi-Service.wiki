@@ -3,7 +3,7 @@ A nutrient balance can be calculated by using the following Rest-API-endpoints:
 * [Calculate a Planning Balance](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/03-EP:-Calculate-a-Planning-Balance)
 * [Calculate a Controlling Balance](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/04-EP:-Calculate-a-Controlling-Balance)
 
-These endpoints are then further splitted into a separate endpoint to calculate an extended balance and a SuisseBilanz (See [Difference between Extended Nutrient Balance & SuisseBilanz](#Difference-between-Extended-Nutrient-Balance-and-SuisseBilanz)).
+These endpoints are each further splitted into separate endpoints for extended nutrient balance and a SuisseBilanz calculation (See [Difference between Extended Nutrient Balance & SuisseBilanz](#Difference-between-Extended-Nutrient-Balance-and-SuisseBilanz)).
 
 For calculation a valid JSON-request body needs to be posted to the specific endpoint.
 The result of the calculation is transmitted inside the JSON-response body after a successful post request.
