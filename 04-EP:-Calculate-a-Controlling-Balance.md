@@ -20,7 +20,7 @@ The main structure of a controlling balance request depicts the calculation proc
     }
 }
 ```
-The request, identically to the planning balance calculation, is divided in `nutrientCycle` and `additionalModules`. While the objects of `nutrientCycle `calculate the main part of NC, `additionalModules` can be used for an upstream IMPEX and LK calculation. IMPEX and LK results can subsequently used for `nutrientCycle` calculations, as described in the Chapter [`nutrientCycle.animalStock`](#nutrientCycleanimalStock). For detailed description of each object see [03 EP: Calculate a Planning Balance](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/03-EP:-Calculate-a-Planning-Balance).
+The request, identically to the planning balance calculation, is divided in `nutrientCycle` and `additionalModules`. While the objects of `nutrientCycle `calculate the main part of NC, `additionalModules` can be used for an upstream IMPEX and LK calculation. IMPEX and LK results can subsequently used for `nutrientCycle` calculations. For detailed description of each object see [03 EP: Calculate a Planning Balance](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/03-EP:-Calculate-a-Planning-Balance).
 
 ### Input difference between controlling balance and planning balance
 The main difference in request body between controlling balance and planning balance lays within the permitted input fileds:
