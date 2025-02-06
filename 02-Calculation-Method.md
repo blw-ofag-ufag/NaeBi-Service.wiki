@@ -3,7 +3,7 @@ A nutrient balance can be calculated by using the following Rest-API-endpoints:
 * [Calculate a Planning Balance](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/03-EP:-Calculate-a-Planning-Balance)
 * [Calculate a Controlling Balance](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/04-EP:-Calculate-a-Controlling-Balance)
 
-These endpoints are then further splitted into a separate endpoint to calculate an extended balance and a SuisseBilanz (See [#DifferencebetweenExtendedNutrientBalanceExBiSuisseBilanzSuiBi]).
+These endpoints are then further splitted into a separate endpoint to calculate an extended balance and a SuisseBilanz (See [Difference between Extended Nutrient Balance & SuisseBilanz](#Difference-between-Extended-Nutrient-Balance-and-SuisseBilanz)).
 
 For calculation a valid JSON-request body needs to be posted to the specific endpoint.
 The result of the calculation is transmitted inside the JSON-response body after a successful post request.
@@ -60,8 +60,8 @@ e.g.
 ### Master Data for Input
 Request input types string(code) and number(id) correspond to a defined selection of master data. Every input possibility for master data can be requested from the NBS by GET-Request. For explanations how to retrieve master data see [Retrieve master data for calculation input](#Retrieve-master-data-for-calculation-input).
 
-## Difference between Extended Nutrient Balance (ExBi) & SuisseBilanz (SuiBi)
-While SuiBi corresponds to the calculation methodology, which is relevant to enforcement, ExBi corresponds to the full nutrient accumulation calculation, which is not relevant to enforcement. Thus ExBi methodology can only be used to calculate a planning balance. SuiBi methodology is simplified by fixing certain input parameters by using default values. The proof of SuiBi makes it possible to check whether parts of the requirements of the Proof of Ecological Performance are fulfilled and thus whether the associated direct payments to the farms are released or not. 
+## Difference between Extended Nutrient Balance and SuisseBilanz
+While SuisseBilanz (SuiBi) corresponds to the calculation methodology, which is relevant to enforcement, Extended Nutrient Balance (ExBi) corresponds to the full nutrient accumulation calculation, which is not relevant to enforcement. Thus ExBi methodology can only be used to calculate a planning balance. SuiBi methodology is simplified by fixing certain input parameters by using default values. The proof of SuiBi makes it possible to check whether parts of the requirements of the Proof of Ecological Performance are fulfilled and thus whether the associated direct payments to the farms are released or not. 
 
 ### Differecce in calculation request 
 ExBi and SuiBi calculation request are separated via different endpoints. Data input objects between ExBi and Suibi differ, as SuiBi methodology is a simplified version of ExBi methodology. Difference of available data input objects are described within the [openAPI documentation](https://rf-en.agate.ch/digiflux/naebi/naebiservice-backend/q/openapi?format=json) of NaeBi-Service. Objects varying in SuiBi compared to ExBi are indicated by 
