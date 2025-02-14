@@ -201,11 +201,11 @@ While there are many arrays that are provided, not all of them are directly rele
 
 ## Explanation of NMD
 NMD can be labelled as follows:
-1. Data relevant vor ExBi-calculation input: **inputExBiEndPoint = 1**
-2. Data relevant vor SuiBi-calculation input: **inputSuiBiEndpoint = 1**
+1. Data relevant vor ExBi-calculation input: **inputExBi = 1**
+2. Data relevant vor SuiBi-calculation input: **inputSuiBi = 1**
 3. Data only functioning as description of attributes within relevant input data, but not relevant for calculation: **Arrays not corresponding to 1 or 2**
 
-| arrayName                      | explanation                                                                                                                                                                      | inputExBiEndPoint | inputSuiBiEndpoint |
+| arrayName                      | explanation                                                                                                                                                                      | inputExBi | inputSuiBi |
 |---------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------|--------------------|
 | substance                       | See [eCH-0263](https://www.ech.ch/de/ech/ech-0263/1.0.0)                                                                                                                                                                   | 1                 | 1                  |
 | agronomicCropCategory           | See [eCH-0265](https://www.ech.ch/de/ech/ech-0265/1.0.0)                                                                                                                                                                   | 1                 | 1                  |
