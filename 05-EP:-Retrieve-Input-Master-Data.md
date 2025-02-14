@@ -24,6 +24,8 @@ Wherever available, NMD has been formatted to the existing eCH standards.
 ### Example 1
 `typesofmanurerecyclingproduct`
 
+In this example, the unique identifier is the attribute `typeOfManureRecyclingProduct`, which is used as calculation input for instance for the objects [`supply`](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/03-EP:-Calculate-a-Planning-Balance#nutrientCyclefarmManureTradingsupply) and [`dispense`](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/03-EP:-Calculate-a-Planning-Balance#nutrientCyclefarmManureTradingdispense).
+
 1. Unique identifier for calculation input: string `typeOfManureRecyclingProduct`, **code** type 
 2. Multi language description in enum `descriptor`
 3. Properties and business logic:  
@@ -102,11 +104,13 @@ Wherever available, NMD has been formatted to the existing eCH standards.
 ]
 
 ```
-In this example, the unique identifier is the attribute `typeOfManureRecyclingProduct`, which is used as calculation input for instance for the objects [`supply`](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/03-EP:-Calculate-a-Planning-Balance#nutrientCyclefarmManureTradingsupply) and [`dispense`](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/03-EP:-Calculate-a-Planning-Balance#nutrientCyclefarmManureTradingdispense).
+
 
 ### Example 2
 
 `covers`
+
+In this example, the unique identifier is the attribute `id`, which is used as calculation input for the objects [`slurryTank`](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/03-EP:-Calculate-a-Planning-Balance#nutrientCyclestorageslurryTank) and [`manurePit`](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/03-EP:-Calculate-a-Planning-Balance#nutrientCyclestoragemanurePit).
 
 1. Unique identifier for calculation input: integer, **id** type  
 2. Multi language description in enum `descriptor`  
@@ -191,4 +195,3 @@ In this example, the unique identifier is the attribute `typeOfManureRecyclingPr
 
 
 ```
-In this example, the unique identifier is the attribute `id`, which is used as calculation input for the objects [`slurryTank`](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/03-EP:-Calculate-a-Planning-Balance#nutrientCyclestorageslurryTank) and [`manurePit`](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/03-EP:-Calculate-a-Planning-Balance#nutrientCyclestoragemanurePit).
