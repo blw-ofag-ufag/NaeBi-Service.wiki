@@ -237,4 +237,4 @@ NMD can be labelled as follows:
 | applicationIncorporationTime    | Categorization of incorporation time during manure application.                                                                                                              | 1                 | 0                  |
 | applicationSoilpH               | Categorization of soil pH value.                                                                                                                                              | 1                 | 0                  |
 
-_For difference between ExBi and Suisi see [Difference between Extended Nutrient Balance and SuisseBilanz](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/02-Calculation-Method#difference-between-extended-nutrient-balance-and-suissebilanz)._
+_For difference between ExBi and SuiBi see [Difference between Extended Nutrient Balance and SuisseBilanz](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/02-Calculation-Method#difference-between-extended-nutrient-balance-and-suissebilanz)._
