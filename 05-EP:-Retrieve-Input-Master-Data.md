@@ -195,3 +195,45 @@ In this example, the unique identifier is the attribute `id`, which is used as c
 
 
 ```
+
+# Overview of NMD Arrays
+While there are many arrays that are provided, not all of them are directly relevant for a calculation input.
+NMD's can be labelled as follows:
+1. Data relevant vor ExBi-calculation input inputExBiEndPoint = 1
+2. Data relevant vor SuiBi-calculation input inputSuiBiEndpoint = 1
+3. Data only functioning as description of attributes within relevant input data, but not relevant for calculation inputExBiEndPoint = 0 & inputSuiBiEndpoint = 0
+
+
+| arrayName                      | explanation                                                                                                                                                                      | inputExBiEndPoint | inputSuiBiEndpoint |
+|---------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------|--------------------|
+| substance                       | See eCH-0263                                                                                                                                                                   | 1                 | 1                  |
+| agronomicCropCategory           | See eCH-0265                                                                                                                                                                   | 1                 | 1                  |
+| cultivationCategory             | See eCH-0265                                                                                                                                                                   | 0                 | 0                  |
+| fodder                          | Describes all basic feedstuffs that can be used for a basic feed balance within the nutrient balance and GMF.                                                                | 1                 | 1                  |
+| typeOfFeedstuffProduct          | See eCH-0263                                                                                                                                                                   | 1                 | 1                  |
+| typeOfManureRecyclingProduct    | See eCH-0263                                                                                                                                                                   | 1                 | 1                  |
+| fertiliserProductCategory       | See eCH-0263                                                                                                                                                                   | 1                 | 1                  |
+| productFamilyType               | See eCH-0263                                                                                                                                                                   | 0                 | 0                  |
+| animalCategoryPRIFType          | See eCH-0263                                                                                                                                                                   | 1                 | 1                  |
+| animalManureExcretion           | Describes the absolute excretion mass or volume of manure and slurry per GRUD animal category. Relevant for farm-specific product calculation.                               | 0                 | 0                  |
+| animalNutrientsImpexLk          | Describes the nutrient values for correction according to IMPEX and LK per GRUD animal category.                                                                             | 0                 | 0                  |
+| animalGroup                     | See eCH-0263                                                                                                                                                                   | 0                 | 0                  |
+| impexCategory                   | Describes the different IMPEX categories. One IMPEX may be calculated per IMPEX category.                                                                                    | 1                 | 1                  |
+| utilisation                     | See eCH-0266                                                                                                                                                                   | 1                 | 1                  |
+| animalCategoryIMPEX             | Describes the different IMPEX animal categories. An IMPEX animal category may occur multiple times per IMPEX category.                                                      | 1                 | 1                  |
+| zoologicalAnimalType            | See eCH-0263                                                                                                                                                                   | 1                 | 1                  |
+| husbandryType                   | See eCH-0262                                                                                                                                                                   | 1                 | 1                  |
+| yardFloorType                   | Categorization of yard floor types.                                                                                                                                           | 1                 | 0                  |
+| yardFeeding                     | Categorization of yard feeding types.                                                                                                                                         | 1                 | 0                  |
+| stableAirPurification           | Categorization of air purification systems in stables (scrubbers).                                                                                                           | 1                 | 1                  |
+| stableVentilationType           | Categorization of stable ventilation systems.                                                                                                                                 | 1                 | 0                  |
+| stableManureRemovalFrequency    | Categorization of manure removal intervals.                                                                                                                                  | 1                 | 0                  |
+| stableWaterSupply               | Categorization of stable drinking systems.                                                                                                                                    | 1                 | 0                  |
+| cover                           | Categorization of manure storage cover types.                                                                                                                                | 1                 | 1                  |
+| storageMixingFrequency          | Categorization of slurry stirring frequency in manure storage.                                                                                                               | 1                 | 0                  |
+| applicationTechnologyType       | Categorization of slurry application methods on the field.                                                                                                                    | 1                 | 0                  |
+| applicationDuringWarmDays       | Categorization of temperature conditions during manure application.                                                                                                           | 1                 | 0                  |
+| applicationIncorporationTime    | Categorization of incorporation time during manure application.                                                                                                              | 1                 | 0                  |
+| applicationSoilpH               | Categorization of soil pH value.                                                                                                                                              | 1                 | 0                  |
+
+
