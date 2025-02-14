@@ -58,7 +58,7 @@ e.g.
 > For `stableSystem` of the `zoologicalAnimal` bovine `hasStableDeepLitter` and `hasStableManureAndSlurryProduction` are both set to true. Both fields are methodologically relevant for `stableSystem` of the `zoologicalAnimal` bovine but can not be both true as the calculation method does not allow it. <u>An error occurs.</u>
 
 ### Master Data for Input
-Request input types string(code) and number(id) correspond to a defined selection of master data. Every input possibility for master data can be requested from the NBS by GET-Request. For explanations how to retrieve master data see [Retrieve master data for calculation input](#Retrieve-master-data-for-calculation-input).
+Request input types string(code) and number(id) correspond to a defined selection of master data. Every input possibility for master data can be requested from the NBS by GET-Request. For explanations how to retrieve master data see [Retrieve master data for calculation input](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/05-EP:-Retrieve-Input-Master-Data).
 
 ## Difference between Extended Nutrient Balance and SuisseBilanz
 While SuisseBilanz (SuiBi) corresponds to the calculation methodology, which is relevant to enforcement, Extended Nutrient Balance (ExBi) corresponds to the full nutrient accumulation calculation, which is not relevant to enforcement. Thus ExBi methodology can only be used to calculate a planning balance. SuiBi methodology is simplified by fixing certain input parameters by using default values. The proof of SuiBi makes it possible to check whether parts of the requirements of the Proof of Ecological Performance are fulfilled and thus whether the associated direct payments to the farms are released or not. 
