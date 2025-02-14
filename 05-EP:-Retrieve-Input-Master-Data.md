@@ -205,8 +205,6 @@ NMD can be labelled as follows:
 2. Data relevant vor SuiBi-calculation input: **inputSuiBiEndpoint = 1**
 3. Data only functioning as description of attributes within relevant input data, but not relevant for calculation: **Arrays not corresponding to 1 or 2**
 
-For difference between ExBi and Suisi see [Difference between Extended Nutrient Balance and SuisseBilanz](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/02-Calculation-Method#difference-between-extended-nutrient-balance-and-suissebilanz).
-
 | arrayName                      | explanation                                                                                                                                                                      | inputExBiEndPoint | inputSuiBiEndpoint |
 |---------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------|--------------------|
 | substance                       | See [eCH-0263](https://www.ech.ch/de/ech/ech-0263/1.0.0)                                                                                                                                                                   | 1                 | 1                  |
@@ -238,3 +236,5 @@ For difference between ExBi and Suisi see [Difference between Extended Nutrient 
 | applicationDuringWarmDays       | Categorization of temperature conditions during manure application.                                                                                                           | 1                 | 0                  |
 | applicationIncorporationTime    | Categorization of incorporation time during manure application.                                                                                                              | 1                 | 0                  |
 | applicationSoilpH               | Categorization of soil pH value.                                                                                                                                              | 1                 | 0                  |
+
+_For difference between ExBi and Suisi see [Difference between Extended Nutrient Balance and SuisseBilanz](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/02-Calculation-Method#difference-between-extended-nutrient-balance-and-suissebilanz)._
