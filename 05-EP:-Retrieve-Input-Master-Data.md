@@ -27,9 +27,9 @@ Wherever available, NMD has been formatted to the existing eCH standards.
 1. Unique identifier for calculation input: string `typeOfManureRecyclingProduct`, **code** type 
 2. Multi language description in enum `descriptor`
 3. Properties and business logic:  
-  a. `matterState`: the matter state of the product
-  b. `productFamilyType`: the product family of the product
-  b. `manureRecyclingProductCategory`: the manure recycling product category of the product
+  a. `matterState`: the matter state of the product  
+  b. `productFamilyType`: the product family of the product  
+  b. `manureRecyclingProductCategory`: the manure recycling product category of the product  
 
 ```yaml
 [{
@@ -108,10 +108,10 @@ In this example, the unique identifier is the attribute `typeOfManureRecyclingPr
 
 `covers`
 
-1. Unique identifier for calculation input: integer, **id** type 
-2. Multi language description in enum `descriptor`
+1. Unique identifier for calculation input: integer, **id** type  
+2. Multi language description in enum `descriptor`  
 3. Properties and business logic:  
-  a. `permittedForStorageType`: describes for wich storage type input is permitted in calculation request
+  a. `permittedForStorageType`: describes for wich storage type input is permitted in calculation request  
   b. `explanation`: gives short explanation of the cover for better understanding
 
 ```yaml
