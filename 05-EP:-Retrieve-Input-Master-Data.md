@@ -1,5 +1,5 @@
 # Input Master Data Explained
-Where input type from calculation request body is specified as **id** or **code** (see Object Structure Descriptions in [Calculate a Planning Balance](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/03-EP:-Calculate-a-Planning-Balance)), information is based on NaeBi-Service master data (NMD). NMD are arrays containing a unique identifier, standing for an entry. This unique identifier is either a **number** (id) or a **string** (code). 
+NaeBi-Service master data (NMD) can be retrieved by using GET-endpoints described in the [openAPI-documentation](https://rf-vp.agate.ch/digiflux/naebi/naebiservice-backend/q/openapi?format=json).  Where input type from calculation request body is specified as **id** or **code** (see Object Structure Descriptions in [Calculate a Planning Balance](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/03-EP:-Calculate-a-Planning-Balance)), information is based on NMD. NMD are arrays containing a unique identifier, standing for an entry. This unique identifier is either a **number** (id) or a **string** (code). 
 
 ## Purpose of Input Master Data
 1. Providing input data for defined **id** or **code** inputs in calculation request body
