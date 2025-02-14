@@ -1,6 +1,11 @@
 # Input Master Data Explained
 Where input type from calculation request body is specified as **id** or **code** (see Object Structure Descriptions in [Calculate a Planning Balance](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/03-EP:-Calculate-a-Planning-Balance)), information is based on NaeBi-Service master data (NMD). NMD are arrays containing a unique identifier, standing for an entry. This unique identifier is either a **number** (id) or a **string** (code). 
 
+## Purpose of Input Master Data
+1. Providing input data for defined **id** or **code** inputs in calculation request body
+2. Providing multi language description for Frontend display 
+3. Providing detailed information of data for better understanding of business logic
+
 ## Source of Master Data
 NMD is based on the following sources:
 - [Agrammon](https://agrammon.ch/), an ammonia calculation method used for standardized swiss wide evaluation of ammonia emission in farming.
@@ -15,6 +20,9 @@ NMD is based on the following sources:
 Wherever available, NMD has been formatted to the existing eCH standards. 
 
 ## Examples of Input Master Data
+
+### Example 1
+
 Example for NMB with **code** type as unique identifier: `typesofmanurerecyclingproduct`
 In this example, the unique identifier is the string `typeOfManureRecyclingProduct`, which is used as calculation input (See array below).
 
@@ -89,6 +97,8 @@ In this example, the unique identifier is the string `typeOfManureRecyclingProdu
 ]
 
 ```
+
+### Example 2
 
 Example for NMB with **id** type as unique identifier: `covers`
 In this example, the unique identifier is the attribute `id`, which is used as calculation input for the objects [`slurryTank`](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/03-EP:-Calculate-a-Planning-Balance#nutrientCyclestorageslurryTank) and [`manurePit`](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/03-EP:-Calculate-a-Planning-Balance#nutrientCyclestoragemanurePit)
