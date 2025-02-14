@@ -1,5 +1,5 @@
 # Input Master Data Explained
-Where input type from calculation request body is specified as **id** or **code** (see Object Structure Descriptions in [Calculate a Planning Balance](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/03-EP:-Calculate-a-Planning-Balance)), information is based on NaeBi-Service master data (NMD). NMD are lists containing a unique identifier, standing for an entry. This unique identifier is either a **number** (id) or a **string** (code). 
+Where input type from calculation request body is specified as **id** or **code** (see Object Structure Descriptions in [Calculate a Planning Balance](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/03-EP:-Calculate-a-Planning-Balance)), information is based on NaeBi-Service master data (NMD). NMD are arrays containing a unique identifier, standing for an entry. This unique identifier is either a **number** (id) or a **string** (code). 
 
 ## Source of Master Data
 NMD is based on the following sources:
@@ -16,6 +16,7 @@ Wherever available, NMD has been formatted to the existing eCH standards.
 
 ## Examples of Input Master Data
 Example for NMB with **code** type as unique identifier: `typesofmanurerecyclingproduct`
+In this example, the unique identifier is the string `typeOfManureRecyclingProduct`, which is used as calculation input (See array below).
 
 ```yaml
 [{
@@ -87,8 +88,85 @@ Example for NMB with **code** type as unique identifier: `typesofmanurerecycling
     }
 ]
 
+```
+
+Example for NMB with **id** type as unique identifier: `covers`
+In this example, the unique identifier is the attribute `id`, which is used as calculation input for the objects [`slurryTank`](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/03-EP:-Calculate-a-Planning-Balance#nutrientCyclestorageslurryTank) and [`manurePit`](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/03-EP:-Calculate-a-Planning-Balance#nutrientCyclestoragemanurePit)
+
+```yaml
+[{
+        "descriptor": {
+            "designation_deu": "Keine Abdeckung",
+            "designation_eng": "Keine Abdeckung",
+            "designation_fra": "Keine Abdeckung",
+            "designation_ita": "Keine Abdeckung"
+        },
+        "explanation": "",
+        "id": 1,
+        "permittedForStorageType": ["SLURRY_TANK", "MANURE_PIT"]
+    }, {
+        "descriptor": {
+            "designation_deu": "Fest (Beton, Holz)",
+            "designation_eng": "Fest (Beton, Holz)",
+            "designation_fra": "Fest (Beton, Holz)",
+            "designation_ita": "Fest (Beton, Holz)"
+        },
+        "explanation": "",
+        "id": 2,
+        "permittedForStorageType": ["SLURRY_TANK"]
+    }, {
+        "descriptor": {
+            "designation_deu": "Perforiert",
+            "designation_eng": "Perforiert",
+            "designation_fra": "Perforiert",
+            "designation_ita": "Perforiert"
+        },
+        "explanation": "",
+        "id": 3,
+        "permittedForStorageType": ["SLURRY_TANK"],
+        "yardFloorType": "YRD_FLOOR_PERFORATED"
+    }, {
+        "descriptor": {
+            "designation_deu": "Folien / Folienzelt",
+            "designation_eng": "Folien / Folienzelt",
+            "designation_fra": "Folien / Folienzelt",
+            "designation_ita": "Folien / Folienzelt"
+        },
+        "explanation": "",
+        "id": 4,
+        "permittedForStorageType": ["SLURRY_TANK"]
+    }, {
+        "descriptor": {
+            "designation_deu": "Schwimmfolie",
+            "designation_eng": "Schwimmfolie",
+            "designation_fra": "Schwimmfolie",
+            "designation_ita": "Schwimmfolie"
+        },
+        "explanation": "",
+        "id": 5,
+        "permittedForStorageType": ["SLURRY_TANK"]
+    }, {
+        "descriptor": {
+            "designation_deu": "Natürliche Schwimmschicht",
+            "designation_eng": "Natürliche Schwimmschicht",
+            "designation_fra": "Natürliche Schwimmschicht",
+            "designation_ita": "Natürliche Schwimmschicht"
+        },
+        "explanation": "",
+        "id": 6,
+        "permittedForStorageType": ["SLURRY_TANK"]
+    }, {
+        "descriptor": {
+            "designation_deu": "Abdeckung vorhanden",
+            "designation_eng": "Abdeckung vorhanden",
+            "designation_fra": "Abdeckung vorhanden",
+            "designation_ita": "Abdeckung vorhanden"
+        },
+        "explanation": "Als Abdeckung gilt eine feste Abdeckung, im Sinne eines geschlossenen Behälters oder eine andere Abdeckung wie z.B. eine Folie.Abdeckungen, welche den Luftaustausch zwischen der Oberfläche des Mistlagers und der Umgebungsluft unterbinden, wie z.B. ein geschlossener Behälter oder eine andere Abdeckung wie eine reissfeste Folie.",
+        "id": 7,
+        "permittedForStorageType": ["MANURE_PIT"]
+    }
+]
+
 
 ```
-In this example, the unique identifier is the string `typeOfManureRecyclingProduct`, which is used as calculation input.
-
-Example for NMB with id **type** as unique identifier:
