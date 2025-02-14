@@ -22,9 +22,14 @@ Wherever available, NMD has been formatted to the existing eCH standards.
 ## Examples of Input Master Data
 
 ### Example 1
+`typesofmanurerecyclingproduct`
 
-Example for NMB with **code** type as unique identifier: `typesofmanurerecyclingproduct`
-In this example, the unique identifier is the string `typeOfManureRecyclingProduct`, which is used as calculation input (See array below).
+1. Unique identifier for calculation input: string `typeOfManureRecyclingProduct`, **code** type 
+2. Multi language description in enum `descriptor`
+3. Properties and business logic:  
+  a. `matterState`: the matter state of the product
+  b. `productFamilyType`: the product family of the product
+  b. `manureRecyclingProductCategory`: the manure recycling product category of the product
 
 ```yaml
 [{
@@ -97,11 +102,17 @@ In this example, the unique identifier is the string `typeOfManureRecyclingProdu
 ]
 
 ```
+In this example, the unique identifier is the attribute `typeOfManureRecyclingProduct`, which is used as calculation input for instance for the objects [`supply`](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/03-EP:-Calculate-a-Planning-Balance#nutrientCyclefarmManureTradingsupply) and [`dispense`](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/03-EP:-Calculate-a-Planning-Balance#nutrientCyclefarmManureTradingdispense).
 
 ### Example 2
 
-Example for NMB with **id** type as unique identifier: `covers`
-In this example, the unique identifier is the attribute `id`, which is used as calculation input for the objects [`slurryTank`](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/03-EP:-Calculate-a-Planning-Balance#nutrientCyclestorageslurryTank) and [`manurePit`](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/03-EP:-Calculate-a-Planning-Balance#nutrientCyclestoragemanurePit)
+`covers`
+
+1. Unique identifier for calculation input: integer, **id** type 
+2. Multi language description in enum `descriptor`
+3. Properties and business logic:  
+  a. `permittedForStorageType`: describes for wich storage type input is permitted in calculation request
+  b. `explanation`: gives short explanation of the cover for better understanding
 
 ```yaml
 [{
@@ -180,3 +191,4 @@ In this example, the unique identifier is the attribute `id`, which is used as c
 
 
 ```
+In this example, the unique identifier is the attribute `id`, which is used as calculation input for the objects [`slurryTank`](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/03-EP:-Calculate-a-Planning-Balance#nutrientCyclestorageslurryTank) and [`manurePit`](https://github.com/blw-ofag-ufag/NaeBi-Service/wiki/03-EP:-Calculate-a-Planning-Balance#nutrientCyclestoragemanurePit).
