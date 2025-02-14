@@ -24,6 +24,6 @@ The request, identically to the planning balance calculation, is divided in `nut
 
 ### Input difference between controlling balance and planning balance
 The main difference in request body between controlling balance and planning balance lays within the permitted input fileds:
-* All input fields with the prefix `temp` are forbidden for calculating a controlling balance
+* All input fields with the prefix `temp` are ignored for calculating a controlling balance
 * The input field `generateReport` is ignored, as with every calculation of a controlling balance a PDF is generated for each module separately
-* generateFacilitySpecificSlurryProduct & generateFacilitySpecificSlurryProduct are forbidden to be set to true. With controlling balance facility specific product can't be generated.
+* `generateFacilitySpecificSlurryProduct` & `generateFacilitySpecificSlurryProduct` are forbidden to be set to true. With controlling balance facility specific product can't be generated. Given this, declaration of objects `manurePit` and `slurryTank` are not permitted for a controlling balance. 
