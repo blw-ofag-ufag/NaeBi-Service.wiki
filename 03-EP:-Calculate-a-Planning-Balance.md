@@ -1485,6 +1485,9 @@ Nutrient results showing accumulation and emission of nutrients along the chrono
                     "substance": "string"
                 }
             ]
+            "report": "string",
+            "version": "string",
+            "creationDateTime": "yyyy:mm:ddhh:mm:ss"
         }
 ```
 **`quantity` vs. `quantityCorrected`**
@@ -1877,75 +1880,60 @@ The object `fieldCultivation` inside `nutrientBalance` depicts nutrient requirem
 **JSON Object Structure (Expanded)**
 
 ```yaml
-        "fieldCultivation": {
-            "tempFertilizableAreaSize": 0,
-            "tempExtensiveMeadowAreaSize": 0,
-            "tempLessIntenseMeadowAreaSize": 0,
-            "tempNutrientTransferUnfertilizedCultivation ": {
-                "quantity": 0,
-                "substance": "string"
-            },
-            "tempNutrientRequirement": [{
-                    "quantity": 0,
-                    "substance": "string"
-                }
-            ],
-            "buildingZoneAreaSize": 0,
-            "outdoorVegetableMainCropAreaSize": 0,
-            "indoorVegetableMainCropAreaSize": 0,
-            "fodderCropland": [{
-                    "agronomicCropCategory": "string",
-                    "userSpecificPlantName": "string",
-                    "isMainCrop": true,
-                    "areaSize": 0,
-                    "yieldPerSquareMeasure": 0,
-                    "fieldName": "string",
-                    "calculateYieldThroughFodderBalance": true
-                }
-            ],
-            "arableLand": [{
-                    "agronomicCropCategory": "string",
-                    "userSpecificPlantName": "string",
-                    "isMainCrop": true,
-                    "areaSize": 0,
-                    "yieldPerSquareMeasure": 0,
-                    "hasLongTermYieldDivergence": true,
-                    "ingredientCorrection": [{
-                            "proportion": 0,
-                            "substance": "string"
-                        }
-                    ]
-                }
-            ],
-            "special": [{
-                    "agronomicCropCategory": "string",
-                    "userSpecificPlantName": "string",
-                    "isMainCrop": true,
-                    "areaSize": 0,
-                    "yieldPerSquareMeasure": 0,
-                    "ingredientCorrection": [{
-                            "proportion": 0,
-                            "substance": "string"
-                        }
-                    ]
-                }
-            ]
-        },
+            "fieldCultivation": {
+                "requirementPerCultivationCategory": [{
+                        "cultivationCategory": "string",
+                        "requirement": [{
+                                "quantity": 0,
+                                "unit": "string",
+                                "substance": "string"
+                            }
+                        ]
+                    }
+                ],
+                "requirementPerAgronomicCropCategory": [{
+                        "isMainCrop": true,
+                        "agronomicCropCategory": "string",
+                        "fieldName": "string",
+                        "requirement": [{
+                                "quantity": 0,
+                                "unit": "string",
+                                "substance": "string"
+                            }
+                        ]
+                    }
+                ],
+                "nutrientTransferUnfertilizedCultivation": [{
+                        "quantity": 0,
+                        "unit": "string",
+                        "substance": "string"
+                    }
+                ],
+                "totalRequirement": [{
+                        "requirement": [{
+                                "quantity": 0,
+                                "unit": "string",
+                                "substance": "string"
+                            }
+                        ]
+                    }
+                ]
+            }
 ```
 
 For this purpose results are divided into the following objects:
 
-##### `nutrientCycle.nutrientBalance.fieldCultivation.requirementPerCultivationCategory`
-Depicts the nutrients required per cultivation. Results are shown per `cultivationCategory` and `cultivationType`.
+##### `nutrientCycle.nutrientBalance.fieldCultivation.requirementPerAgronomicCropCategory`
+Depicts the nutrients required per cultivation. Results are shown per `agronomicCropCategory`.
 
 ##### `nutrientCycle.nutrientBalance.fieldCultivation.requirementPerCultivationCategory`
-Depicts the nutrients required per cultivation. Results are shown per `agronomicCropCategory` and `cultivationType`.
+Depicts the nutrients required per cultivation. Results are shown per `cultivationCategory`.
 
 ##### `nutrientCycle.nutrientBalance.fieldCultivation.nutrientTransferUnfertilizedCultivation`
 Depicts the nutrients being transferred within the farm as a result of non fertilisable cultivation being present.
 
-##### `nutrientCycle.nutrientBalance.fieldCultivation.nutrientTransferUnfertilizedCultivation`
-Summation of results. Depicts total nutrient requirement for all the main crops belonging to the farm. Results are used for the final nutrient balance calculation (`nutrientCycle.nutrientBalance.totalBalance`).
+##### `nutrientCycle.nutrientBalance.fieldCultivation.totalRequirement`
+Summation of results. Depicts total nutrient requirement for all cultivations. Results are used for the final nutrient balance calculation (`nutrientCycle.nutrientBalance.totalBalance`).
 
 
 #### `nutrientCycle.nutrientBalance.totalEmissionFarm`
@@ -2109,30 +2097,11 @@ Shows the final results of fodder balance calculation. The result is a balance c
 
 ```yaml
         "fieldCultivation": {
+            "ferzilizableAreaSize": 0,
+            "slurrySpreadingAreaSize": 0,
             "areaAndYieldPerCultivationCategory": [{
-                    "cultivationCategory": "string",
-                    "areaAndYieldPerAgronomicCropCategory": [{
-                            "agronomicCropCategory": "string",
-                            "areaSize": 0,
-                            "yieldPerSquareMeasure": 0,
-                            "effectiveYield": 0,
-                            "cultivationType": "string",
-                            "isNutrientPoorFodder": true,
-                            "fieldName": "string"
-                        }
-                    ],
-                    "areaAreaAndYieldPerCultivationType": [{
-                            "areaSize": 0,
-                            "effectiveYield": 0,
-                            "cultivationType": "string"
-                        }
-                    ]
-                }
-            ],
-            "totalAreaAreaAndYieldMainCrop": {
-                "areaSize": 0,
-                "effectiveYield": 0
-            }
+            "areaPerSubCategory": {
+            "totalAgriculturalLandAreaSize": 0
         }
 ```
 
@@ -2154,36 +2123,53 @@ The object `areaAndYieldPerCultivationCategory` inside `fieldCultivation` depict
                             "areaSize": 0,
                             "yieldPerSquareMeasure": 0,
                             "effectiveYield": 0,
-                            "cultivationType": "string",
+                            "isMainCrop": true,
                             "isNutrientPoorFodder": true,
                             "fieldName": "string"
                         }
                     ],
-                    "areaAreaAndYieldPerCultivationType": [{
+                    "areaPerCultivationType": [{
                             "areaSize": 0,
-                            "effectiveYield": 0,
-                            "cultivationType": "string"
+                            "isMainCrop": true
                         }
-                    ]
+                    ],
+                    "totalAreaAndYield": {
+                        "areaSize": 0,
+                        "effectiveYield": 0
+                    }
                 }
-            ],
+            ]
 ```
 
 For this purpose results are divided into the following objects:
 
 ##### `nutrientCycle.fieldCultivation.areaAndYieldPerCultivationCategory.areaAndYieldPerAgronomicCropCategory`
-Depicts detailed yield and area information. Results are shown per `agronomicCropCategory` and `cultivationType`.
+Depicts detailed yield and area information. Results are shown per `agronomicCropCategory`.
 
-##### `nutrientCycle.fieldCultivation.areaAndYieldPerCultivationCategory.areaAreaAndYieldPerCultivationType`
-Depicts summarized area information. Results are shown per `cultivationType`. The result is a summation of the results of the objects:
+##### `nutrientCycle.fieldCultivation.areaAndYieldPerCultivationCategory.areaPerCultivationType`
+Depicts summarized area information for all cultivations within the same `cultivationCategory`, as well as declared `outdoorVegetableMainCropAreaSize` and `indoorVegetableMainCropAreaSize` (if applicable to `cultivationCategory`). Results are shown per `isMainCrop`. The result is a summation of the results of the objects:
 * `nutrientCycle.fieldCultivation.areaAndYieldPerCultivationCategory.areaAndYieldPerAgronomicCropCategory`
 
-#### `nutrientCycle.fieldCultivation.totalAreaAreaAndYieldMainCrop` 
-Depicts summarized area information for cultivation labelled as main cultivation. The result is a summation of the results of the objects:
+##### `nutrientCycle.fieldCultivation.areaAndYieldPerCultivationCategory.totalAreaAndYield` 
+Depicts summarized area information for all cultivation within the same `cultivationCategory`, as well as declared `outdoorVegetableMainCropAreaSize` and `indoorVegetableMainCropAreaSize` (if applicable to `cultivationCategory`). The result is a summation of the results of the objects:
+* `nutrientCycle.fieldCultivation.areaAndYieldPerCultivationCategory.areaAndYieldPerAgronomicCropCategory`
+
+#### `nutrientCycle.fieldCultivation.areaPerSubCategory` 
+Depicts summarized area information for all cultivation, as well as declared `outdoorVegetableMainCropAreaSize` and `indoorVegetableMainCropAreaSize`. Results are shown per `cultivationSubCategory` and per `isMainCrop`. The result is a summation of the results of the objects:
+* `nutrientCycle.fieldCultivation.areaAndYieldPerCultivationCategory.areaAndYieldPerAgronomicCropCategory`
+
+#### `nutrientCycle.fieldCultivation.totalAgriculturalLandAreaSize` 
+Depicts summarized area information for all cultivation with `isMainCrop` = true, as well as declared `outdoorVegetableMainCropAreaSize` and `indoorVegetableMainCropAreaSize`. The result is a summation of the results of the objects:
 * `nutrientCycle.fieldCultivation.areaAndYieldPerCultivationCategory.areaAreaAndYieldPerCultivationType`
 
 ### `nutrientCycle.report`
 Depicts result of SuiBi calculation in Base64 encoded PDF. This file includes results and input relevant for enforcement to control SuiBi.
+
+### `nutrientCycle.version`
+Depicts version of NaeBi/SuiBi used for calculation.
+
+### `nutrientCycle.creationDateTime`
+Depicts datetime of calculation in ISO 8601-format.
 
 ### `additionalModules.impex(Result)`
 `impex` shows nutrient accumulation results of the additional module calculating import export balance per `impexCategory`.
@@ -2222,7 +2208,9 @@ Depicts result of SuiBi calculation in Base64 encoded PDF. This file includes re
                         ]
                     }
                 ],
-                "report: "string"
+                "report": "string",
+                "version": "string",
+                "creationDateTime": "yyyy:mm:ddhh:mm:ss"
             }
         ],
 ```
@@ -2577,6 +2565,12 @@ The object `totalBalanceSharePerAnimal` inside `impex` depicts import export nut
 #### `additionalModules.impex.report`
 Depicts result of IMPEX calculation in Base64 encoded PDF. This file includes results and input relevant for enforcement to control IMPEX.
 
+#### `additionalModules.impex.version`
+Depicts version of NaeBi/SuiBi used for calculation.
+
+#### `additionalModules.impex.creationDateTime`
+Depicts datetime of calculation in ISO 8601-format.
+
 ### `additionalModules.linearCorrection(Result)`
 `linearCorrection` shows nutrient accumulation results of the additional module calculating linear correction per `animalCategoryPRIF`.
 
@@ -2600,7 +2594,9 @@ Depicts result of IMPEX calculation in Base64 encoded PDF. This file includes re
             ],
             "totalBalancePerProduct": [{
             "totalBalance": [{
-            "report: "string"
+            "report": "string",
+            "version": "string",
+            "creationDateTime": "yyyy:mm:ddhh:mm:ss"
         }
 ```
 
@@ -2697,3 +2693,9 @@ The object `nutrientAccumulation` depicts total excretion of animals calculated 
 
 #### `additionalModules.linearCorrection.report`
 Depicts result of LC-calculation in Base64 encoded PDF. This file includes results and input relevant for enforcement to control LC.
+
+#### `additionalModules.linearCorrection.version`
+Depicts version of NaeBi/SuiBi used for calculation.
+
+#### `additionalModules.linearCorrection.creationDateTime`
+Depicts datetime of calculation in ISO 8601-format.
