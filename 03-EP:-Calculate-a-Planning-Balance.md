@@ -928,10 +928,10 @@ See [`fieldCultivation.fodderCropland`](#nutrientCyclefieldCultivationfodderCrop
 
 ##### `nutrientCycle.fieldCultivation.arableLand.requirementCorrection`
 
-| name         | type         | description                                                                                                                            | dependency |
-|--------------|--------------|----------------------------------------------------------------------------------------------------------------------------------------|------------|
-| `proportion` | string(code) | Proportion of correction of   declared substance requirement in percent. 100 = no correction. >100 =   augmentation <100 = diminuation | none       |
-| `substance`  | boolean      | Substance for requirement   correction.                                                                                                | none       |
+| name         | type          | description                                                                                                                            | dependency |
+|--------------|---------------|----------------------------------------------------------------------------------------------------------------------------------------|------------|
+| `proportion` | number(float) | Proportion of correction of   declared substance requirement in percent. 100 = no correction. >100 =   augmentation <100 = diminuation | none       |
+| `substance`  | string(code)  | Substance for requirement   correction.                                                                                                | none       |
 
 ##### `nutrientCycle.fieldCultivation.special.requirementCorrection`
 See [`fieldCultivation.arableLand.requirementCorrection`](#nutrientCyclefieldCultivationarableLandrequirementCorrection)
