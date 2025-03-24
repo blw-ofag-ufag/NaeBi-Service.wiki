@@ -846,18 +846,6 @@ The object `fieldCultivation` inside `nutrientCycle` is used to percieve informa
                     "substance": "string"
                 }
             ],
-            "feedingOfCropHarvest": [{
-                    "agronomicCropCategory": 0,
-                    "userSpecificPlantName": "string",
-                    "effectiveYield": 0
-                }
-            ],
-            "dispenseOfCropHarvest": [{
-                    "agronomicCropCategory": 0,
-                    "userSpecificPlantName": "string",
-                    "effectiveYield": 0
-                }
-            ],
             "buildingZoneAreaSize": 0,
             "outdoorVegetableMainCropAreaSize": 0,
             "indoorVegetableMainCropAreaSize": 0,
