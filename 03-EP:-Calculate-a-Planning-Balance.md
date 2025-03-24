@@ -866,7 +866,7 @@ The object `fieldCultivation` inside `nutrientCycle` is used to percieve informa
                     "areaSize": 0,
                     "yieldPerSquareMeasure": 0,
                     "hasLongTermYieldDivergence": true,
-                    "ingredientCorrection": [{
+                    "requirementCorrection": [{
                             "proportion": 0,
                             "substance": "string"
                         }
@@ -879,7 +879,7 @@ The object `fieldCultivation` inside `nutrientCycle` is used to percieve informa
                     "isMainCrop": true,
                     "areaSize": 0,
                     "yieldPerSquareMeasure": 0,
-                    "ingredientCorrection": [{
+                    "requirementCorrection": [{
                             "proportion": 0,
                             "substance": "string"
                         }
@@ -894,6 +894,8 @@ The object `fieldCultivation` inside `nutrientCycle` is used to percieve informa
 | name                                                             | type          | description                                                                                                                                                | dependency |
 |------------------------------------------------------------------|---------------|------------------------------------------------------------------------------------------------------------------------------------------------------------|------------|
 | `buildingZoneAreaSize`                                           | number(float) | Percentage storage loss for   fodder balance calculation.                                                                                                  | none       |
+| `outdoorVegetableMainCropAreaSize`                               | number(float) | Total area of outdoor vegeable   main crop in m2                                                                                                           | none       |
+| `indoorVegetableMainCropAreaSize`                                | number(float) | Total area of indoor vegeable   main crop in m3                                                                                                            | none       |
 | [`fodderCropland`](#nutrientCyclefieldCultivationfodderCropland) | array         | Object fodder cropland input for   cultivations of the category fodder cropland. For each   `agronomicCropCategory` one object needs to be decleared.      | none       |
 | [`arableLand`](#nutrientCyclefieldCultivationarableLand)         | array         | Object fodder cropland input for   cultivations of the category arable land. For each `agronomicCropCategory`   one object needs to be decleared.          | none       |
 | [`special`](#nutrientCyclefieldCultivationspecial)               | array         | Object fodder cropland input for   cultivations of the category special cultivations. For each   `agronomicCropCategory` one object needs to be decleared. | none       |
@@ -909,21 +911,32 @@ Inputs inside request object may influence results of the following response obj
 
 **Object Structure Description**
 
-| name                                 | type          | description                                                                                                                                                                                                                                                                                                                         | dependency |
-|--------------------------------------|---------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------|
-| `agronomicCropCategory`              | string(code)  | Category of agronimic   cultivation. Only cultivation categories belonging to the cateroy of the   object allowed.                                                                                                                                                                                                                  | none       |
-| `cultivationType`                    | number(id)    | Type of cultivation usage.   Depending on input, declared `agronomicCropCategory` is used for nutrient   balance calculation and `areaSize` is included in main crop area.                                                                                                                                                          | none       |
-| `fieldName`                          | string        | Name given to the small-scale   part of the total area of all cultivations specifically for the   `agronomicCropCategory`. Only allowed for object `fodderCropland`                                                                                                                                                                 | none       |
-| `areaSize`                           | number(float) | Size of declared   `agronomicCropCategory` Area in square meters.                                                                                                                                                                                                                                                                   | none       |
-| `calculateYieldThroughFodderBalance` | boolean       | If set to true, yield is   automatically set to the rest amount of fodder yield necessary to cover   animal fodder consumption. The value is calculated using   `requiredEffectiveYieldFromFodderCropland.totalBalance.quantity` and   `totalEffectiveYieldFromFodderCropland.quantity`. Only allowed for object   `fodderCropland` | none       |
-| `yieldPerSquareMeasure`              | number(float) | Yield of declared   `agronomicCropCategory` in kilograms per square meters. Input is only allowed   if nutrition requirement form `agronomicCropCategory` is calculated via   `yieldPerSquareMeasure`.                                                                                                                              | none       |
-| `hasLongTermYieldDivergence`         | boolean       | If yield is above/below the   standard yield. Set true if average yields of the declared   `agronomicCropCategory` of last 3 years are above or below the standard   yield. Only allowed for object `arableLand`                                                                                                                    | none       |
+| name                                                                                  | type          | description                                                                                                                                                                                                                                                                                                                         | dependency              |
+|---------------------------------------------------------------------------------------|---------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------|
+| `agronomicCropCategory`                                                               | string(code)  | Category of agronimic   cultivation. Only cultivation categories belonging to the cateroy of the   object allowed.                                                                                                                                                                                                                  | none                    |
+| `isMainCrop`                                                                          | boolean       | Type of cultivation usage.   Depending on input, declared `agronomicCropCategory` is used for main crop   area calculation. Must be declared for every `agronomicCropCategory` but   outdoor vegetable cultivations.                                                                                                                | `agronomicCropCategory` |
+| `userSpecificPlantName`                                                               | string        | Specific plant name declaration.   Only mandatory for    `agronomicCropCategory` belonging to viniculture.                                                                                                                                                                                                                          | `agronomicCropCategory` |
+| `fieldName`                                                                           | string        | Name given to the small-scale   part of the total area of all cultivations specifically for the   `agronomicCropCategory`. Only allowed for object `fodderCropland`                                                                                                                                                                 | none                    |
+| `areaSize`                                                                            | number(float) | Size of declared   `agronomicCropCategory` Area in square meters.                                                                                                                                                                                                                                                                   | none                    |
+| `calculateYieldThroughFodderBalance`                                                  | boolean       | If set to true, yield is   automatically set to the rest amount of fodder yield necessary to cover   animal fodder consumption. The value is calculated using   `requiredEffectiveYieldFromFodderCropland.totalBalance.quantity` and   `totalEffectiveYieldFromFodderCropland.quantity`. Only allowed for object   `fodderCropland` | none                    |
+| `yieldPerSquareMeasure`                                                               | number(float) | Yield of declared   `agronomicCropCategory` in kilograms per square meters. Input is only allowed   if nutrition requirement form `agronomicCropCategory` is calculated via   `yieldPerSquareMeasure`.                                                                                                                              | none                    |
+| `hasLongTermYieldDivergence`                                                          | boolean       | If yield is above/below the   standard yield. Set true if average yields of the declared   `agronomicCropCategory` of last 3 years are above or below the standard   yield. Only allowed for object `arableLand`                                                                                                                    | none                    |
+| [`requirementCorrection`](#nutrientCyclefieldCultivationspecialrequirementCorrection) | array         | Object for correction of   nutrients based on soil measurement. Input only allowed for specific   `agronomicCropCategory`                                                                                                                                                                                                           | `agronomicCropCategory` |
 
 ##### `nutrientCycle.fieldCultivation.arableLand`
 See [`fieldCultivation.fodderCropland`](#nutrientCyclefieldCultivationfodderCropland)
 
-##### `nutrientCycle.fieldCultivation.special`
-See [`fieldCultivation.fodderCropland`](#nutrientCyclefieldCultivationfodderCropland)
+##### `nutrientCycle.fieldCultivation.arableLand.requirementCorrection`
+
+| name         | type         | description                                                                                                                            | dependency |
+|--------------|--------------|----------------------------------------------------------------------------------------------------------------------------------------|------------|
+| `proportion` | string(code) | Proportion of correction of   declared substance requirement in percent. 100 = no correction. >100 =   augmentation <100 = diminuation | none       |
+| `substance`  | boolean      | Substance for requirement   correction.                                                                                                | none       |
+
+##### `nutrientCycle.fieldCultivation.special.requirementCorrection`
+See [`fieldCultivation.arableLand.requirementCorrection`](#nutrientCyclefieldCultivationarableLandrequirementCorrection)
+
+##### `nutrientCycle.fieldCultivation.arableLand.requirementCorrection`
 
 ### `additionalModules`
 
