@@ -1484,7 +1484,7 @@ Nutrient results showing accumulation and emission of nutrients along the chrono
                     "unit": "string",
                     "substance": "string"
                 }
-            ]
+            ],
             "report": "string",
             "version": "string",
             "creationDateTime": "yyyy:mm:ddhh:mm:ss"
