@@ -1837,46 +1837,60 @@ The object `fieldCultivation` inside `nutrientBalance` depicts nutrient requirem
 **JSON Object Structure (Expanded)**
 
 ```yaml
-            "fieldCultivation": {
-                "requirementPerCultivationCategory": [{
-                        "cultivationType": "string",
-                        "cultivationCategory": "string",
-                        "requirement": [{
-                                "quantity": 0,
-                                "unit": "string",
-                                "substance": "string"
-                            }
-                        ]
-                    }
-                ],
-                "requirementPerAgronomicCropCategory": [{
-                        "cultivationType": "string",
-                        "agronomicCropCategory": "string",
-                        "fieldName": "string",
-                        "requirement": [{
-                                "quantity": 0,
-                                "unit": "string",
-                                "substance": "string"
-                            }
-                        ]
-                    }
-                ],
-                "nutrientTransferUnfertilizedCultivation": [{
-                        "quantity": 0,
-                        "unit": "string",
-                        "substance": "string"
-                    }
-                ],
-                "totalRequirement": [{
-                        "requirement": [{
-                                "quantity": 0,
-                                "unit": "string",
-                                "substance": "string"
-                            }
-                        ]
-                    }
-                ]
-            }
+        "fieldCultivation": {
+            "tempFertilizableAreaSize": 0,
+            "tempExtensiveMeadowAreaSize": 0,
+            "tempLessIntenseMeadowAreaSize": 0,
+            "tempNutrientTransferUnfertilizedCultivation ": {
+                "quantity": 0,
+                "substance": "string"
+            },
+            "tempNutrientRequirement": [{
+                    "quantity": 0,
+                    "substance": "string"
+                }
+            ],
+            "buildingZoneAreaSize": 0,
+            "outdoorVegetableMainCropAreaSize": 0,
+            "indoorVegetableMainCropAreaSize": 0,
+            "fodderCropland": [{
+                    "agronomicCropCategory": "string",
+                    "userSpecificPlantName": "string",
+                    "isMainCrop": true,
+                    "areaSize": 0,
+                    "yieldPerSquareMeasure": 0,
+                    "fieldName": "string",
+                    "calculateYieldThroughFodderBalance": true
+                }
+            ],
+            "arableLand": [{
+                    "agronomicCropCategory": "string",
+                    "userSpecificPlantName": "string",
+                    "isMainCrop": true,
+                    "areaSize": 0,
+                    "yieldPerSquareMeasure": 0,
+                    "hasLongTermYieldDivergence": true,
+                    "ingredientCorrection": [{
+                            "proportion": 0,
+                            "substance": "string"
+                        }
+                    ]
+                }
+            ],
+            "special": [{
+                    "agronomicCropCategory": "string",
+                    "userSpecificPlantName": "string",
+                    "isMainCrop": true,
+                    "areaSize": 0,
+                    "yieldPerSquareMeasure": 0,
+                    "ingredientCorrection": [{
+                            "proportion": 0,
+                            "substance": "string"
+                        }
+                    ]
+                }
+            ]
+        },
 ```
 
 For this purpose results are divided into the following objects:
