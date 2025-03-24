@@ -834,29 +834,68 @@ The object `fieldCultivation` inside `nutrientCycle` is used to percieve informa
 
 ```yaml
         "fieldCultivation": {
+            "tempFertilizableAreaSize": 0,
+            "tempExtensiveMeadowAreaSize": 0,
+            "tempLessIntenseMeadowAreaSize": 0,
+            "tempNutrientTransferUnfertilizedCultivation ": {
+                "quantity": 0,
+                "substance": "string"
+            },
+            "tempNutrientRequirement": [{
+                    "quantity": 0,
+                    "substance": "string"
+                }
+            ],
+            "feedingOfCropHarvest": [{
+                    "agronomicCropCategory": 0,
+                    "userSpecificPlantName": "string",
+                    "effectiveYield": 0
+                }
+            ],
+            "dispenseOfCropHarvest": [{
+                    "agronomicCropCategory": 0,
+                    "userSpecificPlantName": "string",
+                    "effectiveYield": 0
+                }
+            ],
             "buildingZoneAreaSize": 0,
+            "outdoorVegetableMainCropAreaSize": 0,
+            "indoorVegetableMainCropAreaSize": 0,
             "fodderCropland": [{
                     "agronomicCropCategory": "string",
+                    "userSpecificPlantName": "string",
+                    "isMainCrop": true,
                     "areaSize": 0,
                     "yieldPerSquareMeasure": 0,
-                    "cultivationType": 0,
                     "fieldName": "string",
                     "calculateYieldThroughFodderBalance": true
                 }
             ],
             "arableLand": [{
                     "agronomicCropCategory": "string",
+                    "userSpecificPlantName": "string",
+                    "isMainCrop": true,
                     "areaSize": 0,
                     "yieldPerSquareMeasure": 0,
-                    "cultivationType": 0,
-                    "hasLongTermYieldDivergence": true
+                    "hasLongTermYieldDivergence": true,
+                    "ingredientCorrection": [{
+                            "proportion": 0,
+                            "substance": "string"
+                        }
+                    ]
                 }
             ],
             "special": [{
                     "agronomicCropCategory": "string",
+                    "userSpecificPlantName": "string",
+                    "isMainCrop": true,
                     "areaSize": 0,
-                    "cultivationType": 0,
-                    "yieldPerSquareMeasure": 0
+                    "yieldPerSquareMeasure": 0,
+                    "ingredientCorrection": [{
+                            "proportion": 0,
+                            "substance": "string"
+                        }
+                    ]
                 }
             ]
         }
