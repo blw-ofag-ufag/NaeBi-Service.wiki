@@ -537,7 +537,7 @@ See [`supply`](#nutrientCyclefarmManureTradingsupply)
 
 ##### `nutrientCycle.farmManureTrading.dispense.ingredient`
 
-See [`supply.ingretient`](#nutrientCyclefarmManureTradingsupplyingredient) |
+See [`supply.ingredient`](#nutrientCyclefarmManureTradingsupplyingredient) |
 
 #### `nutrientCycle.fieldSpreading`
 The object`fieldSpreading` inside `nutrientCycle ` is used to percieve informaiton regarding application of all fertiliser categories on the fields. Application of fertilisers such as recycling and mineral fertilisers can be declared inside the objects `recycling` and `fertiliser` respectively. Application characteristics of manure derived from `storage.manurePit` and non stored manure directly applied from `animalStock` or `farmManureTrading.supply` is percieved inside the object `fieldSpreading.manure`. Application characteristics of slurry derived from `storage.slurryPit` and non stored slurry directly applied from `farmManureTrading.supply` is percieved inside the object `fieldSpreading.slurry`.
