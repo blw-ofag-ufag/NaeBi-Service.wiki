@@ -243,7 +243,7 @@ Objects and arrays are linked with their respective structure description
 | name          | type          | description                                                                                                                                        | dependency                        | terminology (DE)                                      |
 |---------------|---------------|----------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------|-------------------------------------------------------|
 | `days`        | number(float) | Number of days per year spent on   pasture per `animalCategoryPRIF`. Cannot be empty, when hasGrazing is set   "true". Exceptions described below. | `hasGrazing` `animalCategoryPRIF` | Durchschnittliche jährliche Aufenthaltsdauer pro Tier |
-| `hoursPerDay` | number(float) | Hours per day spent on pasture   per `animalCategoryPRIF`. Cannot be empty, when hasGrazing is set   "true". Exceptions described below.           | `hasGrazing` `animalCategoryPRIF` | Durchschnittliche tägliche Aufenthaltsdauer pro Tier  |
+| `hoursPerDay` | number(float) | Hours per day spent on pasture   per `animalCategoryPRIF`. Cannot be empty, when hasGrazing is set   "true". Exceptions described below.           | `hasGrazing` `animalCategoryPRIF` | |
 
 
 **Impact on Calculation Results**  
