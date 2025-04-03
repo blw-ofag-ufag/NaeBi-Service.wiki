@@ -1291,6 +1291,7 @@ With the LC-module it is possible to calculate a non standardized nutrient excre
             "periodStartDate": "1111-11-11",
             "periodEndDate": "1111-11-11",
             "animalStock": [{
+                    "order": "string",
                     "animalCategoryPRIF": 0,
                     "livestockReportViaAnimalTracingOriginal": {
                         "quantityTotal": 0,
