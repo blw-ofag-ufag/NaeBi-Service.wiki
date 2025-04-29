@@ -169,10 +169,10 @@ Inputs inside request object may influence results of the following response obj
 
 **Object Structure Description**
 
-| name          | type          | description                                                           | dependency |
-|---------------|---------------|-----------------------------------------------------------------------|------------|
-| `quantity`    | number(float) | Number of   `animalCategoryPRIF`  according to   animal tracing.      | none       |
-| `durationSum` | number(id)    | Number of `animalCategoryPRIF`   in days according to animal tracing. | none       |
+| name          | type          | description                                                           | dependency | terminology (DE) |
+|---------------|---------------|-----------------------------------------------------------------------|------------|------------------|
+| `quantity`    | number(float) | Number of   `animalCategoryPRIF`  according to   animal tracing.      | none       | Tiertage         |
+| `durationSum` | number(id)    | Number of `animalCategoryPRIF`   in days according to animal tracing. | none       |                  |
 
 **Impact on Calculation Results**  
 Inputs inside request object may influence results of the following response objects:
@@ -187,10 +187,10 @@ Inputs inside request object may influence results of the following response obj
 
 **Object Structure Description**
 
-| name          | type          | description                                                                                             | dependency |
-|---------------|---------------|---------------------------------------------------------------------------------------------------------|------------|
-| `quantity`    | number(float) | Number of   `animalCategoryPRIF`  according to   animal tracing and after cantonal correction.          | none       |
-| `durationSum` | number(id)    | Number of   `animalCategoryPRIF`  in days according   to animal tracing and after cantonal correction.  | none       |
+| name          | type          | description                                                                                             | dependency | terminology (DE) |
+|---------------|---------------|---------------------------------------------------------------------------------------------------------|------------|------------------|
+| `quantity`    | number(float) | Number of   `animalCategoryPRIF`  according to   animal tracing and after cantonal correction.          | none       | Tiertage         |
+| `durationSum` | number(id)    | Number of   `animalCategoryPRIF`  in days according   to animal tracing and after cantonal correction.  | none       |                  |
 
 **Impact on Calculation Results**  
 Inputs inside request object may influence results of the following response objects:
@@ -205,10 +205,10 @@ Inputs inside request object may influence results of the following response obj
 
 **Object Structure Description**
 
-| name              | type          | description                                                                                                   | dependency |
-|-------------------|---------------|---------------------------------------------------------------------------------------------------------------|------------|
-| `averageQuantity` | number(float) | Total number of animals per   `animalCategoryPRIF` of all animal categories self declared.                    | none       |
-| `durationSum`     | number(id)    | Total stay per   `animalCategoryPRIF` and year on the farm in days for all animal categories   self declared. | none       |
+| name              | type          | description                                                                                                   | dependency | terminology (DE) |
+|-------------------|---------------|---------------------------------------------------------------------------------------------------------------|------------|------------------|
+| `averageQuantity` | number(float) | Total number of animals per   `animalCategoryPRIF` of all animal categories self declared.                    | none       | Tiertage         |
+| `durationSum`     | number(id)    | Total stay per   `animalCategoryPRIF` and year on the farm in days for all animal categories   self declared. | none       |                  |
 
 **Impact on Calculation Results**  
 Inputs inside request object may influence results of the following response objects:
@@ -1137,10 +1137,10 @@ See [`impex.animalStock.beginningInventory`](#additionalModulesimpexanimalStockb
 
 **Object Structure Description**
 
-| name                                                            | type  | description                                                                                       | dependency | terminology (DE)    |
-|-----------------------------------------------------------------|-------|---------------------------------------------------------------------------------------------------|------------|-----------|
-| [`supply`](#additionalModulesimpexanimalStocktradingsupply)     | array | Object supply input for supplied   animals. For each supply one object needs to be declared.      | none       | Zufuhren  |
-| [`dispense`](#additionalModulesimpexanimalStocktradingdispense) | array | Object dispense input for   dispensed animals. For each dispense one object needs to be declared. | none       | Wegfuhren |
+| name                                                            | type  | description                                                                                       | dependency            | terminology (DE) |
+|-----------------------------------------------------------------|-------|---------------------------------------------------------------------------------------------------|-----------------------|------------------|
+| [`supply`](#additionalModulesimpexanimalStocktradingsupply)     | array | Object supply input for supplied   animals. For each supply one object needs to be declared.      | `animalCategoryIMPEX` | Zufuhren         |
+| [`dispense`](#additionalModulesimpexanimalStocktradingdispense) | array | Object dispense input for   dispensed animals. For each dispense one object needs to be declared. | `animalCategoryIMPEX` | Wegfuhren        |
 
 ##### `additionalModules.impex.animalStock.trading.supply`
 
