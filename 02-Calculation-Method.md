@@ -67,10 +67,10 @@ While SuisseBilanz (SuiBi) corresponds to the calculation methodology, which is 
 ExBi and SuiBi calculation request are separated via different endpoints. Data input objects between ExBi and Suibi differ, as SuiBi methodology is a simplified version of ExBi methodology. Difference of available data input objects are described within the [openAPI documentation](https://rf-vp.agate.ch/digiflux/naebi/naebiservice-backend/q/openapi?format=json) of NaeBi-Service. Objects varying in SuiBi compared to ExBi are indicated by the suffix "SuiBi".
 
 e.g. ExBi
-> In order to calculate applied slurry onto the field it is necessary to give information regarding slurry dilution (`fieldSpreading.dilutionRatio`) and amount of slurry applied per ha (`fieldSpreading.quantity`). If slurry is either produced by declared `animalStock` or imported via declared `farmManureTrading.dispense` and the described parameters for slurry application are not declared <u>Slurry application on field will not be calculated</u>
+> In order to calculate applied slurry onto the field it is necessary to give information regarding slurry dilution (`fieldSpreading.dilutionRatio`) and amount of slurry applied per ha (`fieldSpreading.quantity`). If slurry is either produced by declared `animalStock` or imported via declared `farmManureTrading.supply` and the described parameters for slurry application are not declared <u>Slurry application on field will not be calculated</u>
 
 e.g. SuiBi
-> Inside SuiBi, the parameters slurry dilution (`fieldSpreading.dilutionRatio`) and amount of slurry applied per ha (`fieldSpreading.quantity`) are both set with default parameters. If slurry is either produced by declared `animalStock` or imported via declared `farmManureTrading.dispense` <u>Slurry application on field is calculated automatically via fixed default parameters</u> and does not require input of the described fields.
+> Inside SuiBi, the parameters slurry dilution (`fieldSpreading.dilutionRatio`) and amount of slurry applied per ha (`fieldSpreading.quantity`) are both set with default parameters. If slurry is either produced by declared `animalStock` or imported via declared `farmManureTrading.supply` <u>Slurry application on field is calculated automatically via fixed default parameters</u> and does not require input of the described fields.
 
 ## Difference between Planning Balance and Controlling Balance
 
