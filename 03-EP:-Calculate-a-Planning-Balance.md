@@ -61,22 +61,13 @@ The array `animalStock` inside `nutrientCycle ` is needed to percieve informaito
                 "order": "string",
                 "animalCategoryPRIF": 0,
                 "livestockReportViaAnimalTracingOriginal": {
-                    "quantityTotal": 0,
-                    "surveyFarmDetails": {
-                        "quantity": 0,
-                        "durationSum": 0
-                    }
+                    "durationSumTotalNutrientBalance": 0
                 },
                 "livestockReportedViaAnimalTracingFinal": {
-                    "quantityTotal": 0,
-                    "surveyFarmDetails": {
-                        "quantity": 0,
-                        "durationSum": 0
-                    }
+                    "durationSumTotalNutrientBalance": 0
                 },
                 "selfReportedLivestock": {
-                    "averageQuantity": 0,
-                    "durationSum": 0
+                    "averageQuantity": 0
                 },
                 "daysAbsent": 0,
                 "utilisation": 0,
@@ -169,10 +160,9 @@ Inputs inside request object may influence results of the following response obj
 
 **Object Structure Description**
 
-| name          | type          | description                                                           | dependency | terminology (DE) |
-|---------------|---------------|-----------------------------------------------------------------------|------------|------------------|
-| `quantity`    | number(float) | Number of   `animalCategoryPRIF`  according to   animal tracing.      | none       | Tiertage         |
-| `durationSum` | number(id)    | Number of `animalCategoryPRIF`   in days according to animal tracing. | none       |                  |
+| name                              | type       | description                                                                  | dependency | terminology (DE) |
+|-----------------------------------|------------|------------------------------------------------------------------------------|------------|------------------|
+| `durationSumTotalNutrientBalance` | number(id) | Number of `animalCategoryPRIF`   in animal days according to animal tracing. | none       | Tiertage         |
 
 **Impact on Calculation Results**  
 Inputs inside request object may influence results of the following response objects:
@@ -187,10 +177,9 @@ Inputs inside request object may influence results of the following response obj
 
 **Object Structure Description**
 
-| name          | type          | description                                                                                             | dependency | terminology (DE) |
-|---------------|---------------|---------------------------------------------------------------------------------------------------------|------------|------------------|
-| `quantity`    | number(float) | Number of   `animalCategoryPRIF`  according to   animal tracing and after cantonal correction.          | none       | Tiertage         |
-| `durationSum` | number(id)    | Number of   `animalCategoryPRIF`  in days according   to animal tracing and after cantonal correction.  | none       |                  |
+| name                              | type          | description                                                                                                    | dependency | terminology (DE) |
+|-----------------------------------|---------------|----------------------------------------------------------------------------------------------------------------|------------|------------------|
+| `durationSumTotalNutrientBalance` | number(float) | Number of   `animalCategoryPRIF`  in animal days   according to animal tracing and after cantonal correction.  | none       | Tiertage         |
 
 **Impact on Calculation Results**  
 Inputs inside request object may influence results of the following response objects:
@@ -205,10 +194,9 @@ Inputs inside request object may influence results of the following response obj
 
 **Object Structure Description**
 
-| name              | type          | description                                                                                                   | dependency | terminology (DE) |
-|-------------------|---------------|---------------------------------------------------------------------------------------------------------------|------------|------------------|
-| `averageQuantity` | number(float) | Total number of animals per   `animalCategoryPRIF` of all animal categories self declared.                    | none       | Tiertage         |
-| `durationSum`     | number(id)    | Total stay per   `animalCategoryPRIF` and year on the farm in days for all animal categories   self declared. | none       |                  |
+| name              | type          | description                                                                              | dependency | terminology (DE) |
+|-------------------|---------------|------------------------------------------------------------------------------------------|------------|------------------|
+| `averageQuantity` | number(float) | Amount of animal days per   `animalCategoryPRIF` of all animal categories self declared. | none       | Tiertage         |
 
 **Impact on Calculation Results**  
 Inputs inside request object may influence results of the following response objects:
@@ -468,12 +456,15 @@ The object `farmManureTrading` inside `nutrientCycle ` is used to percieve infor
                     "quantity": 0,
                     "typeOfManureRecyclinogProduct": "string",
                     "transactionUnit": "string",
-                    "manureDerivation": [
-                        "string"
+                    "manureDerivation": [{
+                            "zoologicalAnimal": "string",
+                            "percentageAllocation": 0
+                        }
                     ],
                     "ingredient": [{
                             "quantity": 0,
-                            "substance": "string"
+                            "molecularFormula": "string",
+                            "unit": "string"
                         }
                     ]
                 }
@@ -482,12 +473,15 @@ The object `farmManureTrading` inside `nutrientCycle ` is used to percieve infor
                     "quantity": 0,
                     "typeOfManureRecyclingProduct": "string",
                     "transactionUnit": "string",
-                    "manureDerivation": [
-                        "string"
+                    "manureDerivation": [{
+                            "zoologicalAnimal": "string",
+                            "percentageAllocation": 0
+                        }
                     ],
                     "ingredient": [{
                             "quantity": 0,
-                            "substance": "string"
+                            "molecularFormula": "string",
+                            "unit": "string"
                         }
                     ]
                 }
@@ -530,10 +524,11 @@ See [`supply`](#nutrientCyclefarmManureTradingsupply)
 
 **Object Structure Description**
 
-| name        | type          | description                                                                                                                                                 | dependency | terminology (DE)    |
-|-------------|---------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------|------------|---------------------|
-| `substance` | string(code)  | Nutrient substance for   declaration of quantity. Mandatory/allowed inputs for   `typeOfManureRecyclingProduct` supply : `NTOT`,`NLOS`, `P2O5`, `K2O`, `MG` | none       | Hofdünger Zufuhren  |
-| `quantity`  | number(float) | Quantity of declared `substance`   if liquid per m³ if solid per ton of `typeOfManureRecyclingProduct`                                                      | none       | Hofdünger Wegfuhren |
+| name               | type          | description                                                                                                                                                                                                                     | dependency                     | terminology (DE)    |
+|--------------------|---------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------|---------------------|
+| `molecularFormula` | string(code)  | Nutrient substance for   declaration of quantity. Mandatory/allowed inputs for   `typeOfManureRecyclingProduct` supply : `Ntot`,`Nlos`, `P2O5`, `K2O`, `Mg`                                                                     | none                           | Hofdünger Zufuhren  |
+| `quantity`         | number(float) | Quantity of declared `substance`   if liquid per m³ if solid per ton of `typeOfManureRecyclingProduct`                                                                                                                          | none                           | Hofdünger Wegfuhren |
+| `unit`             | string        | Unit for declared  `molecularFormula`. Mandatory inputs:   `kg/t` when 'matterState' of declared `typeOfManureRecyclingProduct` is   solid. `kg/m3` when 'matterState' of declared `typeOfManureRecyclingProduct`   is liquid.  | `typeOfManureRecyclingProduct` | Einheit             |
 
 ##### `nutrientCycle.farmManureTrading.dispense.ingredient`
 
@@ -571,8 +566,9 @@ The object`fieldSpreading` inside `nutrientCycle ` is used to percieve informait
                     "quantity": 0,
                     "transactionUnit": "string",
                     "ingredient": [{
-                            "substance": "string",
-                            "quantity": 0
+                            "molecularFormula": "string",
+                            "quantity": 0,
+                            "unit": "string"
                         }
                     ]
                 }
@@ -582,8 +578,9 @@ The object`fieldSpreading` inside `nutrientCycle ` is used to percieve informait
                     "quantity": 0,
                     "transactionUnit": "string",
                     "ingredient": [{
-                            "substance": "string",
-                            "quantity": 0
+                            "molecularFormula": "string",
+                            "quantity": 0,
+                            "unit": "string"
                         }
                     ]
                 }
@@ -667,19 +664,20 @@ Inputs inside request object may influence results of the following response obj
 
 **Object Structure Description**
 
-| name        | type          | description                                                                                                                               | dependency | terminology (DE) |
-|-------------|---------------|-------------------------------------------------------------------------------------------------------------------------------------------|------------|------------------|
-| `substance` | string(code)  | Nutrient substance for   declaration of quantity. Mandatory/allowed inputs for   `fertiliserProductCategory`: `NTOT`, `P2O5`, `K2O`, `MG` | none       | Substanz         |
-| `quantity`  | number(float) | Quantity of declared `substance`   per kg of `fertiliserProductCategory`                                                                  | none       | Gehalt           |
+| name               | type          | description                                                                                                                               | dependency | terminology (DE) |
+|--------------------|---------------|-------------------------------------------------------------------------------------------------------------------------------------------|------------|------------------|
+| `molecularFormula` | string(code)  | Nutrient substance for   declaration of quantity. Mandatory/allowed inputs for   `fertiliserProductCategory`: `Ntot`, `P2O5`, `K2O`, `Mg` | none       | Substanz         |
+| `quantity`         | number(float) | Quantity of declared `substance`   per kg of `fertiliserProductCategory`                                                                  | none       | Gehalt           |
+| `unit`             | string        | Unit for declared  `molecularFormula`. Mandatory inputs: `%`                                                                              | none       | Einheit          |
 
 ##### `nutrientCycle.fieldSpreading.recycling.ingredient`
 
 **Object Structure Description**
-
-| name        | type          | description                                                                                                                                         | dependency | terminology (DE) |
-|-------------|---------------|-----------------------------------------------------------------------------------------------------------------------------------------------------|------------|------------------|
-| `substance` | string(code)  | Nutrient substance for   declaration of quantity. Mandatory/allowed inputs for   `typeOfManureRecyclingProduct`: `NTOT`, `NLOS`,`P2O5`, `K2O`, `MG` | none       | Substanz         |
-| `quantity`  | number(float) | Quantity of declared `substance`   per  `typeOfManureRecyclingProduct` if   liquid per m³ if solid per ton.                                         | none       | Gehalt           |
+| name               | type          | description                                                                                                                                                                                                                     | dependency                     | terminology (DE) |
+|--------------------|---------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------|------------------|
+| `molecularFormula` | string(code)  | Nutrient substance for   declaration of quantity. Mandatory/allowed inputs for   `typeOfManureRecyclingProduct`: `Ntot`, `Nlos`,`P2O5`, `K2O`, `Mg`                                                                             | none                           | Substanz         |
+| `quantity`         | number(float) | Quantity of declared `substance`   per  `typeOfManureRecyclingProduct` if   liquid per m³ if solid per ton.                                                                                                                     | none                           | Gehalt           |
+| `unit`             | string        | Unit for declared  `molecularFormula`. Mandatory inputs:   `kg/t` when 'matterState' of declared `typeOfManureRecyclingProduct` is   solid. `kg/m3` when 'matterState' of declared `typeOfManureRecyclingProduct`   is liquid.  | `typeOfManureRecyclingProduct` | Einheit          |
 
 #### `nutrientCycle.lifetimePerformance`
 The object `lifetimePerformance` inside `nutrientCycle` is used to percieve information regarding average lifetime performance of animals declared inside `animalStock`. The input influences correction of nutrient excretion. `lifetimePerformance` information is split into the categories `beefCattle` and `dairyCattle`. The respective objects can only be declared if an `animalCategoryPRIF` belonging to the associated `animalGroup` is declared. If input is given all nutrient excretion of every `animalCategoryPRIF` belonging to the associated `animalGroup` will be corrected.
@@ -688,24 +686,19 @@ The object `lifetimePerformance` inside `nutrientCycle` is used to percieve info
 
 ```yaml
         "lifetimePerformance": {
-            "beefCattle": {
-                "dailyGain": 0,
-                "liveWeight": 0
-            },
-            "dairyCattle": {
-                "milkProductionReport": {
-                    "value": 0
-                }
-            }
+            "dailyGain": 0,
+            "liveWeight": 0,
+            "milkProductionReport": 0
         }
 ```
 
 **Object Structure Description**
 
-| name                                                          | type   | description                                                                                                           | dependency | terminology (DE) |
-|---------------------------------------------------------------|--------|-----------------------------------------------------------------------------------------------------------------------|------------|------------------|
-| [`beefCattle`](#nutrientCyclelifetimePerformancebeefCattle)   | object | Object beef cattle lifetime   performance input for `animalCategoryPRIF`. Belonging to `animalGroup` beef   catte.    | none       | Rindviehmast     |
-| [`dairyCattle`](#nutrientCyclelifetimePerformancedairyCattle) | object | Object dairy cattle lifetime   performance input for `animalCategoryPRIF`. Belonging to `animalGroup` dairy   cattle. | none       | Milchkühe        |
+| name                   | type          | description                                                                                                                                                                                                               | dependency           | terminology (DE)                                   |
+|------------------------|---------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------|----------------------------------------------------|
+| `dailyGain`            | number(float) | Average daily weight gain in kg   per beef cattle animal.  Input for   adjustment of nutrient excretion. Only allowed if `animalCategoryPRIF`   belonging to `animalGroup` beef cattle is declared in `animalStock.       | `animalCategoryPRIF` | TZW [kg]                                           |
+| `liveWeight`           | number(float) | Average live weight in kg per   beef cattle animal. Input for adjustment of nutrient excretion. Only allowed   if `animalCategoryPRIF` belonging to `animalGroup` beef cattle is declared in   `animalStock.              | `animalCategoryPRIF` | Ausstall-LG [kg]                                   |
+| `milkProductionReport` | number(float) | Average yearly milk production   in kg per dairy cattle animal. Input for adjustment of nutrient excretion.   Only allowed if `animalCategoryPRIF` belonging to `animalGroup` dairy cattle   is declared in `animalStock. | `animalCategoryPRIF` | Jährl. durchschnittliche   Milchmenge pro Kuh [kg] |
 
 **Impact on Calculation Results**  
 Inputs inside request object may influence results of the following response objects:
@@ -716,22 +709,6 @@ Inputs inside request object may influence results of the following response obj
 * [`nutrientCycle.nutrientBalance.totalEmissionFarm`](#nutrientCyclenutrientBalancetotalEmissionFarm)
 * [`nutrientCycle.nutrientBalance.totalBalance`](#nutrientCyclenutrientBalancetotalBalance)
 
-##### `nutrientCycle.lifetimePerformance.beefCattle`
-
-**Object Structure Description**
-
-| name         | type          | description                                                                                                                                                                                                         | dependency           | terminology (DE) |
-|--------------|---------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------|------------------|
-| `dailyGain`  | number(float) | Average daily weight gain in kg   per beef cattle animal.  Input for   adjustment of nutrient excretion. Only allowed if `animalCategoryPRIF`   belonging to `animalGroup` beef cattle is declared in `animalStock. | `animalCategoryPRIF` | TZW [kg]         |
-| `liveWeight` | number(float) | Average live weight in kg per   beef cattle animal. Input for adjustment of nutrient excretion. Only allowed   if `animalCategoryPRIF` belonging to `animalGroup` beef cattle is declared in   `animalStock.        | `animalCategoryPRIF` | Ausstall-LG [kg] |
-
-##### `nutrientCycle.lifetimePerformance.dairyCattle`
-
-**Object Structure Description**
-
-| name    | type          | description                                                                                                                                                                                                               | dependency           |                                                    |
-|---------|---------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------|----------------------------------------------------|
-| `value` | number(float) | Average yearly milk production   in kg per dairy cattle animal. Input for adjustment of nutrient excretion.   Only allowed if `animalCategoryPRIF` belonging to `animalGroup` dairy cattle   is declared in `animalStock. | `animalCategoryPRIF` | Jährl. durchschnittliche   Milchmenge pro Kuh [kg] |
 
 #### `nutrientCycle.fodder`
 The object `fodder` inside `nutrientCycle` is used to percieve information regarding avaliable fodder by declaring fodder `supply`, `dispense` and `cropFromNonFodderCropland`. The input is balanced with fodder consumption of declared `animalCategoryPRIF` from `animalStock` resulting in fodder balance. Balance can be corrected by declaring `proportionStorageLoss` and `totalBalanceErrorMargin`.
@@ -747,7 +724,8 @@ The object `fodder` inside `nutrientCycle` is used to percieve information regar
                         "transactionUnit": "string",
                         "ingredient": [{
                                 "quantity": 0,
-                                "substance": "string"
+                                "molecularFormula": "string",
+                                "unit": "string"
                             }
                         ]
                     }
@@ -758,7 +736,8 @@ The object `fodder` inside `nutrientCycle` is used to percieve information regar
                         "transactionUnit": "string",
                         "ingredient": [{
                                 "quantity": 0,
-                                "substance": "string"
+                                "molecularFormula": "string",
+                                "unit": "string"
                             }
                         ]
                     }
@@ -770,7 +749,8 @@ The object `fodder` inside `nutrientCycle` is used to percieve information regar
                     "transactionUnit": "string",
                     "ingredient": [{
                             "quantity": 0,
-                            "substance": "string"
+                            "molecularFormula": "string",
+                            "unit": "string"
                         }
                     ]
                 }
@@ -829,10 +809,11 @@ See [`fodder.trading.supply`](#nutrientCyclefoddertradingsupply)
 
 **Object Structure Description**
 
-| name        | type          | description                                                                                                                                     | dependency             | terminology (DE) |
-|-------------|---------------|-------------------------------------------------------------------------------------------------------------------------------------------------|------------------------|------------------|
-| `quantity`  | number(float) | Quantity of ingredient.                                                                                                                         | `feedstuffProductType` | Menge            |
-| `substance` | string(code)  | Nutritional ingredient for   declared `feedstuffProductType`. Depending on `feedstuffProductType`   ingredients must be declared or left empty. | `feedstuffProductType` | Inhaltsstoff     |
+| name               | type          | description                                                                                                                                                  | dependency             | terminology (DE) |
+|--------------------|---------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------|------------------|
+| `quantity`         | number(float) | Quantity of ingredient.                                                                                                                                      | `feedstuffProductType` | Menge            |
+| `molecularFormula` | string(code)  | Nutritional ingredient for   declared `feedstuffProductType`. Mandatory/allowed inputs for   `typeOfManureRecyclingProduct` supply : `T-S`,`P`, `M-V`, `R-P` | `feedstuffProductType` | Inhaltsstoff     |
+| `unit`             | string        | Unit for declared  `molecularFormula`. Mandatory inputs: See   `substance` array attribute `allowedUnits`                                                    | `molecularFormula`     | Einheit          |
 
 ##### `nutrientCycle.fodder.trading.dispense.ingredient`
 See [`fodder.trading.supply.ingredient`](#nutrientCyclefoddertradingsupplyingredient)
@@ -847,16 +828,16 @@ The object `fieldCultivation` inside `nutrientCycle` is used to percieve informa
 
 ```yaml
         "fieldCultivation": {
-            "tempFertilizableAreaSize": 0,
-            "tempExtensiveMeadowAreaSize": 0,
-            "tempLessIntenseMeadowAreaSize": 0,
-            "tempNutrientTransferUnfertilizedCultivation ": {
-                "quantity": 0,
-                "substance": "string"
-            },
-            "tempNutrientRequirement": [{
-                    "quantity": 0,
-                    "substance": "string"
+            "feedingOfCropHarvest": [{
+                    "agronomicCropCategory": "string",
+                    "userSpecificPlantName": "string",
+                    "effectiveYield": 0
+                }
+            ],
+            "dispenseOfCropHarvest": [{
+                    "agronomicCropCategory": "string",
+                    "userSpecificPlantName": "string",
+                    "effectiveYield": 0
                 }
             ],
             "buildingZoneAreaSize": 0,
@@ -880,8 +861,9 @@ The object `fieldCultivation` inside `nutrientCycle` is used to percieve informa
                     "yieldPerSquareMeasure": 0,
                     "hasLongTermYieldDivergence": true,
                     "requirementCorrection": [{
-                            "proportion": 0,
-                            "substance": "string"
+                            "quantity": 0,
+                            "molecularFormula": "string",
+                            "unit": "string"
                         }
                     ]
                 }
@@ -893,8 +875,9 @@ The object `fieldCultivation` inside `nutrientCycle` is used to percieve informa
                     "areaSize": 0,
                     "yieldPerSquareMeasure": 0,
                     "requirementCorrection": [{
-                            "proportion": 0,
-                            "substance": "string"
+                            "quantity": 0,
+                            "molecularFormula": "string",
+                            "unit": "string"
                         }
                     ]
                 }
@@ -904,14 +887,16 @@ The object `fieldCultivation` inside `nutrientCycle` is used to percieve informa
 
 **Object Structure Description**
 
-| name                                                             | type          | description                                                                                                                                                | dependency | terminology (DE)                         |
-|------------------------------------------------------------------|---------------|------------------------------------------------------------------------------------------------------------------------------------------------------------|------------|------------------------------------------|
-| `buildingZoneAreaSize`                                           | number(float) | Total area of building zone in   m2                                                                                                                        | none       | Bauzone ausserhalb LN                    |
-| `outdoorVegetableMainCropAreaSize`                               | number(float) | Total area of outdoor vegeable   main crop in m2                                                                                                           | none       | Fläche Freilandgemüse   Hauptkulturen    |
-| `indoorVegetableMainCropAreaSize`                                | number(float) | Total area of indoor vegeable   main crop in m3                                                                                                            | none       | Fläche Geschützter Anbau   Hauptkulturen |
-| [`fodderCropland`](#nutrientCyclefieldCultivationfodderCropland) | array         | Object fodder cropland input for   cultivations of the category fodder cropland. For each   `agronomicCropCategory` one object needs to be decleared.      | none       | Grundfutterkulturen                      |
-| [`arableLand`](#nutrientCyclefieldCultivationarableLand)         | array         | Object fodder cropland input for   cultivations of the category arable land. For each `agronomicCropCategory`   one object needs to be decleared.          | none       | Ackerkulturen                            |
-| [`special`](#nutrientCyclefieldCultivationspecial)               | array         | Object fodder cropland input for   cultivations of the category special cultivations. For each   `agronomicCropCategory` one object needs to be decleared. | none       | Spezialkulturen                          |
+| name                                                                           | type          | description                                                                                                                                                | dependency | terminology (DE)                         |
+|--------------------------------------------------------------------------------|---------------|------------------------------------------------------------------------------------------------------------------------------------------------------------|------------|------------------------------------------|
+| `buildingZoneAreaSize`                                                         | number(float) | Total area of building zone in   m2                                                                                                                        | none       | Bauzone ausserhalb LN                    |
+| `outdoorVegetableMainCropAreaSize`                                             | number(float) | Total area of outdoor vegeable   main crop in m2                                                                                                           | none       | Fläche Freilandgemüse   Hauptkulturen    |
+| `indoorVegetableMainCropAreaSize`                                              | number(float) | Total area of indoor vegeable   main crop in m3                                                                                                            | none       | Fläche Geschützter Anbau   Hauptkulturen |
+| [`fodderCropland`](#nutrientCyclefieldCultivationfodderCropland)               | array         | Object fodder cropland input for   cultivations of the category fodder cropland. For each   `agronomicCropCategory` one object needs to be decleared.      | none       | Grundfutterkulturen                      |
+| [`arableLand`](#nutrientCyclefieldCultivationarableLand)                       | array         | Object fodder cropland input for   cultivations of the category arable land. For each `agronomicCropCategory`   one object needs to be decleared.          | none       | Ackerkulturen                            |
+| [`special`](#nutrientCyclefieldCultivationspecial)                             | array         | Object fodder cropland input for   cultivations of the category special cultivations. For each   `agronomicCropCategory` one object needs to be decleared. | none       | Spezialkulturen                          |
+| [`feedingOfCropHarvest`](#nutrientCyclefieldCultivationfeedingOfCropHarvest)   | array         | Object for declaration of fed   crop from harvest. For each `agronomicCropCategory` one object needs to be   decleared.                                    | none       | Betriebseigener verfütterte   Ertrag     |
+| [`dispenseOfCropHarvest`](#nutrientCyclefieldCultivationdispenseOfCropHarvest) | array         | Object for declaration of   dispensed crop from harvest. For each `agronomicCropCategory` one object   needs to be decleared.                              | none       | Von   Betrieb weggeführter Ertrag        |
 
 **Impact on Calculation Results**  
 Inputs inside request object may influence results of the following response objects:
@@ -919,6 +904,19 @@ Inputs inside request object may influence results of the following response obj
 * [`nutrientCycle.nutrientBalance.totalBalance`](#nutrientCyclenutrientBalancetotalBalance)
 * [`nutrientCycle.fieldCultivation.areaAndYieldPerCultivationCategory`](#nutrientCyclefieldCultivationareaAndYieldPerCultivationCategory)
 * [`nutrientCycle.fieldCultivation.totalAreaAreaAndYieldMainCrop`](#nutrientCyclefieldCultivationtotalAreaAreaAndYieldMainCrop)
+
+##### `nutrientCycle.fieldCultivation.feedingOfCropHarvest`
+
+**Object Structure Description**
+
+| name                    | type          | description                                                                                                        | dependency              | terminology (DE) |
+|-------------------------|---------------|--------------------------------------------------------------------------------------------------------------------|-------------------------|------------------|
+| `agronomicCropCategory` | string(code)  | Category of agronimic   cultivation. Only cultivation categories belonging to the cateroy of the   object allowed. | none                    | Kultur           |
+| `userSpecificPlantName` | string        | Specific plant name declaration.   Only mandatory for    `agronomicCropCategory` belonging to viniculture.         | `agronomicCropCategory` | Bezeichnung      |
+| `effectiveYield`        | number(float) | Effective total yield of   declared `agronomicCropCategory` in kilograms.                                          | none                    | Feldertrag TS    |
+
+##### `nutrientCycle.fieldCultivation.dispenseOfCropHarvest`
+See [`fieldCultivation.feedingOfCropHarvest`](#nutrientCyclefieldCultivationfeedingOfCropHarvest)
 
 ##### `nutrientCycle.fieldCultivation.fodderCropland`
 
@@ -931,9 +929,9 @@ Inputs inside request object may influence results of the following response obj
 | `userSpecificPlantName`                                                               | string        | Specific plant name declaration.   Only mandatory for    `agronomicCropCategory` belonging to viniculture.                                                                                                                                                                                                                          | `agronomicCropCategory` | Bezeichnung                                            |
 | `fieldName`                                                                           | string        | Name given to the small-scale   part of the total area of all cultivations specifically for the   `agronomicCropCategory`. Only allowed for object `fodderCropland`                                                                                                                                                                 | none                    | Flurname                                               |
 | `areaSize`                                                                            | number(float) | Size of declared   `agronomicCropCategory` Area in square meters.                                                                                                                                                                                                                                                                   | none                    | Fläche                                                 |
-| `calculateYieldThroughFodderBalance`                                                  | boolean       | If set to true, yield is   automatically set to the rest amount of fodder yield necessary to cover   animal fodder consumption. The value is calculated using   `requiredEffectiveYieldFromFodderCropland.totalBalance.quantity` and   `totalEffectiveYieldFromFodderCropland.quantity`. Only allowed for object   `fodderCropland` | none                    | Ertragsberechnung anhand   Differenz Grundfutterbilanz |
-| `yieldPerSquareMeasure`                                                               | number(float) | Yield of declared   `agronomicCropCategory` in kilograms per square meters. Input is only allowed   if nutrition requirement form `agronomicCropCategory` is calculated via   `yieldPerSquareMeasure`.                                                                                                                              | none                    | Feldertrag TS                                          |
-| `hasLongTermYieldDivergence`                                                          | boolean       | If yield is above/below the   standard yield. Set true if average yields of the declared   `agronomicCropCategory` of last 3 years are above or below the standard   yield. Only allowed for object `arableLand`                                                                                                                    | none                    | Ertrag über/unter Standardertrag                       |
+| `calculateYieldThroughFodderBalance`                                                  | boolean       | If set to true, yield is   automatically set to the rest amount of fodder yield necessary to cover   animal fodder consumption. The value is calculated using   `requiredEffectiveYieldFromFodderCropland.totalBalance.quantity` and   `totalEffectiveYieldFromFodderCropland.quantity`. Only allowed for object   `fodderCropland` | `agronomicCropCategory` | Ertragsberechnung anhand   Differenz Grundfutterbilanz |
+| `yieldPerSquareMeasure`                                                               | number(float) | Yield of declared   `agronomicCropCategory` in kilograms per square meters. Input is only allowed   if nutrition requirement form `agronomicCropCategory` is calculated via   `yieldPerSquareMeasure`.                                                                                                                              | `agronomicCropCategory` | Feldertrag TS                                          |
+| `hasLongTermYieldDivergence`                                                          | boolean       | If yield is above/below the   standard yield. Set true if average yields of the declared   `agronomicCropCategory` of last 3 years are above or below the standard   yield. Only allowed for object `arableLand`                                                                                                                    | `agronomicCropCategory` | Ertrag über/unter Standardertrag                       |
 | [`requirementCorrection`](#nutrientCyclefieldCultivationspecialrequirementCorrection) | array         | Object for correction of   nutrients based on soil measurement. Input only allowed for specific   `agronomicCropCategory`                                                                                                                                                                                                           | `agronomicCropCategory` | Bedarfskorrektur                                       |
 
 ##### `nutrientCycle.fieldCultivation.arableLand`
@@ -941,10 +939,11 @@ See [`fieldCultivation.fodderCropland`](#nutrientCyclefieldCultivationfodderCrop
 
 ##### `nutrientCycle.fieldCultivation.arableLand.requirementCorrection`
 
-| name         | type          | description                                                                                                                            | dependency |          |
-|--------------|---------------|----------------------------------------------------------------------------------------------------------------------------------------|------------|----------|
-| `proportion` | number(float) | Proportion of correction of   declared substance requirement in percent. 100 = no correction. >100 =   augmentation <100 = diminuation | none       | Menge    |
-| `substance`  | string(code)  | Substance for requirement   correction.                                                                                                | none       | Substanz |
+| name               | type          | description                                                                                                                                                                                 | dependency              | terminology (DE) |
+|--------------------|---------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------|------------------|
+| `quantity`         | number(float) | Quantity of correction of   declared substance.                                                                                                                                             | none                    | Menge            |
+| `molecularFormula` | string(code)  | Substance for requirement   correction. Permitted correction of certain substances depends on declared   `agronomicCropCategory`. Allowed inputs: `Nverf` `Nlos` , `P2O5`, `K2O` and   `Mg` | `agronomicCropCategory` | Substanz         |
+| `unit`             | string        | Unit for declared  `molecularFormula`. Mandatory inputs: For   `Nverf` = `kg`. For `Nlos` , `P2O5`, `K2O` and `Mg` = `%`                                                                    | `molecularFormula`      | Einheit          |
 
 ##### `nutrientCycle.fieldCultivation.special.requirementCorrection`
 See [`fieldCultivation.arableLand.requirementCorrection`](#nutrientCyclefieldCultivationarableLandrequirementCorrection)
@@ -1030,7 +1029,8 @@ With the IMPEX-module it is possible to calculate a non standardized nutrient ex
                         "transactionUnit": "string",
                         "ingredient": [{
                                 "quantity": 0,
-                                "substance": "string"
+                                "molecularFormula": "string",
+                                "unit": "string"
                             }
                         ],
                         "beginningInventory": 0,
@@ -1229,10 +1229,11 @@ Inputs inside request object may influence results of the following response obj
 
 **Object Structure Description**
 
-| name        | type          | description                                                                                                                                                                                                                                                             | dependency             | terminology (DE) |
-|-------------|---------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------|------------------|
-| `quantity`  | number(float) | Quantity of ingredient in   kilograms per kilogram `feedstuffProductType`. Quantity in kilograms dry   substance for roughage feed stuff, in kilogram total feed stuff for   concentrtated feed stuff or in kilogram solid substance for other feed stuff   categories. | `feedstuffProductType` | Menge            |
-| `substance` | string(code)  | Nutritional ingredient for   declared `feedstuffProductType`. Depending on `feedstuffProductType`   ingredients must be declared or left empty.                                                                                                                         | `feedstuffProductType` | Inhaltsstoff     |
+| name               | type          | description                                                                                                                                                                                                                                                             | dependency             | terminology (DE) |
+|--------------------|---------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------|------------------|
+| `quantity`         | number(float) | Quantity of ingredient in   kilograms per kilogram `feedstuffProductType`. Quantity in kilograms dry   substance for roughage feed stuff, in kilogram total feed stuff for   concentrtated feed stuff or in kilogram solid substance for other feed stuff   categories. | `feedstuffProductType` | Menge            |
+| `molecularFormula` | string(code)  | Nutritional ingredient for   declared `feedstuffProductType`. Mandatory/allowed inputs for   `typeOfManureRecyclingProduct` supply : `T-S`,`P`, `M-V`, `R-P`                                                                                                            | `feedstuffProductType` | Inhaltsstoff     |
+| `unit`             | string        | Unit for declared  `molecularFormula`. Mandatory inputs: See   `substance` array attribute `allowedUnits`                                                                                                                                                               | `molecularFormula`     | Einheit          |
 
 ##### `additionalModules.impex.feedstuff.trading`
 
@@ -1320,7 +1321,8 @@ With the LC-module it is possible to calculate a non standardized nutrient excre
                     "transactionUnit": "string",
                     "ingredient": [{
                             "quantity": 0,
-                            "substance": "string"
+                            "molecularFormula": "string",
+                            "unit": "string"
                         }
                     ],
                     "beginningInventory": 0,
@@ -1420,10 +1422,11 @@ Inputs inside request object may influence results of the following response obj
 
 **Object Structure Description**
 
-| name        | type          | description                                                                                                                                                                                                                                                             | dependency             | terminology (DE) |
-|-------------|---------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------|------------------|
-| `quantity`  | number(float) | Quantity of ingredient in   kilograms per kilogram `feedstuffProductType`. Quantity in kilograms dry   substance for roughage feed stuff, in kilogram total feed stuff for   concentrtated feed stuff or in kilogram solid substance for other feed stuff   categories. | `feedstuffProductType` | Menge            |
-| `substance` | string(code)  | Nutritional ingredient for   declared `feedstuffProductType`. Depending on `feedstuffProductType`   ingredients must be declared or left empty.                                                                                                                         | `feedstuffProductType` | Inhaltsstoff     |
+| name               | type          | description                                                                                                                                                                                                                                                             | dependency             | terminology (DE) |
+|--------------------|---------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------|------------------|
+| `quantity`         | number(float) | Quantity of ingredient in   kilograms per kilogram `feedstuffProductType`. Quantity in kilograms dry   substance for roughage feed stuff, in kilogram total feed stuff for   concentrtated feed stuff or in kilogram solid substance for other feed stuff   categories. | `feedstuffProductType` | Menge            |
+| `molecularFormula` | string(code)  | Nutritional ingredient for   declared `feedstuffProductType`. Mandatory/allowed inputs for   `typeOfManureRecyclingProduct` supply : `T-S`,`P`, `M-V`, `R-P`                                                                                                            | `feedstuffProductType` | Inhaltsstoff     |
+| `unit`             | string        | Unit for declared  `molecularFormula`. Mandatory inputs: See   `substance` array attribute `allowedUnits`                                                                                                                                                               | `molecularFormula`     | Einheit          |
 
 ##### `additionalModules.linearCorrection.feedstuff.trading`
 
