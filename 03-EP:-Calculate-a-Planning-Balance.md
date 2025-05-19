@@ -69,7 +69,8 @@ The array `animalStock` inside `nutrientCycle ` is needed to percieve informaito
                 "selfReportedLivestock": {
                     "averageQuantity": 0
                 },
-                "daysAbsent": 0,
+                "durationCorrectionQuantity": 0,
+                "durationCorrectionDays": 0,
                 "utilisation": 0,
                 "formOfDetention": {
                     "hasGrazing": true,
