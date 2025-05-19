@@ -1052,25 +1052,20 @@ With the IMPEX-module it is possible to calculate a non standardized nutrient ex
                     }
                 ],
                 "balanceLowerBound": [{
-                        "animalCategoryPRIF": 0,
-                        "livestockReportViaAnimalTracingOriginal": {
-                            "quantityTotal": 0,
-                            "surveyFarmDetails": {
-                                "quantity": 0,
-                                "durationSum": 0
+                        "animalStock": [{
+                                "animalCategoryPRIF": 0,
+                                "livestockReportViaAnimalTracingOriginal": {
+                                    "durationSumTotalNutrientBalance ": 0
+                                },
+                                "livestockReportedViaAnimalTracingFinal": {
+                                    "durationSumTotalNutrientBalance ": 0
+                                },
+                                "selfReportedLivestock": {
+                                    "averageQuantity": 0
+                                },
+                                "stableCapacity": 0
                             }
-                        },
-                        "livestockReportedViaAnimalTracingFinal": {
-                            "quantityTotal": 0,
-                            "surveyFarmDetails": {
-                                "quantity": 0,
-                                "durationSum": 0
-                            }
-                        },
-                        "selfReportedLivestock": {
-                            "averageQuantity": 0,
-                            "durationSum": 0
-                        }
+                        ]
                     }
                 ],
                 "generateReport": true
@@ -1293,25 +1288,15 @@ With the LC-module it is possible to calculate a non standardized nutrient excre
             "periodStartDate": "1111-11-11",
             "periodEndDate": "1111-11-11",
             "animalStock": [{
-                    "order": "string",
                     "animalCategoryPRIF": 0,
                     "livestockReportViaAnimalTracingOriginal": {
-                        "quantityTotal": 0,
-                        "surveyFarmDetails": {
-                            "quantity": 0,
-                            "durationSum": 0
-                        }
+                        "durationSumTotalNutrientBalance ": 0
                     },
                     "livestockReportedViaAnimalTracingFinal": {
-                        "quantityTotal": 0,
-                        "surveyFarmDetails": {
-                            "quantity": 0,
-                            "durationSum": 0
-                        }
+                        "durationSumTotalNutrientBalance ": 0
                     },
                     "selfReportedLivestock": {
-                        "averageQuantity": 0,
-                        "durationSum": 0
+                        "averageQuantity": 0
                     },
                     "stableCapacity": 0
                 }
