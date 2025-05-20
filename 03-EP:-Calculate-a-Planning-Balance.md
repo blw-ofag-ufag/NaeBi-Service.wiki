@@ -164,7 +164,7 @@ Inputs inside request object may influence results of the following response obj
 
 | name                              | type       | description                                                                  | dependency | terminology (DE) |
 |-----------------------------------|------------|------------------------------------------------------------------------------|------------|------------------|
-| `durationSumTotalNutrientBalance` | number(id) | Number of `animalCategoryPRIF`   in animal days according to animal tracing. | none       | Tiertage         |
+| `durationSumTotalNutrientBalance` | number(id) | Number of `animalCategoryPRIF`   in animal days according to animal tracing. | none       | Ø Anzahl gemäss Suisse Bilanz (abz. Sömmerung)|
 
 **Impact on Calculation Results**  
 Inputs inside request object may influence results of the following response objects:
@@ -181,7 +181,7 @@ Inputs inside request object may influence results of the following response obj
 
 | name                              | type          | description                                                                                                    | dependency | terminology (DE) |
 |-----------------------------------|---------------|----------------------------------------------------------------------------------------------------------------|------------|------------------|
-| `durationSumTotalNutrientBalance` | number(float) | Number of   `animalCategoryPRIF`  in animal days   according to animal tracing and after cantonal correction.  | none       | Tiertage         |
+| `durationSumTotalNutrientBalance` | number(float) | Number of   `animalCategoryPRIF`  in animal days   according to animal tracing and after cantonal correction.  | none       | Ø Anzahl gemäss Suisse Bilanz (abz. Sömmerung)|
 
 **Impact on Calculation Results**  
 Inputs inside request object may influence results of the following response objects:
@@ -198,7 +198,7 @@ Inputs inside request object may influence results of the following response obj
 
 | name              | type          | description                                                                              | dependency | terminology (DE) |
 |-------------------|---------------|------------------------------------------------------------------------------------------|------------|------------------|
-| `averageQuantity` | number(float) | Amount of animal days per   `animalCategoryPRIF` of all animal categories self declared. | none       | Tiertage         |
+| `averageQuantity` | number(float) | Amount of animal days per   `animalCategoryPRIF` of all animal categories self declared. | none       | Ø Anzahl gemäss Suisse Bilanz (abz. Sömmerung)|
 
 **Impact on Calculation Results**  
 Inputs inside request object may influence results of the following response objects:
