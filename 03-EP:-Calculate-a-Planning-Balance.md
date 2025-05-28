@@ -625,11 +625,11 @@ Inputs inside request object may influence results of the following response obj
 
 **Object Structure Description**
 
-| name                                                             | type          | description                                                    | dependency |
-|------------------------------------------------------------------|---------------|----------------------------------------------------------------|------------|
-| `fertiliserProductCategory`                                      | string(code)  | Applied mineral fertiliser   product category.                 | none       |
-| `quantity`                                                       | number(float) | Quantity of applied   `fertiliserProductCategory` in kg.       | none       |
-| [`ingredient`](#nutrientCyclefieldspreadingfertiliseringredient) | array         | Nutrient ingredients of applied   `fertiliserProductCategory`. | none       |
+| name                            | type          | description                                                                                                   | dependency |
+|---------------------------------|---------------|---------------------------------------------------------------------------------------------------------------|------------|
+| `applicationIncorporationTime`  | number(id)    | NH3-Emission-modifying   declaration of applicationincorporation time.                                        | none       |
+| `proportionAppliedSummerMonths` | number(float) | NH3-Emission-modifying   declaration of percentage of manure applied during moths of june, july and   august. | none       |
+| `proportionAppliedOtherMonths`  | number(float) | NH3-Emission-modifying   declaration of percentage of manure applied during rest of the year.                 | none       |
 
 ##### `nutrientCycle.fieldSpreading.fertiliser`
 
