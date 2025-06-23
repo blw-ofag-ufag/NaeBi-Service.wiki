@@ -512,7 +512,7 @@ Inputs inside request object may influence results of the following response obj
 
 | name                                                            | type          | description                                                                                                | dependency | terminology (DE)           |
 |-----------------------------------------------------------------|---------------|------------------------------------------------------------------------------------------------------------|------------|----------------------------|
-| `quantity`                                                      | number(float) | Quantity of supplied or   dispensed `typeOfManureRecyclinogProduct` if liquid in m³ if solid in tons.      | none       | Menge zugeführt/weggeführt |
+| `quantity`                                                      | number(float) | Quantity of supplied or   dispensed `typeOfManureRecyclinogProduct` if liquid in m³ if solid in kg.      | none       | Menge zugeführt/weggeführt |
 | `typeOfManureRecyclinogProduct`                                 | string(code)  | Type of farm manure product   supplied or dispensed. Only farm manure products as input possible.          | none       | Hofdüngertyp               |
 | `transactionUnit`                                               | string        | Transaction unit for declared   `typeOfManureRecyclinogProduct` describing `quantity`                      | none       |                            |
 | `manureDerivation`                                              | array         | List of `zoologicalAnimal` from   which supplied or dispensed `typeOfManureRecyclinogProduct` originates.  | none       | Hofdünger Abstammung       |
@@ -650,7 +650,7 @@ Inputs inside request object may influence results of the following response obj
 |-----------------------------------------------------------------|---------------|----------------------------------------------------------------------------------------|------------|--------------------------|
 | `typeOfManureRecyclingProduct`                                  | string(code)  | Applied mineral fertiliser   product category.                                         | none       | Recyclingdüngerkategorie |
 | `transactionUnit`                                               | string        | Transaction unit for declared   `typeOfManureRecyclingProduct` describing `quantity`   | none       |                          |
-| `quantity`                                                      | number(float) | Quantity of applied   `typeOfManureRecyclingProduct` if liquid in m³ if solid in tons. | none       | Menge ausgebracht        |
+| `quantity`                                                      | number(float) | Quantity of applied   `typeOfManureRecyclingProduct` if liquid in m³ if solid in kg. | none       | Menge ausgebracht        |
 | [`ingredient`](#nutrientCyclefieldspreadingrecyclingingredient) | array         | Nutrient ingredients of applied   `typeOfManureRecyclingProduct`.                      | none       | Inhaltsstoffe            |
 
 ##### `nutrientCycle.fieldSpreading.slurry.otherApplicationTechnologies`
