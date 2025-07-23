@@ -814,7 +814,7 @@ See [`fodder.trading.supply`](#nutrientCyclefoddertradingsupply)
 | name               | type          | description                                                                                                                                                  | dependency             | terminology (DE) |
 |--------------------|---------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------|------------------|
 | `quantity`         | number(float) | Quantity of ingredient.                                                                                                                                      | `feedstuffProductType` | Menge            |
-| `molecularFormula` | string(code)  | Nutritional ingredient for   declared `feedstuffProductType`. Mandatory/allowed inputs for   `typeOfManureRecyclingProduct` supply : `T-S`,`P`, `M-V`, `R-P` | `feedstuffProductType` | Inhaltsstoff     |
+| `molecularFormula` | string(code)  | Nutritional ingredient for   declared `feedstuffProductType`. Mandatory/allowed inputs for   `typeOfManureRecyclingProduct` supply : `T-S` | `feedstuffProductType` | Inhaltsstoff     |
 | `unit`             | string        | Unit for declared  `molecularFormula`. Mandatory inputs: See   `substance` array attribute `allowedUnits`                                                    | `molecularFormula`     | Einheit          |
 
 ##### `nutrientCycle.fodder.trading.dispense.ingredient`
