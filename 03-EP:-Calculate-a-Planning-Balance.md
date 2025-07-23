@@ -52,7 +52,7 @@ The following objects in `nutrientCycle` have optional input fields correcting n
 * [`nutrientCycle.lifetimePerformance`](#nutrientCyclelifetimePerformance)
 
 #### `nutrientCycle.animalStock`
-The array `animalStock` inside `nutrientCycle ` is needed to percieve informaiton regarding general information of animal livestock, form of animal detention and feeding, and also provides the connecting point between `additionalModules `and `nutrientCycle`. Multiple `animalStock` objects can be declared for the same `animalCategoryPRIF` one  object has to be declared. Information regarding form of detention such as grazing and housing has to be provided separately for each `animalStock` entry.
+The array `animalStock` inside `nutrientCycle ` is needed to percieve informaiton regarding general information of animal livestock, form of animal detention and feeding, and also provides the connecting point between `additionalModules `and `nutrientCycle`. Multiple `animalStock` objects can be declared for the same `animalCategoryPRIF`. Information regarding form of detention such as grazing and housing has to be provided separately for each `animalStock` entry.
 
 **JSON Object Structure (Expanded)**
 
