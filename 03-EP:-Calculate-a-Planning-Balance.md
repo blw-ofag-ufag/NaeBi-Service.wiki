@@ -1754,7 +1754,7 @@ Depicts the nutrients of available farm manure inside storage such as slurry tan
 For each object listed above a summed result object is shown with the prefix `total[...]`. These objects show summed up nutrient result for the whole farm and are again divided into accumulation and emission objects. 
 
 #### `nutrientCycle.nutrientBalance.farmManureTrading`
-The object `farmManureTrading` inside `nutrientBalance` depicts nutrient calculation results form supplied and dispensed farm manure. Result is finally being used to calculate nutrient content in storage (`nutrientCycle.nutrientBalance.animalStock.emissionAndAccumulationManureStorage`) and applied to the cultivations (`nutrientCycle.nutrientBalance.animalStock.fieldSpreading`). 
+The object `farmManureTrading` inside `nutrientBalance` depicts nutrient calculation results form supplied and dispensed farm manure. Result is finally being used to calculate nutrient content in storage (`nutrientCycle.nutrientBalance.storage.emissionAndAccumulationManureStorage`) and applied to the cultivations (`nutrientCycle.nutrientBalance.fieldSpreading`). 
 
 **JSON Object Structure (Expanded)**
 
