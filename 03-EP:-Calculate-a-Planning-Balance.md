@@ -52,7 +52,7 @@ The following objects in `nutrientCycle` have optional input fields correcting n
 * [`nutrientCycle.lifetimePerformance`](#nutrientCyclelifetimePerformance)
 
 #### `nutrientCycle.animalStock`
-The array `animalStock` inside `nutrientCycle ` is needed to percieve informaiton regarding general information of animal livestock, form of animal detention and feeding, and also provides the connecting point between `additionalModules `and `nutrientCycle`. Multiple `animalStock` objects can be declared for the same `animalCategoryPRIF`. Information regarding form of detention such as grazing and housing has to be provided separately for each `animalStock` entry.
+The array `animalStock` inside `nutrientCycle ` is needed to perceive information regarding general information of animal livestock, form of animal detention and feeding, and also provides the connecting point between `additionalModules `and `nutrientCycle`. Multiple `animalStock` objects can be declared for the same `animalCategoryPRIF`. Information regarding form of detention such as grazing and housing has to be provided separately for each `animalStock` entry.
 
 **JSON Object Structure (Expanded)**
 
@@ -82,9 +82,9 @@ The array `animalStock` inside `nutrientCycle ` is needed to percieve informaito
                         "stableSystem": "string",
                         "stableCapacity": 0,
                         "stableVentilationType": 0,
-                        "stableAirPurificaiton": 0,
+                        "stableAirPurification": 0,
                         "hasStableDeepLitter": true,
-                        "hasStableManureBeltDrying ": true,
+                        "hasStableManureBeltDrying": true,
                         "stableManureRemovalFrequency": 0,
                         "stableWaterSupply": 0,
                         "hasStableManureAndSlurryProduction": true,
@@ -100,8 +100,8 @@ The array `animalStock` inside `nutrientCycle ` is needed to percieve informaito
                 "hasImpexDerivedExcretion": true,
                 "hasLinearCorrectionDerivedExcretion": true,
                 "feeding": {
-                    "fodderConsumption": 0,
-                    "concentratedFeedstuffConsumption": 0,
+                    "averageFodderConsumption": 0,
+                    "concentratedFeedStuffConsumption": 0,
                     "winterFeeding": {
                         "feedingRoutine": [{
                                 "feedstuffProductType": "string",
@@ -223,7 +223,7 @@ Objects and arrays are linked with their respective structure description
 
 **Exceptions for ExBi and Suibi:**
 `stall`
-* For `animalCategoryPRIF` belonging to `zoologicalAnimal` Pigs with `hasGrazin` is set "true":
+* For `animalCategoryPRIF` belonging to `zoologicalAnimal` Pigs with `hasGrazing` is set "true":
 > * Object `stall` must be empty.
 
 ##### `nutrientCycle.animalStock.formOfDetention.pasture`
@@ -310,8 +310,8 @@ Inputs inside request object may influence results of the following response obj
 
 | name                                                             | type          | description                                                                                                                     | dependency           | terminology (DE)                              |
 |------------------------------------------------------------------|---------------|---------------------------------------------------------------------------------------------------------------------------------|----------------------|-----------------------------------------------|
-| `fodderConsumption`                                              | number(float) | Consumed fodder in KG per   declared `animalCategoryPRIF` unit. Only allowed for specific   `animalCategoryPRIF`                | `animalCategoryPRIF` | Ø Jährlicher Grundfutterverzehr TS korrigiert |
-| `concentratedFeedstuffConsumption`                               | number(float) | Totally consumed concentraded   Feedstuff in KG per `animalCategoryPRIF`. Only allowed for specific   `animalCategoryPRIF` with the `animalGroup` CATTLE_DAIRY.      | `animalCategoryPRIF` | Kraftfutter Milchkühe total Ganzjahresbetrieb |
+| `averageFodderConsumption`                                              | number(float) | Consumed fodder in KG per   declared `animalCategoryPRIF` unit. Only allowed for specific   `animalCategoryPRIF`                | `animalCategoryPRIF` | Ø Jährlicher Grundfutterverzehr TS korrigiert |
+| `concentratedFeedStuffConsumption`                               | number(float) | Totally consumed concentraded   Feedstuff in KG per `animalCategoryPRIF`. Only allowed for specific   `animalCategoryPRIF` with the `animalGroup` CATTLE_DAIRY.      | `animalCategoryPRIF` | Kraftfutter Milchkühe total Ganzjahresbetrieb |
 | [`winterFeeding`](#nutrientCycleanimalStockfeedingwinterFeeding) | object        | Information regarding feeding   hatibs during winter per `animalCategoryPRIF`. Only allowed for specific   `animalCategoryPRIF` | `animalCategoryPRIF` |                                               |
 | [`summerFeeding`](#nutrientCycleanimalStockfeedingsummerFeeding) | object        | Information regarding feeding   hatibs during summer per `animalCategoryPRIF`. Only allowed for specific   `animalCategoryPRIF` | `animalCategoryPRIF` |                                               |
 
@@ -327,7 +327,7 @@ Inputs inside request object may influence results of the following response obj
 | name                                                                                                    | type   | description                                                                                    | dependency |
 |---------------------------------------------------------------------------------------------------------|--------|------------------------------------------------------------------------------------------------|------------|
 | [`feedingRoutine`](#nutrientCycleanimalStockfeedingwinterFeedingfeedingRoutine)                         | array  | Information regarding product   type and amount of feedstuff per `animalCategoryPRIF`.         | none       |
-| [`dailyConcentratedFeedStuff`](#nutrientCycleanimalStockfeedingwinterFeedingdailyConcentratedFeedStuff) | object | Information regarding fed amount   of concentraded feedstuff per day per `animalCategoryPRIF`. | none       |
+| [`dailyConcentratedFeedStuff`](#nutrientCycleanimalStockfeedingwinterFeedingdailyConcentratedFeedStuff) | object | Information regarding fed amount   of concentrated feedstuff per day per `animalCategoryPRIF`. | none       |
 
 ##### `nutrientCycle.animalStock.feeding.summerFeeding`
 See [`winterFeeding`](#nutrientCycleanimalStockfeedingwinterFeeding)
@@ -344,14 +344,14 @@ See [`winterFeeding`](#nutrientCycleanimalStockfeedingwinterFeeding)
 ##### `nutrientCycle.animalStock.feeding.summerFeeding.feedingRoutine`
 See [`feedingRoutine`](#nutrientCycleanimalStockfeedingwinterFeedingfeedingRoutine)
 
-##### `nutrientCycle.animalStock.feeding.winterFeeding.dailyConcentratedFeedStuff`
+##### `nutrientCycle.animalStock.feeding.winterFeeding.dailyConcentratedFeedstuff`
 | name       | type          | description                                                              | dependency |
 |------------|---------------|--------------------------------------------------------------------------|------------|
 | `quantity` | number(float) | Fed amount of concentraded   feedstuff per day per `animalCategoryPRIF`. | none       |
 
 
 ##### `nutrientCycle.animalStock.feeding.summerFeeding.feedingRoutine`
-See [`dailyConcentratedFeedStuff`](#nutrientCycleanimalStockfeedingwinterFeedingdailyConcentratedFeedStuff)
+See [`dailyConcentratedFeedstuff`](#nutrientCycleanimalStockfeedingwinterFeedingdailyConcentratedFeedStuff)
 
 
 #### `nutrientCycle.storage`
@@ -537,7 +537,7 @@ See [`supply`](#nutrientCyclefarmManureTradingsupply)
 See [`supply.ingredient`](#nutrientCyclefarmManureTradingsupplyingredient) |
 
 #### `nutrientCycle.fieldSpreading`
-The object`fieldSpreading` inside `nutrientCycle ` is used to percieve informaiton regarding application of all fertiliser categories on the fields. Application of fertilisers such as recycling and mineral fertilisers can be declared inside the objects `recycling` and `fertiliser` respectively. Application characteristics of manure derived from `storage.manurePit` and non stored manure directly applied from `animalStock` or `farmManureTrading.supply` is percieved inside the object `fieldSpreading.manure`. Application characteristics of slurry derived from `storage.slurryPit` and non stored slurry directly applied from `farmManureTrading.supply` is percieved inside the object `fieldSpreading.slurry`.
+The object`fieldSpreading` inside `nutrientCycle ` is used to perceive information regarding application of all fertiliser categories on the fields. Application of fertilisers such as recycling and mineral fertilisers can be declared inside the objects `recycling` and `fertiliser` respectively. Application characteristics of manure derived from `storage.manurePit` and non stored manure directly applied from `animalStock` or `farmManureTrading.supply` is percieved inside the object `fieldSpreading.manure`. Application characteristics of slurry derived from `storage.slurryPit` and non stored slurry directly applied from `farmManureTrading.supply` is percieved inside the object `fieldSpreading.slurry`.
 
 **JSON Object Structure (Expanded)**
 
@@ -1211,8 +1211,8 @@ See [`impex.animalStock.beginningInventory`](#additionalModulesimpexanimalStockb
 | `order`                                                    | string        | Order of the feed stuff. Helps   to identify feed stuff inside result set. No limitations in terminology.                                                                                                                                                                                | none                   |                     |
 | [`ingredient`](#additionalModulesimpexfeedstuffingredient) | object        | Object nutritional ingredients   for declaration of nutritional values of declared `feedstuffProductType`.                                                                                                                                                                               | none                   | Inhaltsstoffe       |
 | `transactionUnit`                                          | string        | Transaction unit for declared   `feedstuffProductType` describing `quantity`                                                                                                                                                                                                             | none                   | Einheit             |
-| `beginningInventory`                                       | number(float) | Quantity in kilograms for  of declared `feedstuffProductType` during   begin of impex period. Quantity in kilograms dry substance for roughage feed   stuff, in kilogram total feed stuff for concentrtated feed stuff or in   kilogram solid substance for other feed stuff categories. | none                   | Menge Startinventar |
-| `endingInventory`                                          | number(float) | Quantity in kilograms for  of declared `feedstuffProductType` during   end of impex period. Quantity in kilograms dry substance for roughage feed   stuff, in kilogram total feed stuff for concentrtated feed stuff or in kilogram   solid substance for other feed stuff categories.   | none                   | Menge Endinventar   |
+| `beginningInventory`                                       | number(float) | Quantity in kilograms for  of declared `feedstuffProductType` during   begin of impex period. Quantity in kilograms dry substance for roughage feed   stuff, in kilogram total feed stuff for concentrtated feedstuff or in   kilogram solid substance for other feed stuff categories. | none                   | Menge Startinventar |
+| `endingInventory`                                          | number(float) | Quantity in kilograms for  of declared `feedstuffProductType` during   end of impex period. Quantity in kilograms dry substance for roughage feed   stuff, in kilogram total feed stuff for concentrtated feedstuff or in kilogram   solid substance for other feed stuff categories.   | none                   | Menge Endinventar   |
 | [`trading`](#additionalModulesimpexfeedstufftrading)       | object        | Object trading for declaration   of supply and dispense of declared `feedstuffProductType`.                                                                                                                                                                                              | none                   | Zu- & Wegfuhren     |
 
 **Impact on Calculation Results**  
@@ -1228,7 +1228,7 @@ Inputs inside request object may influence results of the following response obj
 
 | name               | type          | description                                                                                                                                                                                                                                                             | dependency             | terminology (DE) |
 |--------------------|---------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------|------------------|
-| `quantity`         | number(float) | Quantity of ingredient in   kilograms per kilogram `feedstuffProductType`. Quantity in kilograms dry   substance for roughage feed stuff, in kilogram total feed stuff for   concentrtated feed stuff or in kilogram solid substance for other feed stuff   categories. | `feedstuffProductType` | Menge            |
+| `quantity`         | number(float) | Quantity of ingredient in   kilograms per kilogram `feedstuffProductType`. Quantity in kilograms dry   substance for roughage feed stuff, in kilogram total feed stuff for   concentrtated feedstuff or in kilogram solid substance for other feed stuff   categories. | `feedstuffProductType` | Menge            |
 | `molecularFormula` | string(code)  | Nutritional ingredient for   declared `feedstuffProductType`. Mandatory/allowed inputs for   `typeOfManureRecyclingProduct` supply : `T-S`,`P`, `M-V`, `R-P`                                                                                                            | `feedstuffProductType` | Inhaltsstoff     |
 | `unit`             | string        | Unit for declared  `molecularFormula`. Mandatory inputs: See   `substance` array attribute `allowedUnits`                                                                                                                                                               | `molecularFormula`     | Einheit          |
 
@@ -1248,7 +1248,7 @@ Inputs inside request object may influence results of the following response obj
 | name       | type          | description                                                                                                                                                                                                                                | dependency                              | terminology (DE) |
 |------------|---------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------|------------------|
 | `date`     | date          | Date of supply or dispense in   format yyyy.mm.dd. Supply date must lay between `periodStartDate` and   `periodEndDate`                                                                                                                    | `periodStartDate`       `periodEndDate` | Datum            |
-| `quantity` | number(float) | Quantity of supplied feed stuff   in kilograms. Quantity in kilograms dry substance for roughage feed stuff, in   kilogram total feed stuff for concentrtated feed stuff or in kilogram solid   substance for other feed stuff categories. | none                                    | Menge            |
+| `quantity` | number(float) | Quantity of supplied feed stuff   in kilograms. Quantity in kilograms dry substance for roughage feed stuff, in   kilogram total feed stuff for concentrtated feedstuff or in kilogram solid   substance for other feed stuff categories. | none                                    | Menge            |
 
 ##### `additionalModules.impex.feedstuff.trading.dispense`
 
@@ -1385,7 +1385,7 @@ Inputs inside request object may influence results of the following response obj
 | [`ingredient`](#additionalModuleslinearCorrectionfeedstuffingredient) | object        | Object nutritional ingredients   for declaration of nutritional values of declared `feedstuffProductType`.                                                                                                                                                                                           | none                   | Inhaltsstoffe             |
 | `transactionUnit`                                                     | string        | Transaction unit for declared   `feedstuffProductType` describing `quantity`                                                                                                                                                                                                                         | none                   | Einheit                   |
 | `beginningInventory`                                                  | number(float) | Quantity in kilograms for  of declared `feedstuffProductType` during   begin of linear correction period. Quantity in kilograms dry substance for   roughage feed stuff, in kilogram total feed stuff for concentrtated feed   stuff or in kilogram solid substance for other feed stuff categories. | none                   | Menge Startinventar       |
-| `endingInventory`                                                     | number(float) | Quantity in kilograms for  of declared `feedstuffProductType` during   end of linear correction period. Quantity in kilograms dry substance for   roughage feed stuff, in kilogram total feed stuff for concentrtated feed stuff   or in kilogram solid substance for other feed stuff categories.   | none                   | Menge Endinventar         |
+| `endingInventory`                                                     | number(float) | Quantity in kilograms for  of declared `feedstuffProductType` during   end of linear correction period. Quantity in kilograms dry substance for   roughage feed stuff, in kilogram total feed stuff for concentrtated feedstuff   or in kilogram solid substance for other feed stuff categories.   | none                   | Menge Endinventar         |
 | [`animalFed`](#additionalModuleslinearCorrectionfeedstuffanimalFed)   | array         | Array for declaration of fed   animal distribution of declared `feedstuffProductType`.                                                                                                                                                                                                               | none                   | Verfütterte Tierkategorie |
 | [`trading`](#additionalModuleslinearCorrectionfeedstufftrading)       | object        | Object trading for declaration   of supply and dispense of declared `feedstuffProductType`.                                                                                                                                                                                                          | none                   | Zu- & Wegfuhren           |
 
@@ -1411,7 +1411,7 @@ Inputs inside request object may influence results of the following response obj
 
 | name               | type          | description                                                                                                                                                                                                                                                             | dependency             | terminology (DE) |
 |--------------------|---------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------|------------------|
-| `quantity`         | number(float) | Quantity of ingredient in   kilograms per kilogram `feedstuffProductType`. Quantity in kilograms dry   substance for roughage feed stuff, in kilogram total feed stuff for   concentrtated feed stuff or in kilogram solid substance for other feed stuff   categories. | `feedstuffProductType` | Menge            |
+| `quantity`         | number(float) | Quantity of ingredient in   kilograms per kilogram `feedstuffProductType`. Quantity in kilograms dry   substance for roughage feed stuff, in kilogram total feed stuff for   concentrtated feedstuff or in kilogram solid substance for other feed stuff   categories. | `feedstuffProductType` | Menge            |
 | `molecularFormula` | string(code)  | Nutritional ingredient for   declared `feedstuffProductType`. Mandatory/allowed inputs for   `typeOfManureRecyclingProduct` supply : `T-S`,`P`, `M-V`, `R-P`                                                                                                            | `feedstuffProductType` | Inhaltsstoff     |
 | `unit`             | string        | Unit for declared  `molecularFormula`. Mandatory inputs: See   `substance` array attribute `allowedUnits`                                                                                                                                                               | `molecularFormula`     | Einheit          |
 
@@ -1431,7 +1431,7 @@ Inputs inside request object may influence results of the following response obj
 | name       | type          | description                                                                                                                                                                                                                                | dependency                              | terminology (DE) |
 |------------|---------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------|------------------|
 | `date`     | date          | Date of supply or dispense in   format yyyy.mm.dd. Supply date must lay between `periodStartDate` and   `periodEndDate`                                                                                                                    | `periodStartDate`       `periodEndDate` | Datum            |
-| `quantity` | number(float) | Quantity of supplied feed stuff   in kilograms. Quantity in kilograms dry substance for roughage feed stuff, in   kilogram total feed stuff for concentrtated feed stuff or in kilogram solid   substance for other feed stuff categories. | none                                    | Menge            |
+| `quantity` | number(float) | Quantity of supplied feed stuff   in kilograms. Quantity in kilograms dry substance for roughage feed stuff, in   kilogram total feed stuff for concentrtated feedstuff or in kilogram solid   substance for other feed stuff categories. | none                                    | Menge            |
 
 ##### `additionalModules.linearCorrection.feedstuff.trading.dispense`
 
