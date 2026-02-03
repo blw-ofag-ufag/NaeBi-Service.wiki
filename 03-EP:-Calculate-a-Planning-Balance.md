@@ -81,6 +81,10 @@ The array `animalStock` inside `nutrientCycle ` is needed to perceive informatio
                         "days": 0,
                         "hoursPerDay": 0
                     },
+				"milkUrea": {
+                    "quantity": 0,
+                    "dairyCattleCategory": "string"
+                },
                     "stall": {
                         "stableSystem": "string",
                         "stableCapacity": 0,
