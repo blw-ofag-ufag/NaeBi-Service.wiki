@@ -18,7 +18,8 @@ The main structure of a planning balance request depicts the calculation process
     "additionalModules": {
         "impex": [{
         "linearCorrection": {
-    }
+    },
+    "calculationVersion": {
 }
 ```
 The request is divided in `nutrientCycle` and `additionalModules`. While the objects of `nutrientCycle `calculate the main part of NC, `additionalModules` can be used for an upstream IMPEX and LK calculation. IMPEX and LK results can subsequently used for `nutrientCycle` calculations, as described in the Chapter [`nutrientCycle.animalStock`](#nutrientCycleanimalStock).
